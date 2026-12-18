@@ -248,7 +248,7 @@ export const FleetPage: React.FC<FleetPageProps> = ({ initialCategory = 'all' })
         .fleet-page {
           background-color: #ebe7de;
           color: #133922;
-          padding-top: 150px;
+          padding-top: 196px;
           min-height: 100vh;
           overflow-x: clip;
         }
@@ -590,9 +590,15 @@ export const FleetPage: React.FC<FleetPageProps> = ({ initialCategory = 'all' })
           }
         }
 
+        @media (max-width: 1024px) {
+          .fleet-page {
+            padding-top: 144px;
+          }
+        }
+
         @media (max-width: 767px) {
           .fleet-page {
-            padding-top: 120px;
+            padding-top: 144px;
           }
 
           .fleet-inner {

@@ -158,7 +158,7 @@ export const CarDetailPage: React.FC = () => {
         .car-detail-mg {
           background-color: #ebe7de;
           color: #133922;
-          padding-top: 140px;
+          padding-top: 196px;
           min-height: 100vh;
           overflow-x: clip;
         }
@@ -394,6 +394,12 @@ export const CarDetailPage: React.FC = () => {
 
         .detail-section.grey {
           background-color: #dad6cc;
+        }
+
+        .detail-section.grey .detail-section-sub,
+        .next-car-band .detail-section-sub,
+        .next-car-rate {
+          color: #644B1A;
         }
 
         .detail-section.sand {
@@ -881,11 +887,15 @@ export const CarDetailPage: React.FC = () => {
         .next-car-rate {
           font-family: DINBoldCondensed, sans-serif;
           font-size: 1.8rem;
-          color: #7C5F25;
+          color: #644B1A;
           margin: 0 0 26px;
         }
 
         @media (max-width: 1024px) {
+          .car-detail-mg {
+            padding-top: 144px;
+          }
+
           .detail-header,
           .specs-two-col,
           .description-grid,
@@ -909,7 +919,7 @@ export const CarDetailPage: React.FC = () => {
 
         @media (max-width: 767px) {
           .car-detail-mg {
-            padding-top: 112px;
+            padding-top: 144px;
           }
 
           .detail-inner {
@@ -1245,7 +1255,7 @@ export const CarDetailPage: React.FC = () => {
                   <p className="review-quote">
                     &ldquo;{renderText(rev.quote)}&rdquo;
                   </p>
-                  <footer className="review-author">{rev.author}</footer>
+                  <div className="review-author">{rev.author}</div>
                 </blockquote>
               ))}
             </div>
