@@ -44,6 +44,9 @@ export const CarShelf3D: React.FC<CarShelf3DProps> = ({
 
   const [isHoveringCenter, setIsHoveringCenter] = useState(false);
   const [isDraggingUI, setIsDraggingUI] = useState(false);
+  const [webglReady, setWebglReady] = useState(false);
+  const [webglFailed, setWebglFailed] = useState(false);
+  const [fallbackErrorSlug, setFallbackErrorSlug] = useState<string | null>(null);
 
   // Refs to keep latest props/callbacks inside Three.js RAF & event listeners
   const itemsRef = useRef(items);
@@ -84,6 +87,9 @@ export const CarShelf3D: React.FC<CarShelf3DProps> = ({
     const host = canvasHostRef.current;
     if (!container || !host || items.length === 0) return;
 
+    setWebglReady(false);
+    setWebglFailed(false);
+
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({
@@ -91,7 +97,16 @@ export const CarShelf3D: React.FC<CarShelf3DProps> = ({
         antialias: true,
         powerPreference: 'high-performance',
       });
+      const gl = renderer.getContext();
+      if (!gl || gl.isContextLost()) {
+        renderer.dispose();
+        setWebglFailed(true);
+        setWebglReady(false);
+        return;
+      }
     } catch {
+      setWebglFailed(true);
+      setWebglReady(false);
       return;
     }
 
@@ -103,6 +118,24 @@ export const CarShelf3D: React.FC<CarShelf3DProps> = ({
     renderer.domElement.style.width = '100%';
     renderer.domElement.style.height = '100%';
     host.appendChild(renderer.domElement);
+
+    let hasSignaledReady = false;
+    const loadedIndices = new Set<number>();
+
+    const handleContextLost = (e: Event) => {
+      e.preventDefault();
+      hasSignaledReady = false;
+      setWebglFailed(true);
+      setWebglReady(false);
+    };
+
+    const handleContextRestored = () => {
+      hasSignaledReady = false;
+      setWebglFailed(false);
+    };
+
+    renderer.domElement.addEventListener('webglcontextlost', handleContextLost, false);
+    renderer.domElement.addEventListener('webglcontextrestored', handleContextRestored, false);
 
     const scene = new THREE.Scene();
 
@@ -190,12 +223,15 @@ export const CarShelf3D: React.FC<CarShelf3DProps> = ({
           carMesh.scale.set(w, h, 1);
           carMesh.userData.imgAspect = imgAspect;
           carMesh.visible = true;
+          loadedIndices.add(index);
         },
         undefined,
         () => {
+          if (isDisposed) return;
           // Graceful fallback if an asset fails to load
           carMesh.scale.set(layout.baseWidth, layout.baseWidth * 0.52, 1);
           carMesh.visible = true;
+          loadedIndices.add(index);
         }
       );
 
@@ -445,7 +481,18 @@ export const CarShelf3D: React.FC<CarShelf3DProps> = ({
         node.auraMat.opacity += (targetAuraOpacity - node.auraMat.opacity) * smoothFactor;
       }
 
-      renderer.render(scene, camera);
+      try {
+        renderer.render(scene, camera);
+        if (!hasSignaledReady && loadedIndices.has(activeIndexRef.current)) {
+          hasSignaledReady = true;
+          setWebglReady(true);
+        }
+      } catch {
+        isDisposed = true;
+        cancelAnimationFrame(rafId);
+        setWebglFailed(true);
+        setWebglReady(false);
+      }
     };
 
     rafId = requestAnimationFrame(animate);
@@ -454,6 +501,8 @@ export const CarShelf3D: React.FC<CarShelf3DProps> = ({
       isDisposed = true;
       cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
+      renderer.domElement.removeEventListener('webglcontextlost', handleContextLost, false);
+      renderer.domElement.removeEventListener('webglcontextrestored', handleContextRestored, false);
       container.removeEventListener('pointerdown', handlePointerDown);
       container.removeEventListener('pointermove', handlePointerMove);
       container.removeEventListener('pointerup', handlePointerUp);
@@ -511,6 +560,12 @@ export const CarShelf3D: React.FC<CarShelf3DProps> = ({
   };
 
   const activeCar = items[activeIndex];
+  const showFallback = webglFailed || !webglReady;
+  const fallbackSrc = activeCar
+    ? fallbackErrorSlug === activeCar.slug
+      ? activeCar.showcaseImg
+      : activeCar.carPng || activeCar.showcaseImg
+    : '';
 
   return (
     <div
@@ -531,20 +586,106 @@ export const CarShelf3D: React.FC<CarShelf3DProps> = ({
         height: '100lvh',
         outline: 'none',
         touchAction: 'pan-y',
-        cursor: isDraggingUI ? 'grabbing' : isHoveringCenter ? 'pointer' : 'grab',
+        cursor: webglFailed
+          ? 'pointer'
+          : isDraggingUI
+          ? 'grabbing'
+          : isHoveringCenter
+          ? 'pointer'
+          : 'grab',
         userSelect: 'none',
       }}
     >
+      {/* Static 2D Fallback Stage behind the WebGL canvas (fades out once WebGL first frame renders, reappears if WebGL fails or context is lost) */}
+      {activeCar && fallbackSrc && (
+        <div
+          data-testid="car-shelf-2d-fallback"
+          aria-hidden={!showFallback}
+          onClick={() => {
+            if (webglFailed) onSelectCar(activeCar);
+          }}
+          style={{
+            position: 'absolute',
+            inset: 0,
+            zIndex: 0,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '0 2em',
+            opacity: showFallback ? 1 : 0,
+            transition: 'opacity 0.35s ease',
+            pointerEvents: webglFailed ? 'auto' : 'none',
+          }}
+        >
+          <div
+            style={{
+              position: 'relative',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: 'min(76vw, 52em)',
+              maxHeight: '54vh',
+            }}
+          >
+            {/* Warm gold floor aura echoing the 3D stage */}
+            <div
+              aria-hidden="true"
+              style={{
+                position: 'absolute',
+                left: '50%',
+                bottom: '-8%',
+                transform: 'translateX(-50%)',
+                width: '82%',
+                height: '38%',
+                borderRadius: '50%',
+                background:
+                  'radial-gradient(ellipse at center, rgba(212, 175, 55, 0.32) 0%, rgba(117, 24, 48, 0.22) 45%, transparent 72%)',
+                filter: 'blur(8px)',
+                pointerEvents: 'none',
+              }}
+            />
+            <img
+              src={fallbackSrc}
+              alt={activeCar.name}
+              draggable={false}
+              onError={() => {
+                if (
+                  activeCar.showcaseImg &&
+                  fallbackErrorSlug !== activeCar.slug &&
+                  fallbackSrc !== activeCar.showcaseImg
+                ) {
+                  setFallbackErrorSlug(activeCar.slug);
+                }
+              }}
+              style={{
+                position: 'relative',
+                zIndex: 1,
+                width: '100%',
+                maxHeight: '48vh',
+                objectFit: 'contain',
+                display: 'block',
+                filter: 'drop-shadow(0 24px 36px rgba(0, 0, 0, 0.5))',
+              }}
+            />
+          </div>
+        </div>
+      )}
+
       <div
         ref={canvasHostRef}
         style={{
           position: 'absolute',
           inset: 0,
+          zIndex: 1,
           width: '100%',
           height: '100%',
+          opacity: webglFailed ? 0 : 1,
+          transition: 'opacity 0.25s ease',
+          pointerEvents: webglFailed ? 'none' : 'auto',
         }}
       />
-      <OrbitRingsOverlay visible={isHoveringCenter && !isDraggingUI} isFlipped={isFlipped} />
+      <OrbitRingsOverlay visible={!webglFailed && isHoveringCenter && !isDraggingUI} isFlipped={isFlipped} />
     </div>
   );
 };

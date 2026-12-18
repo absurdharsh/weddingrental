@@ -27,6 +27,10 @@ export const Navigation: React.FC<NavigationProps> = ({
     typeof window !== 'undefined' ? window.innerWidth <= 991 : false
   );
   const navRef = useRef<HTMLDivElement>(null);
+  const scrimRef = useRef<HTMLDivElement>(null);
+  const toggleBtnRef = useRef<HTMLButtonElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
 
   const isDetailPage = location.pathname.startsWith('/car/');
   const isVintage = location.pathname === '/vintage';
@@ -42,28 +46,36 @@ export const Navigation: React.FC<NavigationProps> = ({
 
   useEffect(() => {
     setIndexOpen(false);
+    setHoveredSlug(null);
   }, [location.pathname]);
 
   useEffect(() => {
     if (!indexOpen) return;
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setIndexOpen(false);
-    };
-    const handleClickOutside = (e: MouseEvent) => {
-      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
         setIndexOpen(false);
+        toggleBtnRef.current?.focus();
       }
     };
+    const handleClickOutside = (e: PointerEvent) => {
+      const target = e.target as Node | null;
+      if (!target) return;
+      if (navRef.current?.contains(target)) return;
+      if (scrimRef.current?.contains(target)) return;
+      setIndexOpen(false);
+    };
     window.addEventListener('keydown', handleKey);
-    window.addEventListener('mousedown', handleClickOutside);
+    window.addEventListener('pointerdown', handleClickOutside);
     return () => {
       window.removeEventListener('keydown', handleKey);
-      window.removeEventListener('mousedown', handleClickOutside);
+      window.removeEventListener('pointerdown', handleClickOutside);
     };
   }, [indexOpen]);
 
   const handleCarClick = (slug: string) => {
     setIndexOpen(false);
+    setHoveredSlug(null);
     if (onSelectCar) {
       onSelectCar(slug);
     } else {
@@ -71,14 +83,39 @@ export const Navigation: React.FC<NavigationProps> = ({
     }
   };
 
+  const handleListKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const buttons = Array.from(
+      listRef.current?.querySelectorAll<HTMLButtonElement>('[role="option"]') ?? []
+    );
+    if (buttons.length === 0) return;
+    const currentIdx = buttons.indexOf(document.activeElement as HTMLButtonElement);
+
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      buttons[(currentIdx + 1) % buttons.length]?.focus();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      buttons[(currentIdx - 1 + buttons.length) % buttons.length]?.focus();
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      buttons[0]?.focus();
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      buttons[buttons.length - 1]?.focus();
+    }
+  };
+
   const countLabel = String(cars.length).padStart(2, '0');
+  const listboxId = 'wcrr-fleet-index-listbox';
 
   return (
     <>
       {/* Backdrop Scrim when Index Drawer is Open */}
-      {indexOpen && (
+      {indexOpen && !isDetailPage && (
         <div
+          ref={scrimRef}
           aria-hidden="true"
+          onPointerDown={(e) => e.stopPropagation()}
           onClick={() => setIndexOpen(false)}
           style={{
             position: 'fixed',
@@ -115,6 +152,7 @@ export const Navigation: React.FC<NavigationProps> = ({
                 zIndex: 4000,
                 width: 'calc(100% - 2.5em)',
                 maxWidth: '24em',
+                pointerEvents: 'auto',
               }
             : {
                 position: 'fixed',
@@ -122,38 +160,82 @@ export const Navigation: React.FC<NavigationProps> = ({
                 left: '50%',
                 transform: 'translateX(-50%)',
                 zIndex: 4000,
-                width: indexOpen ? '24em' : 'auto',
+                width: 'auto',
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
+                pointerEvents: 'auto',
               }
         }
       >
         {/* Index Dropdown / Upward Drawer */}
         {indexOpen && !isDetailPage && (
           <div
+            id={listboxId}
+            ref={listRef}
             role="listbox"
             aria-label="Fleet index"
+            onKeyDown={handleListKeyDown}
+            onPointerDown={(e) => e.stopPropagation()}
             style={{
-              position: isMobile ? 'absolute' : 'relative',
-              bottom: isMobile ? 'calc(100% + 0.55em)' : undefined,
-              left: isMobile ? 0 : undefined,
-              right: isMobile ? 0 : undefined,
-              width: isMobile ? undefined : '100%',
-              order: isMobile ? -1 : 2,
-              backgroundColor: 'var(--color-wine-deep)',
+              position: 'absolute',
+              ...(isMobile
+                ? {
+                    bottom: 'calc(100% + 0.55em)',
+                    left: 0,
+                    right: 0,
+                  }
+                : {
+                    top: 'calc(100% + 0.5em)',
+                    left: '50%',
+                    transform: 'translateX(-50%)',
+                    width: 'min(27em, calc(100vw - 2em))',
+                  }),
+              zIndex: 4100,
+              backgroundColor: 'rgba(34, 4, 11, 0.96)',
+              backdropFilter: 'blur(12px)',
               border: '0.5px solid var(--color-gold-dim)',
               padding: '0.75em',
-              marginTop: isMobile ? 0 : '0.45em',
               boxShadow: '0 20px 50px rgba(0, 0, 0, 0.55)',
+              pointerEvents: 'auto',
             }}
           >
+            {/* Subtle Royal Header */}
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                padding: '0.15em 0.65em 0.6em',
+                marginBottom: '0.4em',
+                borderBottom: '0.5px solid var(--color-gold-dim)',
+              }}
+            >
+              <span
+                className="eyebrow paragraph-xxs"
+                style={{ color: 'var(--color-gold)', letterSpacing: '0.16em' }}
+              >
+                {isVintage ? 'Vintage Collection' : 'Luxury Fleet'}
+              </span>
+              <span
+                className="paragraph-xxs"
+                style={{
+                  color: 'var(--color-ivory-muted)',
+                  fontVariantNumeric: 'tabular-nums',
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
+                }}
+              >
+                {countLabel} Vehicles
+              </span>
+            </div>
+
             <div
               className="wcrr-index-scroll"
               style={{
-                maxHeight: isMobile ? '46dvh' : '19em',
+                maxHeight: isMobile ? '48dvh' : 'min(62dvh, 30em)',
                 overflowY: 'auto',
-                paddingRight: '0.4em',
+                paddingRight: '0.35em',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '0.2em',
@@ -161,6 +243,7 @@ export const Navigation: React.FC<NavigationProps> = ({
             >
               {cars.map((car) => {
                 const isActive = car.slug === activeSlug;
+                const isHovered = hoveredSlug === car.slug;
                 return (
                   <button
                     key={car.slug}
@@ -168,23 +251,40 @@ export const Navigation: React.FC<NavigationProps> = ({
                     role="option"
                     aria-selected={isActive}
                     onClick={() => handleCarClick(car.slug)}
+                    onMouseEnter={() => setHoveredSlug(car.slug)}
+                    onMouseLeave={() => setHoveredSlug(null)}
+                    onFocus={() => setHoveredSlug(car.slug)}
+                    onBlur={() => setHoveredSlug(null)}
                     style={{
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between',
-                      gap: '0.75em',
+                      gap: '0.85em',
                       width: '100%',
                       textAlign: 'left',
-                      padding: '0.55em 0.7em',
-                      backgroundColor: isActive ? 'var(--color-gold)' : 'transparent',
+                      padding: '0.6em 0.7em',
+                      borderLeft: isActive
+                        ? '2px solid var(--color-ivory)'
+                        : isHovered
+                        ? '2px solid var(--color-gold)'
+                        : '2px solid transparent',
+                      backgroundColor: isActive
+                        ? 'var(--color-gold)'
+                        : isHovered
+                        ? 'rgba(212, 175, 55, 0.14)'
+                        : 'transparent',
                       color: isActive ? 'var(--color-wine-deep)' : 'var(--color-ivory)',
-                      transition: 'background-color 0.2s var(--ease-ui), color 0.2s var(--ease-ui)',
+                      transition:
+                        'background-color 0.2s var(--ease-ui), color 0.2s var(--ease-ui), border-color 0.2s var(--ease-ui)',
                     }}
                   >
                     <span
-                      className="paragraph-s"
                       style={{
-                        fontWeight: isActive ? 600 : 400,
+                        fontFamily: 'var(--font-display)',
+                        fontSize: '1.08em',
+                        lineHeight: 1.15,
+                        letterSpacing: '0.01em',
+                        fontWeight: isActive ? 600 : 500,
                         whiteSpace: 'nowrap',
                         overflow: 'hidden',
                         textOverflow: 'ellipsis',
@@ -196,8 +296,14 @@ export const Navigation: React.FC<NavigationProps> = ({
                       className="paragraph-xs"
                       style={{
                         fontVariantNumeric: 'tabular-nums',
-                        color: isActive ? 'var(--color-wine-deep)' : 'var(--color-ivory-muted)',
+                        color: isActive
+                          ? 'var(--color-wine-deep)'
+                          : isHovered
+                          ? 'var(--color-gold-light)'
+                          : 'var(--color-ivory-muted)',
+                        textAlign: 'right',
                         flexShrink: 0,
+                        whiteSpace: 'nowrap',
                       }}
                     >
                       {car.year} · {car.rate}
@@ -324,9 +430,15 @@ export const Navigation: React.FC<NavigationProps> = ({
           {/* Index Toggle (hidden on /car/:slug) */}
           {!isDetailPage && (
             <button
+              ref={toggleBtnRef}
               type="button"
-              onClick={() => setIndexOpen((prev) => !prev)}
+              onClick={(e) => {
+                e.stopPropagation();
+                setIndexOpen((prev) => !prev);
+              }}
               aria-expanded={indexOpen}
+              aria-haspopup="listbox"
+              aria-controls={indexOpen ? listboxId : undefined}
               aria-label={indexOpen ? 'Close fleet index' : 'Open fleet index'}
               className="paragraph-s"
               style={{
@@ -336,9 +448,11 @@ export const Navigation: React.FC<NavigationProps> = ({
                 color: indexOpen ? 'var(--color-gold)' : 'var(--color-ivory)',
                 fontVariantNumeric: 'tabular-nums',
                 flexShrink: 0,
+                whiteSpace: 'nowrap',
+                pointerEvents: 'auto',
               }}
             >
-              <span>{indexOpen ? countLabel : 'Index'}</span>
+              <span>Index</span>
               <ChevronDown
                 size={14}
                 aria-hidden="true"
