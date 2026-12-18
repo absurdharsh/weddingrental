@@ -47,6 +47,14 @@ const formatInr = (amount: number) =>
     maximumFractionDigits: 0,
   }).format(amount);
 
+const getTodayIso = (): string => {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+};
+
 interface InquiryErrors {
   weddingDate?: string;
   pickupVenue?: string;
@@ -227,6 +235,8 @@ export const CarDetailPage: React.FC = () => {
     openLightboxAt(idx >= 0 ? idx : 0);
   };
 
+  const todayIso = useMemo(() => getTodayIso(), []);
+
   // Validate Quick Inquiry form fields
   const validateInquiry = (
     dateVal: string,
@@ -236,6 +246,8 @@ export const CarDetailPage: React.FC = () => {
     const errors: InquiryErrors = {};
     if (!dateVal.trim()) {
       errors.weddingDate = 'Please select your wedding or muhurat date.';
+    } else if (dateVal.trim() < todayIso) {
+      errors.weddingDate = 'Please choose today or a future wedding date.';
     }
     if (venueVal.trim().length < 3) {
       errors.pickupVenue = 'Please enter a pickup area or venue (e.g. Kanke Road, Radisson Blu).';
@@ -249,7 +261,7 @@ export const CarDetailPage: React.FC = () => {
 
   const inquiryErrors = useMemo(
     () => validateInquiry(weddingDate, pickupVenue, phone),
-    [weddingDate, pickupVenue, phone]
+    [weddingDate, pickupVenue, phone, todayIso]
   );
 
   const handleInquirySubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -1915,6 +1927,7 @@ export const CarDetailPage: React.FC = () => {
                       <input
                         id="inquiry-date"
                         type="date"
+                        min={todayIso}
                         value={weddingDate}
                         onChange={(e) => {
                           setWeddingDate(e.target.value);
