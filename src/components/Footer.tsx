@@ -101,7 +101,7 @@ export const Footer: React.FC = () => {
           letter-spacing: 1.4px;
           text-transform: uppercase;
         }
-        .wcr-footer .wcr-ft-bottom {
+        footer.wcr-footer .wcr-ft-bottom {
           position: relative;
           max-width: 1240px;
           margin: 0 auto;
@@ -111,17 +111,18 @@ export const Footer: React.FC = () => {
           gap: 32px;
           z-index: 2;
         }
-        .wcr-footer .wcr-ft-bottom::before {
+        footer.wcr-footer .wcr-ft-bottom::before {
           display: none !important;
           content: none !important;
         }
-        .wcr-footer .wcr-ft-divider {
+        footer.wcr-footer .wcr-ft-divider {
           height: 2px;
-          width: calc(100% - 30px);
-          margin: 0 15px;
+          max-width: 1240px;
+          width: calc(100% - 64px);
+          margin: 0 auto;
           background-color: #c2a05b;
         }
-        .wcr-footer .wcr-ft-bottom h4 {
+        footer.wcr-footer .wcr-ft-bottom h4 {
           color: #c2a05b;
           font-family: 'DINCondensed', 'DINBoldCondensed', sans-serif;
           font-size: 1.45rem;
@@ -131,43 +132,57 @@ export const Footer: React.FC = () => {
           margin: 0 0 24px;
           text-wrap: balance;
         }
-        .wcr-footer .wcr-ft-left {
+        footer.wcr-footer .wcr-ft-left {
           width: 50%;
+          margin: 0;
           padding: 0 24px;
           text-align: center;
           display: flex;
           flex-direction: column;
           align-items: center;
         }
-        .wcr-footer .wcr-ft-socials {
+        footer.wcr-footer .wcr-ft-socials {
           list-style: none;
-          margin: 0 0 26px;
+          margin: 0 auto 26px;
           padding: 0;
           display: flex;
           justify-content: center;
           align-items: center;
           gap: 24px;
         }
-        .wcr-footer .wcr-ft-socials a {
+        footer.wcr-footer .wcr-ft-socials li {
+          margin: 0;
+          height: 25px;
+          width: 25px;
+          display: flex;
+          flex-flow: row;
+          justify-content: center;
+          align-items: center;
+        }
+        footer.wcr-footer .wcr-ft-socials a {
           color: #ffffff;
           display: inline-flex;
           align-items: center;
           justify-content: center;
           transition: color 0.25s ease, transform 0.25s ease;
         }
-        .wcr-footer .wcr-ft-socials a:hover {
+        footer.wcr-footer .wcr-ft-socials li svg path {
+          fill: none;
+        }
+        footer.wcr-footer .wcr-ft-socials a:hover {
           color: #c2a05b;
           transform: translateY(-2px);
         }
-        .wcr-footer .wcr-ft-right {
+        footer.wcr-footer .wcr-ft-right {
           width: 50%;
+          margin: 0;
           padding: 0 24px;
           text-align: center;
           display: flex;
           flex-direction: column;
           align-items: center;
         }
-        .wcr-footer .wcr-ft-hours p {
+        footer.wcr-footer .wcr-ft-hours p {
           margin: 0 0 8px;
           color: rgba(255, 255, 255, 0.9);
           font-family: 'DINLight', sans-serif;
@@ -175,38 +190,37 @@ export const Footer: React.FC = () => {
           line-height: 1.6;
           text-wrap: pretty;
         }
-        .wcr-footer .wcr-ft-hours .wcr-ft-hours-note {
+        footer.wcr-footer .wcr-ft-hours .wcr-ft-hours-note {
           max-width: 340px;
           margin: 10px auto 0;
           opacity: 0.85;
           text-wrap: pretty;
         }
-        .wcr-footer .wcr-ft-hours strong {
+        footer.wcr-footer .wcr-ft-hours strong {
           color: #c2a05b;
           font-family: 'DINMediumCondensed', sans-serif;
           font-weight: 500;
-          letter-spacing: 0.7px;
-          text-transform: uppercase;
+          letter-spacing: 0.6px;
+          text-transform: none;
         }
-        .wcr-footer .wcr-ft-watermark {
+        footer.wcr-footer .wcr-ft-watermark {
           position: absolute;
-          right: -6%;
-          bottom: -24%;
-          width: min(460px, 56vw);
+          right: -95px;
+          bottom: -110px;
+          width: min(440px, 52vw);
           height: auto;
           pointer-events: none;
           user-select: none;
           z-index: 1;
-          opacity: 0.42;
-          filter: brightness(0);
+          opacity: 0.07;
         }
-        .wcr-footer .wcr-ft-copyright {
+        footer.wcr-footer .wcr-ft-copyright {
           position: relative;
           z-index: 2;
           border-top: 1px solid rgba(194, 160, 91, 0.22);
           padding: 18px 24px 26px;
           text-align: center;
-          color: rgba(255, 255, 255, 0.62);
+          color: rgba(255, 255, 255, 0.85);
           font-family: 'DINLight', sans-serif;
           font-size: 0.82rem;
           letter-spacing: 0.6px;
@@ -216,33 +230,36 @@ export const Footer: React.FC = () => {
           footer.wcr-footer .wcr-ft-top .wcr-ft-logo img {
             height: 96px;
           }
-          .wcr-footer .wcr-ft-nav ul {
+          footer.wcr-footer .wcr-ft-nav ul {
             gap: 10px 20px;
             font-size: 1.05rem;
           }
-          .wcr-footer .wcr-ft-bottom {
+          footer.wcr-footer .wcr-ft-bottom {
             flex-direction: column;
             padding: 48px 20px 64px;
             gap: 42px;
             text-align: center;
           }
-          .wcr-footer .wcr-ft-left {
+          footer.wcr-footer .wcr-ft-left {
             width: 100%;
+            margin: 0;
             padding: 0;
             order: 2;
           }
-          .wcr-footer .wcr-ft-socials {
+          footer.wcr-footer .wcr-ft-socials {
+            margin: 0 auto 26px;
             justify-content: center;
           }
-          .wcr-footer .wcr-ft-right {
+          footer.wcr-footer .wcr-ft-right {
             width: 100%;
+            margin: 0;
             padding: 0;
             order: 1;
           }
-          .wcr-footer .wcr-ft-watermark {
+          footer.wcr-footer .wcr-ft-watermark {
             width: 280px;
-            right: -60px;
-            bottom: -40px;
+            right: -95px;
+            bottom: -110px;
           }
         }
       `}</style>
@@ -334,7 +351,7 @@ export const Footer: React.FC = () => {
         <div className="right wcr-ft-right wcr-ft-hours">
           <h4>OPENING HOURS</h4>
           <p>
-            <strong>Mon – Sun:</strong> 08.00 – 21.00
+            <strong>Mon – Sun:</strong> 08:00 – 21:00
           </p>
           <p>
             <strong>Peak Lagan Season:</strong> 24/7{'\u00A0'}Dispatch

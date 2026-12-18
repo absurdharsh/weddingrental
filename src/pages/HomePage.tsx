@@ -48,8 +48,20 @@ function getCardsPerPage(width: number): number {
   return 1;
 }
 
+function getMarquesPerPage(width: number): number {
+  if (width >= 1200) return 5;
+  if (width >= 768) return 3;
+  return 2;
+}
+
 function noOrphans(text: string): string {
   return text.trim().replace(/\s+(\S+)$/, '\u00A0$1');
+}
+
+function formatList(items: string[]): string {
+  if (items.length <= 1) return items.join('');
+  if (items.length === 2) return `${items[0]} and ${items[1]}`;
+  return `${items.slice(0, -1).join(', ')}, and ${items[items.length - 1]}`;
 }
 
 function usePrefersReducedMotion(): boolean {
@@ -130,17 +142,23 @@ export const HomePage: React.FC = () => {
     });
   };
 
-  // Section 1: Marque carousel controls
-  const marqueTrackRef = useRef<HTMLDivElement | null>(null);
-  const scrollMarquesBy = (direction: -1 | 1) => {
-    const el = marqueTrackRef.current;
-    if (!el) return;
-    const step = Math.max(240, el.clientWidth * 0.6);
-    el.scrollBy({
-      left: direction * step,
-      behavior: reducedMotion ? 'auto' : 'smooth',
-    });
-  };
+  // Section 1: Paginated Marque carousel controls (5 desktop / 3 tablet / 2 mobile)
+  const [marquesPerPage, setMarquesPerPage] = useState<number>(() =>
+    typeof window === 'undefined' ? 5 : getMarquesPerPage(window.innerWidth),
+  );
+  const [marquePage, setMarquePage] = useState(0);
+
+  const marquePages = useMemo(() => {
+    const pages: (typeof MARQUE_ITEMS)[] = [];
+    for (let i = 0; i < MARQUE_ITEMS.length; i += marquesPerPage) {
+      pages.push(MARQUE_ITEMS.slice(i, i + marquesPerPage));
+    }
+    return pages;
+  }, [marquesPerPage]);
+
+  useEffect(() => {
+    setMarquePage((prev) => Math.min(prev, Math.max(0, marquePages.length - 1)));
+  }, [marquePages.length]);
 
   // Section 3: Interactive inline showcase reel
   const [reelOpen, setReelOpen] = useState(false);
@@ -203,8 +221,8 @@ export const HomePage: React.FC = () => {
 
   useEffect(() => {
     const onResize = () => {
-      const next = getCardsPerPage(window.innerWidth);
-      setCardsPerPage(next);
+      setCardsPerPage(getCardsPerPage(window.innerWidth));
+      setMarquesPerPage(getMarquesPerPage(window.innerWidth));
     };
     window.addEventListener('resize', onResize, { passive: true });
     return () => window.removeEventListener('resize', onResize);
@@ -289,10 +307,9 @@ export const HomePage: React.FC = () => {
           pointer-events: none;
           background: linear-gradient(
             180deg,
-            rgba(21, 42, 22, 0.72) 0%,
-            rgba(21, 42, 22, 0.28) 32%,
-            rgba(21, 42, 22, 0.22) 62%,
-            rgba(21, 42, 22, 0.78) 100%
+            rgba(12, 27, 13, 0.72) 0%,
+            rgba(12, 27, 13, 0.28) 42%,
+            rgba(12, 27, 13, 0.88) 100%
           );
         }
         .mg-home-hero-caption {
@@ -302,7 +319,25 @@ export const HomePage: React.FC = () => {
           bottom: 56px;
           z-index: 4;
         }
+        .mg-home-hero-caption::before {
+          content: "";
+          position: absolute;
+          left: 0;
+          right: 0;
+          top: -72px;
+          bottom: -56px;
+          pointer-events: none;
+          z-index: -1;
+          background: radial-gradient(
+            ellipse 68% 82% at 50% 62%,
+            rgba(12, 27, 13, 0.62) 0%,
+            rgba(12, 27, 13, 0.26) 55%,
+            rgba(12, 27, 13, 0) 100%
+          );
+        }
         .mg-home-hero-caption-inner {
+          position: relative;
+          z-index: 1;
           display: flex;
           flex-direction: column;
           align-items: center;
@@ -326,7 +361,7 @@ export const HomePage: React.FC = () => {
         .mg-home-hero-eyebrow {
           font-family: DINMediumCondensed, sans-serif;
           font-size: 0.95rem;
-          letter-spacing: 0.22em;
+          letter-spacing: 0.16em;
           text-transform: uppercase;
           color: #c2a05b;
           margin: 0 0 8px;
@@ -346,7 +381,8 @@ export const HomePage: React.FC = () => {
           font-family: DINLight, sans-serif;
           font-size: 0.98rem;
           letter-spacing: 0.04em;
-          color: rgba(255, 255, 255, 0.88);
+          text-transform: none;
+          color: rgba(255, 255, 255, 0.92);
           margin: 0 auto;
           max-width: 640px;
           text-wrap: pretty;
@@ -397,7 +433,7 @@ export const HomePage: React.FC = () => {
           }
         }
 
-        /* Marque Carousel */
+        /* Marque Carousel (Paginated 5 desktop / 3 tablet / 2 mobile) */
         .mg-home-marques {
           background: #ebe7de;
           color: #133922;
@@ -406,35 +442,71 @@ export const HomePage: React.FC = () => {
         .mg-home-marque-bar {
           display: flex;
           align-items: center;
-          gap: 14px;
+          gap: 16px;
+        }
+        .mg-home-marque-viewport {
+          overflow: hidden;
+          flex: 1;
+          min-width: 0;
+          padding: 4px 0;
         }
         .mg-home-marque-track {
           display: flex;
-          flex-flow: row nowrap;
-          gap: 18px;
-          overflow-x: auto;
-          scroll-behavior: smooth;
-          scrollbar-width: none;
-          -ms-overflow-style: none;
-          flex: 1;
-          padding: 4px 2px;
+          transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+          will-change: transform;
         }
-        .mg-home-marque-track::-webkit-scrollbar {
-          display: none;
+        .mg-home-marque-page {
+          flex: 0 0 100%;
+          width: 100%;
+          display: grid;
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+          gap: 16px;
+          align-items: stretch;
         }
-        .mg-home-partner-tile {
+        @media only screen and (max-width: 1199px) {
+          .mg-home-marque-page {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+          }
+        }
+        @media only screen and (max-width: 767px) {
+          .mg-home-marque-bar {
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px 12px;
+          }
+          .mg-home-marque-viewport {
+            order: 1;
+            flex: 0 0 100%;
+            width: 100%;
+          }
+          .mg-home-marque-page {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+          }
+          .mg-home-marque-arrow-prev {
+            order: 2;
+          }
+          .mg-home-marque-arrow-next {
+            order: 3;
+          }
+        }
+        section.partner-grid a.partner.mg-home-partner-tile {
           display: flex;
           flex-direction: column;
-          justify-content: center;
+          justify-content: flex-start;
           align-items: center;
           position: relative;
-          height: 115px;
-          padding: 18px 20px 24px;
+          width: 100%;
+          min-width: 0;
+          height: auto;
+          min-height: 96px;
+          margin-bottom: 0;
+          padding: 20px 14px 22px;
           text-decoration: none !important;
           color: #133922;
           text-align: center;
         }
-        .mg-home-partner-tile::after {
+        section.partner-grid a.partner.mg-home-partner-tile::after {
           position: absolute;
           left: calc(50% - 60px);
           bottom: 0;
@@ -445,34 +517,56 @@ export const HomePage: React.FC = () => {
           display: block;
           transition: background 0.3s ease-out;
         }
-        .mg-home-partner-tile:hover::after {
+        section.partner-grid a.partner.mg-home-partner-tile:hover::after {
           background: #c2a05b;
         }
         .mg-home-partner-tile .mg-partner-content {
+          width: 100%;
+          min-width: 0;
           transition: transform 0.3s ease;
         }
         .mg-home-partner-tile:hover .mg-partner-content {
-          transform: scale(1.08);
+          transform: scale(1.05);
         }
-        .mg-home-marque-track .mg-home-partner-tile {
-          flex: 0 0 185px;
+        .mg-marque-title {
+          display: block;
+          font-family: DINBoldCondensed, sans-serif;
+          font-size: clamp(0.95rem, 1.15vw, 1.18rem);
+          letter-spacing: 0.08em;
+          line-height: 1.1em;
+          text-transform: uppercase;
+          color: #133922;
+          white-space: nowrap;
+        }
+        .mg-marque-subtitle {
+          display: block;
+          margin-top: 6px;
+          font-family: DINLight, sans-serif;
+          font-size: 0.76rem;
+          line-height: 1.35;
+          letter-spacing: 0.05em;
+          text-transform: uppercase;
+          color: rgba(19, 57, 34, 0.85);
+          text-wrap: balance;
         }
         .mg-home-round-btn {
           width: 46px;
           height: 46px;
           min-width: 46px;
           border-radius: 50%;
-          border: 2px solid #c2a05b;
-          background: transparent;
-          color: #c2a05b;
+          border: 2px solid #7C5F25;
+          background: #ebe7de;
+          color: #7C5F25;
           display: inline-flex;
           align-items: center;
           justify-content: center;
+          padding: 0;
           cursor: pointer;
-          transition: background 0.25s ease, color 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
+          transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
         }
         .mg-home-round-btn:hover:not(:disabled) {
-          background: #c2a05b;
+          background: #7C5F25;
+          border-color: #7C5F25;
           color: #ffffff;
           transform: scale(1.05);
         }
@@ -532,12 +626,6 @@ export const HomePage: React.FC = () => {
             width: 68px;
             top: calc(50% - 34px);
             left: calc(50% - 34px);
-          }
-          .mg-home-marque-track .mg-home-partner-tile {
-            flex: 0 0 156px;
-          }
-          .mg-home-marque-arrow {
-            display: none;
           }
         }
 
@@ -642,24 +730,32 @@ export const HomePage: React.FC = () => {
         .mg-home-split-media-box:hover img {
           transform: scale(1.03);
         }
-        .mg-home-split-copy {
+        section.one-column-image .wrapper .column.mg-home-split-copy {
           flex: 1;
+          width: auto;
           padding: 12px 16px;
-          text-align: center;
+          text-align: left;
           display: flex;
           flex-direction: column;
-          align-items: center;
+          align-items: flex-start;
         }
-        .mg-home-split-copy h2 {
-          text-align: center;
+        section.one-column-image .wrapper .column.mg-home-split-copy h2 {
+          text-align: left;
           text-wrap: balance;
+          width: 100%;
+          max-width: min(100%, 58ch);
         }
-        .mg-home-split-copy p {
-          text-align: center;
+        section.one-column-image .wrapper .column.mg-home-split-copy p {
+          text-align: left;
           text-wrap: pretty;
-          max-width: 540px;
-          margin-left: auto;
-          margin-right: auto;
+          max-width: min(100%, 58ch);
+          margin-left: 0;
+          margin-right: 0;
+        }
+        section.one-column-image .wrapper .column.mg-home-split-copy .button {
+          align-self: flex-start;
+          margin-left: 0;
+          margin-right: 0;
         }
         @media only screen and (max-width: 991px) {
           .mg-home-split-row,
@@ -678,29 +774,54 @@ export const HomePage: React.FC = () => {
             flex: 0 0 auto;
             width: 100%;
           }
-          .mg-home-split-copy {
+          section.one-column-image .wrapper .column.mg-home-split-copy {
             padding: 0;
+            text-align: center;
+            align-items: center;
+          }
+          section.one-column-image .wrapper .column.mg-home-split-copy h2,
+          section.one-column-image .wrapper .column.mg-home-split-copy p {
+            text-align: center;
+            margin-left: auto;
+            margin-right: auto;
+          }
+          section.one-column-image .wrapper .column.mg-home-split-copy .button {
+            align-self: center;
+            margin-left: auto;
+            margin-right: auto;
           }
         }
 
         /* Venues & Partners Grid */
-        .mg-home-venues-grid {
-          margin-top: 52px;
+        section.partner-grid .grid.mg-home-venues-grid {
+          width: 100%;
+          height: auto;
+          margin: 48px auto 0;
           display: grid;
           grid-template-columns: repeat(4, minmax(0, 1fr));
           gap: 28px 20px;
+          align-items: stretch;
+          overflow: visible;
+        }
+        section.partner-grid .grid.mg-home-venues-grid a.partner.mg-home-partner-tile {
+          width: 100%;
+          height: auto;
+          min-height: 96px;
+          margin-bottom: 0;
+          padding: 18px 14px 14px;
+          justify-content: flex-start;
         }
         @media only screen and (max-width: 1024px) {
-          .mg-home-venues-grid {
+          section.partner-grid .grid.mg-home-venues-grid {
             grid-template-columns: repeat(3, minmax(0, 1fr));
           }
         }
         @media only screen and (max-width: 767px) {
-          .mg-home-venues-grid {
+          section.partner-grid .grid.mg-home-venues-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 20px 12px;
           }
-          .mg-home-partner-tile::after {
+          section.partner-grid a.partner.mg-home-partner-tile::after {
             width: 84px;
             left: calc(50% - 42px);
           }
@@ -787,59 +908,48 @@ export const HomePage: React.FC = () => {
           <div className="mg-home-marque-bar">
             <button
               type="button"
-              className="mg-home-round-btn mg-home-marque-arrow"
-              onClick={() => scrollMarquesBy(-1)}
-              aria-label="Scroll marques left"
+              className="mg-home-round-btn mg-home-marque-arrow-prev"
+              onClick={() => setMarquePage((prev) => Math.max(0, prev - 1))}
+              disabled={marquePage === 0}
+              aria-label="Previous fleet marques"
             >
-              <ChevronLeft size={20} />
+              <ChevronLeft size={24} strokeWidth={2.25} />
             </button>
 
-            <div ref={marqueTrackRef} className="mg-home-marque-track">
-              {MARQUE_ITEMS.map((marque) => (
-                <Link
-                  key={marque.name}
-                  to={`/fleet?brand=${encodeURIComponent(marque.brandFilter)}`}
-                  className="partner mg-home-partner-tile"
-                >
-                  <div className="mg-partner-content">
-                    <span
-                      style={{
-                        display: 'block',
-                        fontFamily: 'DINBoldCondensed, sans-serif',
-                        fontSize: '1.35rem',
-                        letterSpacing: '0.1em',
-                        lineHeight: '1.05em',
-                        textTransform: 'uppercase',
-                        color: '#133922',
-                      }}
-                    >
-                      {marque.name}
-                    </span>
-                    <span
-                      style={{
-                        display: 'block',
-                        marginTop: '6px',
-                        fontFamily: 'DINLight, sans-serif',
-                        fontSize: '0.78rem',
-                        letterSpacing: '0.06em',
-                        textTransform: 'uppercase',
-                        color: 'rgba(19, 57, 34, 0.72)',
-                      }}
-                    >
-                      {marque.subtitle}
-                    </span>
+            <div className="mg-home-marque-viewport">
+              <div
+                className="mg-home-marque-track"
+                style={{ transform: `translateX(-${marquePage * 100}%)` }}
+              >
+                {marquePages.map((pageMarques, pageIdx) => (
+                  <div key={`marque-page-${pageIdx}`} className="mg-home-marque-page">
+                    {pageMarques.map((marque) => (
+                      <Link
+                        key={marque.name}
+                        to={`/fleet?brand=${encodeURIComponent(marque.brandFilter)}`}
+                        className="partner mg-home-partner-tile"
+                      >
+                        <div className="mg-partner-content">
+                          <span className="mg-marque-title">{marque.name}</span>
+                          <span className="mg-marque-subtitle">
+                            {noOrphans(marque.subtitle)}
+                          </span>
+                        </div>
+                      </Link>
+                    ))}
                   </div>
-                </Link>
-              ))}
+                ))}
+              </div>
             </div>
 
             <button
               type="button"
-              className="mg-home-round-btn mg-home-marque-arrow"
-              onClick={() => scrollMarquesBy(1)}
-              aria-label="Scroll marques right"
+              className="mg-home-round-btn mg-home-marque-arrow-next"
+              onClick={() => setMarquePage((prev) => Math.min(marquePages.length - 1, prev + 1))}
+              disabled={marquePage >= marquePages.length - 1}
+              aria-label="Next fleet marques"
             >
-              <ChevronRight size={20} />
+              <ChevronRight size={24} strokeWidth={2.25} />
             </button>
           </div>
         </div>
@@ -863,7 +973,7 @@ export const HomePage: React.FC = () => {
                 textWrap: 'balance',
               }}
             >
-              {'WATCH THE STORY OF OUR ROYAL\u00A0FLEET:'}
+              {'WATCH THE STORY OF OUR ROYAL\u00A0FLEET'}
             </h2>
           </div>
         </div>
@@ -1099,9 +1209,13 @@ export const HomePage: React.FC = () => {
                         className="mg-home-round-btn"
                         onClick={() => stepReel(-1)}
                         aria-label="Previous reel frame"
-                        style={{ color: '#fff', background: 'rgba(21,42,22,0.65)' }}
+                        style={{
+                          color: '#fff',
+                          background: 'rgba(21,42,22,0.65)',
+                          borderColor: '#c2a05b',
+                        }}
                       >
-                        <ChevronLeft size={18} />
+                        <ChevronLeft size={20} strokeWidth={2.25} />
                       </button>
                       <button
                         type="button"
@@ -1121,9 +1235,13 @@ export const HomePage: React.FC = () => {
                         className="mg-home-round-btn"
                         onClick={() => stepReel(1)}
                         aria-label="Next reel frame"
-                        style={{ color: '#fff', background: 'rgba(21,42,22,0.65)' }}
+                        style={{
+                          color: '#fff',
+                          background: 'rgba(21,42,22,0.65)',
+                          borderColor: '#c2a05b',
+                        }}
                       >
-                        <ChevronRight size={18} />
+                        <ChevronRight size={20} strokeWidth={2.25} />
                       </button>
                     </div>
                   </div>
@@ -1195,7 +1313,7 @@ export const HomePage: React.FC = () => {
                 textWrap: 'balance',
               }}
             >
-              {'FEATURED CARS FROM OUR WEDDING\u00A0FLEET:'}
+              {'FEATURED CARS FROM OUR WEDDING\u00A0FLEET'}
             </h2>
 
             <div className="controls mg-home-featured-controls">
@@ -1206,7 +1324,7 @@ export const HomePage: React.FC = () => {
                 disabled={carPage === 0}
                 aria-label="Previous fleet vehicles"
               >
-                <ChevronLeft size={20} />
+                <ChevronLeft size={24} strokeWidth={2.25} />
               </button>
               <button
                 type="button"
@@ -1215,7 +1333,7 @@ export const HomePage: React.FC = () => {
                 disabled={carPage >= carPages.length - 1}
                 aria-label="Next fleet vehicles"
               >
-                <ChevronRight size={20} />
+                <ChevronRight size={24} strokeWidth={2.25} />
               </button>
             </div>
           </div>
@@ -1257,7 +1375,7 @@ export const HomePage: React.FC = () => {
                     border: 'none',
                     padding: 0,
                     cursor: 'pointer',
-                    background: idx === carPage ? '#c2a05b' : 'rgba(19,57,34,0.28)',
+                    background: idx === carPage ? '#7C5F25' : 'rgba(19,57,34,0.28)',
                     transition: 'width 0.3s ease, background 0.3s ease',
                   }}
                 />
@@ -1316,7 +1434,7 @@ export const HomePage: React.FC = () => {
                 }}
               >
                 Orchestrate an unmistakable baraat procession with coordinated multi-car escort
-                convoys—pairing your flagship Rolls-Royce, Maybach, or Bentley with 3–4 matching
+                convoys — pairing your flagship Rolls-Royce, Maybach, or Bentley with 3–4 matching
                 Fortuner, Innova Hycross, or Mercedes family vehicles timed under one{' '}
                 {'route\u00A0lead.'}
               </p>
@@ -1330,8 +1448,8 @@ export const HomePage: React.FC = () => {
                   textWrap: 'pretty',
                 }}
               >
-                Every booking includes paint-safe fresh floral &amp; silk ribbon styling—strictly
-                zero harsh tape or glue—backed by our{' '}
+                Every booking includes paint-safe fresh floral &amp; silk ribbon styling, with zero
+                harsh tape or glue, backed by our{' '}
                 <strong style={{ fontFamily: 'DINBoldCondensed, sans-serif', letterSpacing: '0.5px' }}>
                   {GUARANTEE_NOTE.arrivalWindow} early arrival
                 </strong>{' '}
@@ -1371,7 +1489,8 @@ export const HomePage: React.FC = () => {
               >
                 From royal open-canopy baraats and serene vidaais to sangeet nights and pre-wedding
                 photoshoots, our chauffeur-driven fleet anchors celebrations across{' '}
-                {RANCHI_HERITAGE.venues.join(', ')}—with white-glove venue coordination at{' '}
+                {formatList(RANCHI_HERITAGE.venues)} — with{' '}
+                <span style={{ whiteSpace: 'nowrap' }}>white-glove</span> venue coordination at{' '}
                 {'every\u00A0porte-cochère.'}
               </p>
               <p
@@ -1385,8 +1504,8 @@ export const HomePage: React.FC = () => {
                 }}
               >
                 Celebrating beyond the capital? We dispatch outstation wedding fleets across
-                Jharkhand—including {SERVICE_COVERAGE.outstation.join(', ')}—with flatbed staging
-                for heritage vintage classics and transparent {'highway\u00A0quotes.'}
+                Jharkhand, including {formatList(SERVICE_COVERAGE.outstation)}, with flatbed
+                staging for heritage vintage classics and transparent {'highway\u00A0quotes.'}
               </p>
               <Link to="/events" className="button stroke gold w200">
                 SEE PACKAGES
@@ -1433,7 +1552,7 @@ export const HomePage: React.FC = () => {
                 fontSize: '1.15rem',
                 letterSpacing: '0.16em',
                 textTransform: 'uppercase',
-                color: '#c2a05b',
+                color: '#7C5F25',
                 margin: '0 auto',
                 maxWidth: '780px',
                 textWrap: 'pretty',
@@ -1472,7 +1591,7 @@ export const HomePage: React.FC = () => {
                       fontSize: '0.8rem',
                       letterSpacing: '0.06em',
                       textTransform: 'uppercase',
-                      color: 'rgba(19, 57, 34, 0.72)',
+                      color: 'rgba(19, 57, 34, 0.9)',
                     }}
                   >
                     {partner.category}

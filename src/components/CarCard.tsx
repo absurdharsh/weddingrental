@@ -52,7 +52,7 @@ export const CarCard: React.FC<CarCardProps> = ({ car, className = '' }) => {
         <div
           className="info"
           style={{
-            padding: '20px 15px 30px',
+            padding: '22px 20px 28px',
             textAlign: 'center',
             textTransform: 'uppercase',
           }}
@@ -61,11 +61,12 @@ export const CarCard: React.FC<CarCardProps> = ({ car, className = '' }) => {
             className="make-model"
             style={{
               fontFamily: 'DINBoldCondensed, sans-serif',
-              fontSize: '1.25rem',
-              lineHeight: '1.05em',
-              letterSpacing: '1px',
+              fontSize: 'clamp(1.02rem, 1.25vw, 1.22rem)',
+              lineHeight: '1.1em',
+              letterSpacing: '0.8px',
               color: '#133922',
               margin: '0 0 6px',
+              textWrap: 'balance',
             }}
           >
             {car.name}
@@ -75,9 +76,9 @@ export const CarCard: React.FC<CarCardProps> = ({ car, className = '' }) => {
             className="variant"
             style={{
               fontFamily: 'DINBoldCondensed, sans-serif',
-              fontSize: '1rem',
+              fontSize: '0.96rem',
               lineHeight: '1.1em',
-              letterSpacing: '1px',
+              letterSpacing: '0.8px',
               color: '#133922',
               minHeight: '15px',
               margin: 0,
@@ -90,25 +91,15 @@ export const CarCard: React.FC<CarCardProps> = ({ car, className = '' }) => {
           <div
             className="misc"
             style={{
-              padding: '18px 0 20px',
+              padding: '16px 0 18px',
               fontFamily: 'DINLight, sans-serif',
-              fontSize: '0.95rem',
+              fontSize: '0.92rem',
               lineHeight: '1.3em',
+              letterSpacing: '0.04em',
               color: '#133922',
             }}
           >
-            <span>YEAR: {car.year}</span>
-            <span
-              className="line"
-              style={{
-                marginLeft: '10px',
-                marginRight: '10px',
-                opacity: 0.55,
-              }}
-            >
-              |
-            </span>
-            <span>{car.packageBreakdown.baseDurationKm}</span>
+            {car.year} · {car.packageBreakdown.baseDurationKm}
           </div>
 
           <div className="price">
@@ -118,7 +109,7 @@ export const CarCard: React.FC<CarCardProps> = ({ car, className = '' }) => {
                 fontSize: '1.56rem',
                 lineHeight: '0.95em',
                 letterSpacing: '1px',
-                color: '#c2a05b',
+                color: '#7C5F25',
                 margin: 0,
               }}
             >

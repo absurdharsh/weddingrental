@@ -32,13 +32,31 @@ function resolveCarOption(preselected?: string): string {
   return match ? match.name : ALL_CARS[0].name;
 }
 
+function formatIndianDateInput(raw: string): string {
+  const digits = raw.replace(/\D/g, '').slice(0, 8);
+  if (digits.length <= 2) return digits;
+  if (digits.length <= 4) return `${digits.slice(0, 2)}/${digits.slice(2)}`;
+  return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
+}
+
+function parseIndianDate(value: string): Date | null {
+  const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(value.trim());
+  if (!match) return null;
+  const day = Number(match[1]);
+  const month = Number(match[2]);
+  const year = Number(match[3]);
+  if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+  const dt = new Date(year, month - 1, day);
+  if (dt.getFullYear() !== year || dt.getMonth() !== month - 1 || dt.getDate() !== day) {
+    return null;
+  }
+  return dt;
+}
+
 export const ContactBand: React.FC<ContactBandProps> = ({ preselectedCar, id }) => {
-  const todayIso = useMemo(() => {
+  const todayStart = useMemo(() => {
     const now = new Date();
-    const y = now.getFullYear();
-    const m = String(now.getMonth() + 1).padStart(2, '0');
-    const d = String(now.getDate()).padStart(2, '0');
-    return `${y}-${m}-${d}`;
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate());
   }, []);
 
   const [weddingDate, setWeddingDate] = useState('');
@@ -94,7 +112,14 @@ export const ContactBand: React.FC<ContactBandProps> = ({ preselectedCar, id }) 
 
   const validate = () => {
     const next: Record<string, string> = {};
-    if (!weddingDate) next.weddingDate = 'Please choose your wedding date.';
+    const parsedDate = parseIndianDate(weddingDate);
+    if (!weddingDate.trim()) {
+      next.weddingDate = 'Please enter your wedding date (DD/MM/YYYY).';
+    } else if (!parsedDate) {
+      next.weddingDate = 'Enter a valid calendar date in DD/MM/YYYY format.';
+    } else if (parsedDate < todayStart) {
+      next.weddingDate = 'Please choose today or a future wedding date.';
+    }
     if (pickupArea.trim().length < 2) next.pickupArea = 'Please enter pickup area or Ranchi venue.';
     const digits = phone.replace(/\D/g, '');
     if (digits.length < 10) next.phone = 'Enter a valid 10-digit phone or WhatsApp number.';
@@ -129,7 +154,7 @@ export const ContactBand: React.FC<ContactBandProps> = ({ preselectedCar, id }) 
       }}
     >
       <style>{`
-        .wcr-contact-band .wcr-cb-container {
+        section.page-bottom.wcr-contact-band .wcr-cb-container {
           width: 100%;
           max-width: 1240px;
           margin: 0 auto;
@@ -139,85 +164,102 @@ export const ContactBand: React.FC<ContactBandProps> = ({ preselectedCar, id }) 
           gap: 64px;
           align-items: start;
         }
-        .wcr-contact-band h2 {
+        section.page-bottom.wcr-contact-band h2 {
           color: #c2a05b;
           font-family: 'DINCondensed', sans-serif;
           font-size: clamp(2.4rem, 4.2vw, 4rem);
           line-height: 0.95em;
           letter-spacing: 0.28rem;
           text-transform: uppercase;
+          text-align: left;
           margin: 0 0 28px;
           text-wrap: balance;
         }
-        .wcr-contact-band .wcr-cb-info {
-          text-align: center;
+        section.page-bottom.wcr-contact-band .wcr-cb-info {
+          text-align: left;
           display: flex;
           flex-direction: column;
-          align-items: center;
+          align-items: flex-start;
         }
-        .wcr-contact-band .wcr-cb-intro {
+        section.page-bottom.wcr-contact-band .wcr-cb-intro {
           color: rgba(255, 255, 255, 0.88);
           font-family: 'DINLight', sans-serif;
           font-size: 0.98rem;
           line-height: 1.65;
           max-width: 440px;
-          margin: 0 auto 36px;
+          margin: 0 0 36px;
+          text-align: left;
           text-wrap: pretty;
         }
-        .wcr-contact-band .wcr-cb-info h4 {
+        section.page-bottom.wcr-contact-band .wcr-cb-info .contact {
+          width: 100%;
+          margin-top: 0;
+        }
+        section.page-bottom.wcr-contact-band .wcr-cb-info h4 {
           color: #ffffff;
           font-family: 'DINBoldCondensed', sans-serif;
           font-size: 1.35rem;
           letter-spacing: 1.2px;
           text-transform: uppercase;
+          text-align: left;
           margin: 0 0 22px;
           text-wrap: balance;
         }
-        .wcr-contact-band ul.wcr-cb-icons {
+        section.page-bottom.wcr-contact-band ul.wcr-cb-icons {
           list-style: none;
           margin: 0;
           padding: 0;
           display: flex;
           flex-direction: column;
-          align-items: center;
+          align-items: stretch;
           gap: 14px;
         }
-        .wcr-contact-band ul.wcr-cb-icons li {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 12px;
+        section.page-bottom.wcr-contact-band .contact-info .contact ul.wcr-cb-icons li {
+          display: grid;
+          grid-template-columns: 24px 1fr;
+          align-items: start;
+          column-gap: 14px;
+          margin: 0;
           color: #ffffff;
           font-family: 'DINLight', sans-serif;
           font-size: 0.98rem;
-          text-align: center;
+          line-height: 1.5;
+          text-align: left;
           text-wrap: pretty;
         }
-        .wcr-contact-band ul.wcr-cb-icons li span.icon {
+        section.page-bottom.wcr-contact-band .contact-info .contact ul.wcr-cb-icons li span:first-child,
+        section.page-bottom.wcr-contact-band .contact-info .contact ul.wcr-cb-icons li span.icon {
+          width: 24px;
           min-width: 24px;
+          margin: 2px 0 0;
           display: inline-flex;
           align-items: center;
           justify-content: center;
           color: #c2a05b;
         }
-        .wcr-contact-band ul.wcr-cb-icons li a {
+        section.page-bottom.wcr-contact-band .contact-info .contact ul.wcr-cb-icons li span:nth-child(2),
+        section.page-bottom.wcr-contact-band .contact-info .contact ul.wcr-cb-icons li a {
+          margin-left: 0;
           color: #ffffff;
+          text-align: left;
+        }
+        section.page-bottom.wcr-contact-band .contact-info .contact ul.wcr-cb-icons li a {
           text-decoration: none;
           transition: color 0.25s ease;
         }
-        .wcr-contact-band ul.wcr-cb-icons li a:hover {
+        section.page-bottom.wcr-contact-band .contact-info .contact ul.wcr-cb-icons li a:hover {
           color: #c2a05b;
           text-decoration: underline;
         }
-        .wcr-contact-band .wcr-cb-field {
+        section.page-bottom.wcr-contact-band .wcr-cb-field {
           position: relative;
           margin-bottom: 18px;
         }
-        .wcr-contact-band .wcr-cb-field.error::after {
+        section.page-bottom.wcr-contact-band .wcr-cb-field.error::after {
           display: none !important;
           content: none !important;
         }
-        .wcr-contact-band .wcr-cb-label {
+        section.page-bottom.wcr-contact-band .wcr-cb-label {
           display: block;
           font-family: 'DINCondensed', 'DINMediumCondensed', sans-serif;
           font-size: 0.92rem;
@@ -226,31 +268,34 @@ export const ContactBand: React.FC<ContactBandProps> = ({ preselectedCar, id }) 
           color: #c2a05b;
           margin-bottom: 2px;
         }
-        .wcr-contact-band .wcr-cb-input,
-        .wcr-contact-band .wcr-cb-select {
+        section.page-bottom.wcr-contact-band .form-wrapper .field .wcr-cb-input,
+        section.page-bottom.wcr-contact-band .form-wrapper .field .wcr-cb-select {
           width: 100%;
           background: transparent;
           border: none;
           border-bottom: 2px solid #ffffff;
           border-radius: 0;
           padding: 12px 0 12px;
+          margin-bottom: 0;
           font-family: 'DINCondensed', 'DINMediumCondensed', sans-serif;
           font-size: 1.12rem;
-          letter-spacing: 0.7px;
+          letter-spacing: 0.5px;
+          text-transform: none;
           color: #ffffff;
           outline: none;
           transition: border-color 0.25s ease;
           color-scheme: dark;
         }
-        .wcr-contact-band .wcr-cb-input:focus,
-        .wcr-contact-band .wcr-cb-select:focus {
+        section.page-bottom.wcr-contact-band .form-wrapper .field .wcr-cb-input:focus,
+        section.page-bottom.wcr-contact-band .form-wrapper .field .wcr-cb-select:focus {
           border-bottom-color: #c2a05b;
         }
-        .wcr-contact-band .wcr-cb-input::placeholder {
-          color: rgba(194, 160, 91, 0.85);
-          text-transform: uppercase;
+        section.page-bottom.wcr-contact-band .form-wrapper .field .wcr-cb-input::placeholder {
+          color: rgba(255, 255, 255, 0.72);
+          text-transform: none;
+          opacity: 1;
         }
-        .wcr-contact-band .wcr-cb-select {
+        section.page-bottom.wcr-contact-band .form-wrapper .field .wcr-cb-select {
           appearance: none;
           -webkit-appearance: none;
           cursor: pointer;
@@ -262,51 +307,56 @@ export const ContactBand: React.FC<ContactBandProps> = ({ preselectedCar, id }) 
           background-size: 6px 6px, 6px 6px;
           background-repeat: no-repeat;
         }
-        .wcr-contact-band .wcr-cb-select option,
-        .wcr-contact-band .wcr-cb-select optgroup {
+        section.page-bottom.wcr-contact-band .form-wrapper .field .wcr-cb-select option,
+        section.page-bottom.wcr-contact-band .form-wrapper .field .wcr-cb-select optgroup {
           background-color: #152a16;
           color: #ffffff;
+          text-transform: none;
         }
-        .wcr-contact-band .wcr-cb-error {
+        section.page-bottom.wcr-contact-band .wcr-cb-error {
           display: block;
           color: #f3c68c;
           font-family: 'DINRegular', sans-serif;
           font-size: 0.82rem;
           margin-top: 6px;
         }
-        .wcr-contact-band .wcr-cb-consent {
+        section.page-bottom.wcr-contact-band .wcr-cb-consent {
           border: none;
           margin: 14px 0 0;
           padding: 0;
           display: flex;
           flex-direction: column;
         }
-        .wcr-contact-band .wcr-cb-consent label {
+        section.page-bottom.wcr-contact-band .wcr-cb-consent label {
           display: flex;
           align-items: center;
           gap: 12px;
           cursor: pointer;
-          color: #c2a05b;
+          color: rgba(255, 255, 255, 0.92);
           font-family: 'DINLight', sans-serif;
           font-size: 0.92rem;
           padding: 10px 0;
         }
-        .wcr-contact-band .wcr-cb-consent input[type='checkbox'] {
+        section.page-bottom.wcr-contact-band .wcr-cb-consent input[type='checkbox'] {
           width: 18px;
           height: 18px;
           accent-color: #c2a05b;
           cursor: pointer;
           flex-shrink: 0;
         }
-        .wcr-contact-band .wcr-cb-actions {
+        section.page-bottom.wcr-contact-band .form-wrapper .submit.wcr-cb-actions {
           display: flex;
-          justify-content: flex-end;
+          justify-content: flex-start;
           align-items: center;
           gap: 16px;
           padding-top: 22px;
           flex-wrap: wrap;
         }
-        .wcr-contact-band .wcr-cb-submit {
+        section.page-bottom.wcr-contact-band .form-wrapper .submit.wcr-cb-actions::after {
+          display: none;
+        }
+        section.page-bottom.wcr-contact-band .form-wrapper .submit .wcr-cb-submit {
+          float: none;
           color: #ffffff !important;
           background: transparent;
           border: 2px solid #c2a05b;
@@ -317,7 +367,7 @@ export const ContactBand: React.FC<ContactBandProps> = ({ preselectedCar, id }) 
           text-transform: uppercase;
           cursor: pointer;
         }
-        .wcr-contact-band .wcr-cb-success {
+        section.page-bottom.wcr-contact-band .wcr-cb-success {
           margin-top: 24px;
           padding: 18px 20px;
           border: 1px solid #c2a05b;
@@ -326,7 +376,7 @@ export const ContactBand: React.FC<ContactBandProps> = ({ preselectedCar, id }) 
           flex-direction: column;
           gap: 12px;
         }
-        .wcr-contact-band .wcr-cb-success-head {
+        section.page-bottom.wcr-contact-band .wcr-cb-success-head {
           display: flex;
           align-items: center;
           gap: 10px;
@@ -337,15 +387,34 @@ export const ContactBand: React.FC<ContactBandProps> = ({ preselectedCar, id }) 
           text-transform: uppercase;
         }
         @media only screen and (max-width: 991px) {
-          .wcr-contact-band .wcr-cb-container {
+          section.page-bottom.wcr-contact-band .wcr-cb-container {
             grid-template-columns: 1fr;
             gap: 48px;
             padding: 0 22px;
           }
-          .wcr-contact-band .form-wrapper h2 {
+          section.page-bottom.wcr-contact-band .form-wrapper {
+            padding-top: 0;
+          }
+        }
+        @media only screen and (max-width: 767px) {
+          section.page-bottom.wcr-contact-band h2,
+          section.page-bottom.wcr-contact-band .wcr-cb-info h4 {
             text-align: center;
           }
-          .wcr-contact-band .wcr-cb-actions {
+          section.page-bottom.wcr-contact-band .wcr-cb-info {
+            align-items: center;
+            text-align: center;
+          }
+          section.page-bottom.wcr-contact-band .wcr-cb-intro {
+            margin: 0 auto 36px;
+            text-align: center;
+          }
+          section.page-bottom.wcr-contact-band ul.wcr-cb-icons {
+            width: fit-content;
+            max-width: 100%;
+            margin: 0 auto;
+          }
+          section.page-bottom.wcr-contact-band .form-wrapper .submit.wcr-cb-actions {
             justify-content: center;
           }
         }
@@ -412,12 +481,15 @@ export const ContactBand: React.FC<ContactBandProps> = ({ preselectedCar, id }) 
               </label>
               <input
                 id="wcr-inquiry-date"
-                type="date"
+                type="text"
+                inputMode="numeric"
+                autoComplete="off"
+                maxLength={10}
+                placeholder="DD/MM/YYYY"
                 className="wcr-cb-input"
-                min={todayIso}
                 value={weddingDate}
                 onChange={(e) => {
-                  setWeddingDate(e.target.value);
+                  setWeddingDate(formatIndianDateInput(e.target.value));
                   if (errors.weddingDate) setErrors((prev) => ({ ...prev, weddingDate: '' }));
                 }}
                 aria-invalid={Boolean(errors.weddingDate)}

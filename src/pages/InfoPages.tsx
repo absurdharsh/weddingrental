@@ -39,6 +39,21 @@ const formatInr = (amount: number) =>
 const preventOrphan = (text: string): string =>
   text.trim().replace(/\s+(\S+)$/, '\u00A0$1');
 
+const renderText = (text: string): React.ReactNode => {
+  const safe = preventOrphan(text);
+  const parts = safe.split(/(white-glove)/gi);
+  if (parts.length === 1) return safe;
+  return parts.map((part, idx) =>
+    /^white-glove$/i.test(part) ? (
+      <span key={idx} style={{ whiteSpace: 'nowrap' }}>
+        {part}
+      </span>
+    ) : (
+      part
+    )
+  );
+};
+
 function useSlideInRef<T extends HTMLElement = HTMLElement>(dep?: unknown) {
   const containerRef = useRef<T | null>(null);
 
@@ -183,11 +198,15 @@ const INFO_STYLES = `
     font-size: 1rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #c2a05b;
+    color: #7C5F25;
     margin: 0 auto 36px;
     text-align: center;
     text-wrap: balance;
     max-width: 760px;
+  }
+
+  .info-band.green .info-band-sub {
+    color: #c2a05b;
   }
 
   .info-stats-grid {
@@ -208,7 +227,7 @@ const INFO_STYLES = `
     font-family: DINBoldCondensed, sans-serif;
     font-size: 2.3rem;
     line-height: 1;
-    color: #c2a05b;
+    color: #7C5F25;
     margin: 0 0 8px;
     text-transform: uppercase;
   }
@@ -270,6 +289,14 @@ const INFO_STYLES = `
     text-wrap: pretty;
   }
 
+  .info-split-copy .info-copy,
+  .info-copy.info-prose {
+    width: 100%;
+    max-width: 58ch;
+    text-align: left;
+    text-wrap: pretty;
+  }
+
   .info-band.green .info-copy {
     color: rgba(255, 255, 255, 0.88);
   }
@@ -314,16 +341,20 @@ const INFO_STYLES = `
     font-size: 0.88rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #c2a05b;
+    color: #7C5F25;
     margin: 0;
     text-align: center;
     text-wrap: balance;
   }
 
+  .faq-concierge-banner .info-card-meta {
+    color: #c2a05b;
+  }
+
   .info-card-rate {
     font-family: DINBoldCondensed, sans-serif;
     font-size: 1.75rem;
-    color: #c2a05b;
+    color: #7C5F25;
     margin: 4px 0;
     text-transform: uppercase;
   }
@@ -369,7 +400,7 @@ const INFO_STYLES = `
   .info-milestone-year {
     font-family: DINBoldCondensed, sans-serif;
     font-size: 2rem;
-    color: #c2a05b;
+    color: #7C5F25;
     line-height: 1;
   }
 
@@ -427,7 +458,7 @@ const INFO_STYLES = `
     font-size: 0.82rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #c2a05b;
+    color: #7C5F25;
     margin: 0 0 8px;
   }
 
@@ -473,7 +504,8 @@ const INFO_STYLES = `
 
   .story-filter-btn.active,
   .story-filter-btn:hover {
-    background: #c2a05b;
+    background: #7C5F25;
+    border-color: #7C5F25;
     color: #ffffff;
   }
 
@@ -564,7 +596,7 @@ const INFO_STYLES = `
   .faq-row-num {
     font-family: DINBoldCondensed, sans-serif;
     font-size: 1.25rem;
-    color: #c2a05b;
+    color: #7C5F25;
     flex-shrink: 0;
   }
 
@@ -580,7 +612,7 @@ const INFO_STYLES = `
   }
 
   .faq-row-chevron {
-    color: #c2a05b;
+    color: #7C5F25;
     transition: transform 0.28s ease;
     flex-shrink: 0;
   }
@@ -606,13 +638,13 @@ const INFO_STYLES = `
 
   .faq-row-answer {
     padding: 0 32px 24px;
-    max-width: 780px;
+    max-width: 58ch;
     margin: 0 auto;
     font-family: DINLight, sans-serif;
     font-size: 1rem;
     line-height: 1.7;
     color: #133922;
-    text-align: center;
+    text-align: left;
     text-wrap: pretty;
   }
 
@@ -704,7 +736,7 @@ const INFO_STYLES = `
   }
 
   .sitemap-list a:hover {
-    color: #c2a05b;
+    color: #7C5F25;
   }
 
   .info-contact-cards {
@@ -785,7 +817,7 @@ const InfoHero: React.FC<InfoHeroProps> = ({ eyebrow, title, lead }) => (
     <div className="info-container">
       <p className="info-eyebrow">{eyebrow}</p>
       <h1>{title}</h1>
-      <p className="info-hero-lead">{preventOrphan(lead)}</p>
+      <p className="info-hero-lead">{renderText(lead)}</p>
     </div>
   </section>
 );
@@ -888,13 +920,16 @@ export const AboutPage: React.FC = () => {
       <section className="info-band sand">
         <div className="info-container">
           <h2 className="info-band-title">CHAUFFEUR &amp; PROTOCOL STANDARDS</h2>
-          <p className="info-band-sub">Strictly Chauffeur-Driven · White-Glove Ceremonial Dress Code</p>
+          <p className="info-band-sub">
+            Strictly Chauffeur-Driven ·{' '}
+            <span style={{ whiteSpace: 'nowrap' }}>White-Glove</span> Ceremonial Dress Code
+          </p>
 
           <div className="info-grid-3">
             <article className="info-card mg-slide-left">
-              <UserCheck size={28} color="#c2a05b" aria-hidden="true" />
+              <UserCheck size={28} color="#7C5F25" aria-hidden="true" />
               <h3>Modern Luxury Livery</h3>
-              <p className="info-copy" style={{ margin: 0 }}>
+              <p className="info-copy info-prose" style={{ margin: 0 }}>
                 {preventOrphan(
                   'Chauffeurs assigned to the Rolls-Royce Ghost, Maybach S680, Bentley, Range Rover, BMW 7 Series, and Audi A8 L arrive in tailored dark suits, crisp white shirts, and white gloves for door & umbrella protocol.'
                 )}
@@ -902,9 +937,9 @@ export const AboutPage: React.FC = () => {
             </article>
 
             <article className="info-card mg-slide-right">
-              <Award size={28} color="#c2a05b" aria-hidden="true" />
+              <Award size={28} color="#7C5F25" aria-hidden="true" />
               <h3>Vintage Concours Attire</h3>
-              <p className="info-copy" style={{ margin: 0 }}>
+              <p className="info-copy info-prose" style={{ margin: 0 }}>
                 {preventOrphan(
                   'Heritage models including the 1923 Rolls-Royce Silver Ghost are piloted by concours chauffeurs in classic ceremonial attire or traditional turbaned livery on request, paired with a mechanical attendant.'
                 )}
@@ -912,9 +947,9 @@ export const AboutPage: React.FC = () => {
             </article>
 
             <article className="info-card mg-slide-left">
-              <ShieldCheck size={28} color="#c2a05b" aria-hidden="true" />
+              <ShieldCheck size={28} color="#7C5F25" aria-hidden="true" />
               <h3>Standby Backup Guarantee</h3>
-              <p className="info-copy" style={{ margin: 0 }}>
+              <p className="info-copy info-prose" style={{ margin: 0 }}>
                 {preventOrphan(
                   'During busy November–February and April–May lagan nights, a pre-detailed standby luxury vehicle remains on call at our Kanke Road hub so your muhurat never slips.'
                 )}
@@ -1032,7 +1067,7 @@ export const ConvoyPage: React.FC = () => {
                 <ul className="info-checklist">
                   {tier.highlights.map((item) => (
                     <li key={item}>
-                      <Check size={16} color="#c2a05b" style={{ flexShrink: 0, marginTop: 3 }} />
+                      <Check size={16} color="#7C5F25" style={{ flexShrink: 0, marginTop: 3 }} />
                       <span>{preventOrphan(item)}</span>
                     </li>
                   ))}
@@ -1060,23 +1095,23 @@ export const ConvoyPage: React.FC = () => {
 
           <div className="info-grid-2">
             <div className="info-card mg-slide-left">
-              <Flower2 size={28} color="#c2a05b" aria-hidden="true" />
+              <Flower2 size={28} color="#7C5F25" aria-hidden="true" />
               <h3>Permitted &amp; Recommended</h3>
               <ul className="info-checklist">
                 <li>
-                  <Check size={16} color="#c2a05b" style={{ flexShrink: 0, marginTop: 3 }} />
+                  <Check size={16} color="#7C5F25" style={{ flexShrink: 0, marginTop: 3 }} />
                   <span>{preventOrphan('Soft cotton, organza, or satin ribbons tied around mirrors and handles')}</span>
                 </li>
                 <li>
-                  <Check size={16} color="#c2a05b" style={{ flexShrink: 0, marginTop: 3 }} />
+                  <Check size={16} color="#7C5F25" style={{ flexShrink: 0, marginTop: 3 }} />
                   <span>{preventOrphan('Padded florist foam collars and paint-safe suction cups on modern clearcoats')}</span>
                 </li>
                 <li>
-                  <Check size={16} color="#c2a05b" style={{ flexShrink: 0, marginTop: 3 }} />
+                  <Check size={16} color="#7C5F25" style={{ flexShrink: 0, marginTop: 3 }} />
                   <span>{preventOrphan('Colour-matched orchids, ivory roses, tuberose, jasmine, and marigold strands')}</span>
                 </li>
                 <li>
-                  <Check size={16} color="#c2a05b" style={{ flexShrink: 0, marginTop: 3 }} />
+                  <Check size={16} color="#7C5F25" style={{ flexShrink: 0, marginTop: 3 }} />
                   <span>{preventOrphan('Outside wedding florists welcome at zero extra surcharge with prior coordination')}</span>
                 </li>
               </ul>
@@ -1170,8 +1205,8 @@ export const EventsPage: React.FC = () => {
               >
                 <p className="info-card-meta">{pkg.subtitle}</p>
                 <h3>{pkg.title}</h3>
-                <p className="info-copy" style={{ margin: 0 }}>
-                  {preventOrphan(pkg.description)}
+                <p className="info-copy info-prose" style={{ margin: 0 }}>
+                  {renderText(pkg.description)}
                 </p>
                 <p
                   style={{
@@ -1183,7 +1218,7 @@ export const EventsPage: React.FC = () => {
                     textTransform: 'uppercase',
                   }}
                 >
-                  Recommended: <span style={{ color: '#c2a05b' }}>{pkg.recommended}</span>
+                  Recommended: <span style={{ color: '#7C5F25' }}>{pkg.recommended}</span>
                 </p>
               </article>
             ))}
@@ -1235,7 +1270,7 @@ export const EventsPage: React.FC = () => {
                 className={`info-card ${idx % 2 === 0 ? 'mg-slide-left' : 'mg-slide-right'}`}
               >
                 <h3>{item.question}</h3>
-                <p className="info-copy" style={{ margin: 0, fontSize: '0.94rem' }}>
+                <p className="info-copy info-prose" style={{ margin: 0, fontSize: '0.94rem' }}>
                   {preventOrphan(item.answer)}
                 </p>
               </article>
@@ -1382,13 +1417,13 @@ export const StoriesPage: React.FC = () => {
                       fontSize: '0.92rem',
                       letterSpacing: '0.08em',
                       textTransform: 'uppercase',
-                      color: '#c2a05b',
+                      color: '#7C5F25',
                       margin: 0,
                     }}
                   >
                     {story.carName}
                   </p>
-                  <p className="info-copy" style={{ margin: '6px 0 0', fontSize: '0.94rem' }}>
+                  <p className="info-copy info-prose" style={{ margin: '6px 0 0', fontSize: '0.94rem' }}>
                     {preventOrphan(story.excerpt)}
                   </p>
                 </div>
@@ -1512,7 +1547,7 @@ export const ContactPage: React.FC = () => {
         <div className="info-container">
           <div className="info-contact-cards">
             <div className="info-card mg-slide-left">
-              <MapPin size={26} color="#c2a05b" aria-hidden="true" />
+              <MapPin size={26} color="#7C5F25" aria-hidden="true" />
               <h3>Showroom Address</h3>
               <p className="info-copy" style={{ margin: 0 }}>
                 {CONTACT_INFO.company}
@@ -1524,7 +1559,7 @@ export const ContactPage: React.FC = () => {
             </div>
 
             <div className="info-card mg-slide-right">
-              <Phone size={26} color="#c2a05b" aria-hidden="true" />
+              <Phone size={26} color="#7C5F25" aria-hidden="true" />
               <h3>Direct Concierge</h3>
               <p className="info-copy" style={{ margin: 0 }}>
                 <a href={CONTACT_INFO.phoneHref} style={{ color: '#133922', fontWeight: 600 }}>
@@ -1539,7 +1574,7 @@ export const ContactPage: React.FC = () => {
             </div>
 
             <div className="info-card mg-slide-left">
-              <Clock size={26} color="#c2a05b" aria-hidden="true" />
+              <Clock size={26} color="#7C5F25" aria-hidden="true" />
               <h3>Opening Hours</h3>
               <p className="info-copy" style={{ margin: 0 }}>
                 {CONTACT_INFO.hoursWeekday}
@@ -1624,19 +1659,19 @@ export const LegalPage: React.FC = () => {
           {activeSlug === 'privacy' && (
             <div className="info-card mg-slide-left">
               <h3>Client Privacy &amp; Discretion</h3>
-              <p className="info-copy">
+              <p className="info-copy info-prose">
                 {preventOrphan(
                   'We collect only the information required to confirm vehicle availability and stage your wedding arrival — typically your wedding date, pickup venue/area, preferred vehicle, and phone or WhatsApp number.'
                 )}
               </p>
-              <p className="info-copy">
+              <p className="info-copy info-prose">
                 {preventOrphan(
                   'Family addresses, guest itineraries, and event photography are never sold or shared with third-party marketers. Client event photos are published in our gallery solely with explicit couple or family approval.'
                 )}
               </p>
-              <p className="info-copy" style={{ margin: '0 auto' }}>
+              <p className="info-copy info-prose" style={{ margin: '0 auto' }}>
                 To request deletion of your inquiry record, email{' '}
-                <a href={`mailto:${CONTACT_INFO.email}`} style={{ color: '#c2a05b' }}>
+                <a href={`mailto:${CONTACT_INFO.email}`} style={{ color: '#7C5F25' }}>
                   {CONTACT_INFO.email}
                 </a>
                 .
@@ -1647,12 +1682,12 @@ export const LegalPage: React.FC = () => {
           {activeSlug === 'consent' && (
             <div className="info-card mg-slide-right">
               <h3>Inquiry &amp; WhatsApp Consent</h3>
-              <p className="info-copy">
+              <p className="info-copy info-prose">
                 {preventOrphan(
                   'By submitting the availability form or clicking a WhatsApp reservation link, you consent to Wedding Car Rental Ranchi contacting you regarding vehicle availability, package quotes, floral styling coordination, and dispatch timing for your stated event date.'
                 )}
               </p>
-              <p className="info-copy" style={{ margin: '0 auto' }}>
+              <p className="info-copy info-prose" style={{ margin: '0 auto' }}>
                 {preventOrphan(
                   'We do not send automated promotional spam. You may withdraw consent at any time by replying STOP on WhatsApp or emailing our Kanke Road concierge desk.'
                 )}
@@ -1668,7 +1703,7 @@ export const LegalPage: React.FC = () => {
                   className={`info-card ${idx % 2 === 0 ? 'mg-slide-left' : 'mg-slide-right'}`}
                 >
                   <h3>{item.question}</h3>
-                  <p className="info-copy" style={{ margin: 0, fontSize: '0.96rem' }}>
+                  <p className="info-copy info-prose" style={{ margin: 0, fontSize: '0.96rem' }}>
                     {preventOrphan(item.answer)}
                   </p>
                 </article>
@@ -1679,7 +1714,7 @@ export const LegalPage: React.FC = () => {
           {activeSlug === 'hours' && (
             <div className="info-grid-2">
               <div className="info-card mg-slide-left">
-                <Clock size={26} color="#c2a05b" aria-hidden="true" />
+                <Clock size={26} color="#7C5F25" aria-hidden="true" />
                 <h3>Showroom Viewing &amp; Bookings</h3>
                 <p className="info-copy" style={{ margin: 0 }}>
                   {CONTACT_INFO.hoursWeekday}
@@ -1688,7 +1723,7 @@ export const LegalPage: React.FC = () => {
                 </p>
               </div>
               <div className="info-card mg-slide-right">
-                <Car size={26} color="#c2a05b" aria-hidden="true" />
+                <Car size={26} color="#7C5F25" aria-hidden="true" />
                 <h3>Chauffeur Dispatch Window</h3>
                 <p className="info-copy" style={{ margin: 0 }}>
                   {CONTACT_INFO.hoursPeak}
