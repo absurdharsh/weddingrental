@@ -171,6 +171,11 @@ const INFO_STYLES = `
     color: #133922;
   }
 
+  .info-band.grey .info-band-sub,
+  .info-band.grey .info-milestone-year {
+    color: #644B1A;
+  }
+
   .info-band.green {
     background-color: #152a16;
     color: #ffffff;

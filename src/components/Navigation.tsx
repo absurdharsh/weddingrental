@@ -214,6 +214,7 @@ export const Navigation: React.FC<NavigationProps> = ({
           width: 100%;
           display: grid;
           grid-template-columns: 1fr auto 1fr;
+          column-gap: 28px;
           align-items: end;
           padding: 0 40px;
         }
@@ -243,10 +244,10 @@ export const Navigation: React.FC<NavigationProps> = ({
           text-transform: uppercase;
         }
         header.ds.wcr-ds-header nav.wcr-ds-nav ul.left {
-          padding-right: 32px;
+          padding-right: 12px;
         }
         header.ds.wcr-ds-header nav.wcr-ds-nav ul.right {
-          padding-left: 32px;
+          padding-left: 12px;
         }
         header.ds.wcr-ds-header nav.wcr-ds-nav ul li {
           display: inline-block;
@@ -284,7 +285,7 @@ export const Navigation: React.FC<NavigationProps> = ({
           background-color: #152a16;
           border: 1px solid rgba(194, 160, 91, 0.55);
           padding: 10px 18px 4px;
-          height: 110px;
+          height: 108px;
           align-items: center;
           box-shadow: 0 10px 24px -6px rgba(21, 42, 22, 0.28);
         }
@@ -307,6 +308,7 @@ export const Navigation: React.FC<NavigationProps> = ({
           }
           header.ds.wcr-ds-header nav.wcr-ds-nav {
             height: 92px;
+            column-gap: 20px;
             padding: 0 28px;
           }
           header.ds.wcr-ds-header .wcr-ds-logo-link {
@@ -336,10 +338,10 @@ export const Navigation: React.FC<NavigationProps> = ({
             margin: 0 0 -4px;
           }
           header.ds.wcr-ds-header nav.wcr-ds-nav ul.left {
-            padding-right: 18px;
+            padding-right: 8px;
           }
           header.ds.wcr-ds-header nav.wcr-ds-nav ul.right {
-            padding-left: 18px;
+            padding-left: 8px;
           }
         }
 
