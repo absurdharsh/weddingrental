@@ -235,8 +235,8 @@ export const SearchOverlay: React.FC<SearchOverlayProps> = ({ isOpen, onClose })
           gap: 10px;
         }
         .wcr-global-search .wcr-gs-chip {
-          background: none;
-          border: 1px solid rgba(255, 255, 255, 0.75);
+          background-color: #152a16;
+          border: 1px solid #152a16;
           color: #ffffff;
           font-family: 'DINMediumCondensed', sans-serif;
           font-size: 0.95rem;
@@ -247,9 +247,9 @@ export const SearchOverlay: React.FC<SearchOverlayProps> = ({ isOpen, onClose })
           transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
         }
         .wcr-global-search .wcr-gs-chip:hover {
-          background-color: #152a16;
-          border-color: #152a16;
-          color: #c2a05b;
+          background-color: #133922;
+          border-color: #c2a05b;
+          color: #ffffff;
         }
         .wcr-global-search .wcr-gs-results {
           margin-top: 48px;

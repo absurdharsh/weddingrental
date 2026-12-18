@@ -76,6 +76,11 @@
   color: #7C5F25;
 }
 
+.grey .gold,
+.bg-grey .gold {
+  color: #644B1A;
+}
+
 .bg-green .gold,
 .green .gold,
 section.page-bottom .gold,
@@ -1365,7 +1370,7 @@ section.one-column.grey .heading h2 {
 }
 
 section.one-column.grey .heading h3 {
-  color: #7C5F25;
+  color: #644B1A;
 }
 
 section.one-column.grey .column {
