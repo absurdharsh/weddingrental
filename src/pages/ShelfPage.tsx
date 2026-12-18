@@ -1,9 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, RotateCw } from 'lucide-react';
+import { Calendar, ChevronLeft, ChevronRight, MessageCircle, RotateCw, ShieldCheck } from 'lucide-react';
 import type { CarItem } from '../data/fleet';
+import { buildWhatsAppUrl } from '../data/policies';
 import { CarShelf3D } from '../components/CarShelf3D';
 import { SplitText } from '../components/reactbits/SplitText';
+import { QuickInquiryPanel } from '../components/QuickInquiryPanel';
+import { TrustFaqModal } from '../components/TrustFaqModal';
 
 interface ShelfPageProps {
   items: CarItem[];
@@ -50,6 +53,8 @@ export const ShelfPage: React.FC<ShelfPageProps> = ({
 }) => {
   const navigate = useNavigate();
   const [isFlipped, setIsFlipped] = useState(false);
+  const [inquiryOpen, setInquiryOpen] = useState(false);
+  const [trustOpen, setTrustOpen] = useState(false);
 
   const safeIndex = Math.max(0, Math.min(activeIndex, items.length - 1));
   const activeCar = items[safeIndex] ?? items[0];
@@ -86,8 +91,84 @@ export const ShelfPage: React.FC<ShelfPageProps> = ({
           left: var(--gutter);
           z-index: 20;
           max-width: 20.833%;
+          min-width: 14.5em;
           width: 100%;
           pointer-events: none;
+        }
+
+        .shelf_actions {
+          margin-top: 0.9em;
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.45em;
+          pointer-events: auto;
+        }
+
+        .shelf_action_wa {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 0.42em;
+          height: 2.35em;
+          padding: 0 0.85em;
+          background-color: var(--color-gold);
+          color: var(--color-wine-deep);
+          font-weight: 600;
+          border: 0.5px solid var(--color-gold);
+          transition: background-color 0.2s ease, opacity 0.2s ease;
+        }
+
+        .shelf_action_wa:hover,
+        .shelf_action_wa:focus-visible {
+          background-color: var(--color-gold-light);
+        }
+
+        .shelf_action_ghost {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 0.4em;
+          height: 2.35em;
+          padding: 0 0.75em;
+          border: 0.5px solid var(--color-gold-dim);
+          background-color: rgba(34, 4, 11, 0.82);
+          color: var(--color-ivory);
+          transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .shelf_action_ghost:hover,
+        .shelf_action_ghost:focus-visible {
+          border-color: var(--color-gold);
+          color: var(--color-gold-light);
+          background-color: rgba(34, 4, 11, 0.94);
+        }
+
+        .shelf_trust_inline {
+          display: none;
+        }
+
+        .shelf_trust_desktop {
+          position: absolute;
+          bottom: 1.75em;
+          left: var(--gutter);
+          z-index: 25;
+          display: inline-flex;
+          align-items: center;
+          gap: 0.45em;
+          height: 2.35em;
+          padding: 0 0.85em;
+          border: 0.5px solid var(--color-gold-dim);
+          background-color: rgba(34, 4, 11, 0.76);
+          color: var(--color-ivory);
+          opacity: 0.82;
+          transition: opacity 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+        }
+
+        .shelf_trust_desktop:hover,
+        .shelf_trust_desktop:focus-visible {
+          opacity: 1;
+          border-color: var(--color-gold);
+          color: var(--color-gold-light);
         }
 
         .shelf_reviews {
@@ -127,6 +208,15 @@ export const ShelfPage: React.FC<ShelfPageProps> = ({
             right: var(--gutter);
             width: calc(100% - (var(--gutter) * 2));
             max-width: none;
+            min-width: 0;
+          }
+
+          .shelf_trust_desktop {
+            display: none;
+          }
+
+          .shelf_trust_inline {
+            display: inline-flex;
           }
 
           .shelf_controls {
@@ -199,6 +289,39 @@ export const ShelfPage: React.FC<ShelfPageProps> = ({
               </div>
             ))}
           </div>
+
+          <div className="shelf_actions" aria-label="Quick booking actions">
+            <a
+              href={buildWhatsAppUrl(activeCar.name)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="shelf_action_wa"
+              aria-label={`WhatsApp inquiry for ${activeCar.name}`}
+            >
+              <MessageCircle size={13} aria-hidden="true" />
+              <span className="eyebrow paragraph-xxs">WhatsApp</span>
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setInquiryOpen(true)}
+              className="shelf_action_ghost"
+              aria-label={`Check availability date for ${activeCar.name}`}
+            >
+              <Calendar size={12} color="#D4AF37" aria-hidden="true" />
+              <span className="eyebrow paragraph-xxs">Check Date</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setTrustOpen(true)}
+              className="shelf_action_ghost shelf_trust_inline"
+              aria-label="Open heritage, guarantee, and FAQ details"
+            >
+              <ShieldCheck size={12} color="#D4AF37" aria-hidden="true" />
+              <span className="eyebrow paragraph-xxs">Est. 2002 · FAQ</span>
+            </button>
+          </div>
         </section>
 
         {/* Center 3D Car Shelf */}
@@ -210,6 +333,17 @@ export const ShelfPage: React.FC<ShelfPageProps> = ({
           isFlipped={isFlipped}
           onFlipChange={setIsFlipped}
         />
+
+        {/* Subtle Bottom-Left Trust & FAQ Trigger (desktop, balances shelf_controls) */}
+        <button
+          type="button"
+          onClick={() => setTrustOpen(true)}
+          className="shelf_trust_desktop"
+          aria-label="Open Ranchi heritage, guarantee, coverage, and FAQ details"
+        >
+          <ShieldCheck size={13} color="#D4AF37" aria-hidden="true" />
+          <span className="eyebrow paragraph-xxs">Est. 2002 · FAQ</span>
+        </button>
 
         {/* Subtle Accessible Prev / Flip / Next Controls */}
         <div className="shelf_controls" role="group" aria-label="Shelf navigation controls">
@@ -305,6 +439,20 @@ export const ShelfPage: React.FC<ShelfPageProps> = ({
           ))}
         </section>
       </main>
+
+      <QuickInquiryPanel
+        isOpen={inquiryOpen}
+        onClose={() => setInquiryOpen(false)}
+        activeCar={activeCar}
+        cars={items}
+      />
+
+      <TrustFaqModal
+        isOpen={trustOpen}
+        onClose={() => setTrustOpen(false)}
+        activeCarName={activeCar.name}
+        onOpenQuickInquiry={() => setInquiryOpen(true)}
+      />
     </>
   );
 };
