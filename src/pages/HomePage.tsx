@@ -48,6 +48,10 @@ function getCardsPerPage(width: number): number {
   return 1;
 }
 
+function noOrphans(text: string): string {
+  return text.trim().replace(/\s+(\S+)$/, '\u00A0$1');
+}
+
 function usePrefersReducedMotion(): boolean {
   const [reduced, setReduced] = useState(false);
 
@@ -65,6 +69,35 @@ function usePrefersReducedMotion(): boolean {
 
 export const HomePage: React.FC = () => {
   const reducedMotion = usePrefersReducedMotion();
+  const pageRef = useRef<HTMLElement | null>(null);
+
+  // Scroll-triggered left/right slide-in reveal for articles & split blocks
+  useEffect(() => {
+    const root = pageRef.current;
+    if (!root) return;
+    const targets = Array.from(root.querySelectorAll<HTMLElement>('.mg-slide-left, .mg-slide-right'));
+    if (targets.length === 0) return;
+
+    if (reducedMotion || typeof IntersectionObserver === 'undefined') {
+      targets.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14 },
+    );
+
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [reducedMotion]);
 
   // Section 0: Hero slideshow & scroll indicator visibility
   const [heroIndex, setHeroIndex] = useState(0);
@@ -193,12 +226,15 @@ export const HomePage: React.FC = () => {
   const activeReel = reelFrames[reelIndex];
 
   return (
-    <main className="mg-home-page">
+    <main ref={pageRef} className="mg-home-page">
       <style>{`
         .mg-home-page {
           width: 100%;
           overflow-x: clip;
           background: #ebe7de;
+        }
+        .mg-home-page > section {
+          overflow-x: clip;
         }
         .mg-home-inner {
           width: 100%;
@@ -268,24 +304,23 @@ export const HomePage: React.FC = () => {
         }
         .mg-home-hero-caption-inner {
           display: flex;
-          align-items: flex-end;
-          justify-content: space-between;
-          gap: 24px;
-          padding-right: 110px;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+          gap: 18px;
+          max-width: 780px;
+          margin: 0 auto;
         }
         .mg-home-hero-cta {
           display: flex;
+          justify-content: center;
           gap: 12px;
           flex-shrink: 0;
         }
         @media only screen and (max-width: 767px) {
           .mg-home-hero-cta {
             display: none;
-          }
-        }
-        @media only screen and (max-width: 1024px) {
-          .mg-home-hero-caption-inner {
-            padding-right: 0;
           }
         }
         .mg-home-hero-eyebrow {
@@ -295,6 +330,7 @@ export const HomePage: React.FC = () => {
           text-transform: uppercase;
           color: #c2a05b;
           margin: 0 0 8px;
+          text-wrap: pretty;
         }
         .mg-home-hero-title {
           font-family: DINCondensed, sans-serif;
@@ -304,16 +340,20 @@ export const HomePage: React.FC = () => {
           text-transform: uppercase;
           color: #ffffff;
           margin: 0 0 8px;
+          text-wrap: balance;
         }
         .mg-home-hero-sub {
           font-family: DINLight, sans-serif;
           font-size: 0.98rem;
           letter-spacing: 0.04em;
           color: rgba(255, 255, 255, 0.88);
-          margin: 0;
+          margin: 0 auto;
+          max-width: 640px;
+          text-wrap: pretty;
         }
         .mg-home-hero-dots {
           display: flex;
+          justify-content: center;
           gap: 10px;
           margin-top: 18px;
           pointer-events: auto;
@@ -532,18 +572,38 @@ export const HomePage: React.FC = () => {
         .mg-home-featured-header {
           position: relative;
           display: flex;
-          align-items: flex-start;
-          justify-content: space-between;
-          gap: 20px;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+          min-height: 48px;
           margin-bottom: 24px;
         }
+        .mg-home-featured-header h2 {
+          text-align: center;
+          text-wrap: balance;
+          max-width: calc(100% - 240px);
+          margin: 0 auto;
+        }
+        .mg-home-featured-controls {
+          position: absolute;
+          right: 0;
+          top: 50%;
+          transform: translateY(-50%);
+          display: flex;
+          gap: 10px;
+          flex-shrink: 0;
+        }
         @media only screen and (max-width: 767px) {
-          .mg-home-featured-header {
-            flex-direction: column;
-            align-items: flex-start;
+          .mg-home-featured-header h2 {
+            max-width: 100%;
           }
           .mg-home-featured-controls {
-            align-self: flex-end;
+            position: static;
+            transform: none;
+            align-self: center;
+            justify-content: center;
+            margin-top: 18px;
           }
         }
 
@@ -585,6 +645,21 @@ export const HomePage: React.FC = () => {
         .mg-home-split-copy {
           flex: 1;
           padding: 12px 16px;
+          text-align: center;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        }
+        .mg-home-split-copy h2 {
+          text-align: center;
+          text-wrap: balance;
+        }
+        .mg-home-split-copy p {
+          text-align: center;
+          text-wrap: pretty;
+          max-width: 540px;
+          margin-left: auto;
+          margin-right: auto;
         }
         @media only screen and (max-width: 991px) {
           .mg-home-split-row,
@@ -655,10 +730,10 @@ export const HomePage: React.FC = () => {
             <div className="mg-home-hero-caption-inner">
               <div>
                 <p className="mg-home-hero-eyebrow">
-                  {RANCHI_HERITAGE.title} · Chauffeur-Driven
+                  {noOrphans(`${RANCHI_HERITAGE.title} · Chauffeur-Driven`)}
                 </p>
-                <h1 className="mg-home-hero-title">{activeHero.title}</h1>
-                <p className="mg-home-hero-sub">{activeHero.subtitle}</p>
+                <h1 className="mg-home-hero-title">{noOrphans(activeHero.title)}</h1>
+                <p className="mg-home-hero-sub">{noOrphans(activeHero.subtitle)}</p>
                 <div className="mg-home-hero-dots" role="tablist" aria-label="Hero showcase slides">
                   {HERO_SLIDES.map((slide, idx) => (
                     <button
@@ -776,7 +851,7 @@ export const HomePage: React.FC = () => {
         style={{ background: '#ebe7de', paddingTop: '72px', paddingBottom: '26px' }}
       >
         <div className="mg-home-inner">
-          <div className="heading" style={{ textAlign: 'center' }}>
+          <div className="heading mg-slide-left" style={{ textAlign: 'center' }}>
             <h2
               style={{
                 fontFamily: 'DINCondensed, sans-serif',
@@ -784,10 +859,11 @@ export const HomePage: React.FC = () => {
                 textTransform: 'uppercase',
                 letterSpacing: '0.3rem',
                 lineHeight: '0.95em',
-                margin: 0,
+                margin: '0 auto',
+                textWrap: 'balance',
               }}
             >
-              WATCH THE STORY OF OUR ROYAL FLEET:
+              {'WATCH THE STORY OF OUR ROYAL\u00A0FLEET:'}
             </h2>
           </div>
         </div>
@@ -799,7 +875,7 @@ export const HomePage: React.FC = () => {
         style={{ background: '#ebe7de', padding: '24px 0 80px' }}
       >
         <div className="mg-home-inner">
-          <div className="video mg-home-reel-frame">
+          <div className="video mg-home-reel-frame mg-slide-right">
             {!reelOpen ? (
               <div
                 className="controls active"
@@ -850,8 +926,11 @@ export const HomePage: React.FC = () => {
                     left: '28px',
                     right: '28px',
                     display: 'flex',
-                    justifyContent: 'space-between',
+                    flexWrap: 'wrap',
+                    justifyContent: 'center',
                     alignItems: 'center',
+                    gap: '10px 28px',
+                    textAlign: 'center',
                     color: '#ffffff',
                     zIndex: 2,
                   }}
@@ -863,9 +942,10 @@ export const HomePage: React.FC = () => {
                       letterSpacing: '0.18em',
                       textTransform: 'uppercase',
                       color: '#c2a05b',
+                      textWrap: 'pretty',
                     }}
                   >
-                    {RANCHI_HERITAGE.weddingsServed}
+                    {noOrphans(RANCHI_HERITAGE.weddingsServed)}
                   </span>
                   <span
                     style={{
@@ -873,9 +953,10 @@ export const HomePage: React.FC = () => {
                       fontSize: '0.88rem',
                       letterSpacing: '0.08em',
                       textTransform: 'uppercase',
+                      textWrap: 'pretty',
                     }}
                   >
-                    {reelFrames.length} Curated Frames · Click Play
+                    {noOrphans(`${reelFrames.length} Curated Frames · Click Play`)}
                   </span>
                 </div>
               </div>
@@ -994,9 +1075,10 @@ export const HomePage: React.FC = () => {
                           textTransform: 'uppercase',
                           margin: '0 0 6px',
                           fontSize: 'clamp(1.5rem, 3vw, 2.3rem)',
+                          textWrap: 'balance',
                         }}
                       >
-                        {activeReel.title}
+                        {noOrphans(activeReel.title)}
                       </h3>
                       <p
                         style={{
@@ -1004,9 +1086,10 @@ export const HomePage: React.FC = () => {
                           color: 'rgba(255,255,255,0.88)',
                           margin: 0,
                           fontSize: '0.95rem',
+                          textWrap: 'pretty',
                         }}
                       >
-                        {activeReel.subtitle}
+                        {noOrphans(activeReel.subtitle)}
                       </p>
                     </div>
 
@@ -1099,7 +1182,7 @@ export const HomePage: React.FC = () => {
         aria-label="Featured wedding rental cars"
       >
         <div className="mg-home-inner">
-          <div className="heading mg-home-featured-header">
+          <div className="heading mg-home-featured-header mg-slide-left">
             <h2
               style={{
                 fontFamily: 'DINCondensed, sans-serif',
@@ -1107,16 +1190,15 @@ export const HomePage: React.FC = () => {
                 textTransform: 'uppercase',
                 letterSpacing: '0.3rem',
                 lineHeight: '0.95em',
-                margin: 0,
+                margin: '0 auto',
+                textAlign: 'center',
+                textWrap: 'balance',
               }}
             >
-              FEATURED CARS FROM OUR WEDDING FLEET:
+              {'FEATURED CARS FROM OUR WEDDING\u00A0FLEET:'}
             </h2>
 
-            <div
-              className="controls mg-home-featured-controls"
-              style={{ display: 'flex', gap: '10px', flexShrink: 0 }}
-            >
+            <div className="controls mg-home-featured-controls">
               <button
                 type="button"
                 className="button--prev mg-home-round-btn"
@@ -1138,7 +1220,7 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          <div className="mg-home-carousel-viewport">
+          <div className="mg-home-carousel-viewport mg-slide-right">
             <div
               className="mg-home-carousel-track"
               style={{ transform: `translateX(-${carPage * 100}%)` }}
@@ -1199,7 +1281,7 @@ export const HomePage: React.FC = () => {
         <div className="mg-home-inner">
           {/* Block A: Image Left, Text Right */}
           <div className="wrapper column-right mg-home-split-row">
-            <div className="image-wrapper mg-home-split-media">
+            <div className="image-wrapper mg-home-split-media mg-slide-left">
               <div className="image mg-home-split-media-box">
                 <img
                   src={`${import.meta.env.BASE_URL}showcase/mercedes-maybach-s680.jpg`}
@@ -1209,7 +1291,7 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
-            <div className="column mg-home-split-copy">
+            <article className="column mg-home-split-copy mg-slide-right">
               <h2
                 style={{
                   fontFamily: 'DINCondensed, sans-serif',
@@ -1218,9 +1300,10 @@ export const HomePage: React.FC = () => {
                   letterSpacing: '0.3rem',
                   lineHeight: '0.95em',
                   marginBottom: '26px',
+                  textWrap: 'balance',
                 }}
               >
-                CONVOY &amp; DECOR
+                {'CONVOY &\u00A0DECOR'}
               </h2>
               <p
                 style={{
@@ -1229,11 +1312,13 @@ export const HomePage: React.FC = () => {
                   fontSize: '0.98rem',
                   lineHeight: 1.75,
                   marginBottom: '16px',
+                  textWrap: 'pretty',
                 }}
               >
                 Orchestrate an unmistakable baraat procession with coordinated multi-car escort
                 convoys—pairing your flagship Rolls-Royce, Maybach, or Bentley with 3–4 matching
-                Fortuner, Innova Hycross, or Mercedes family vehicles timed under one route lead.
+                Fortuner, Innova Hycross, or Mercedes family vehicles timed under one{' '}
+                {'route\u00A0lead.'}
               </p>
               <p
                 style={{
@@ -1242,6 +1327,7 @@ export const HomePage: React.FC = () => {
                   fontSize: '0.98rem',
                   lineHeight: 1.75,
                   marginBottom: '30px',
+                  textWrap: 'pretty',
                 }}
               >
                 Every booking includes paint-safe fresh floral &amp; silk ribbon styling—strictly
@@ -1249,17 +1335,17 @@ export const HomePage: React.FC = () => {
                 <strong style={{ fontFamily: 'DINBoldCondensed, sans-serif', letterSpacing: '0.5px' }}>
                   {GUARANTEE_NOTE.arrivalWindow} early arrival
                 </strong>{' '}
-                and peak-season standby backup vehicle policy.
+                {'and peak-season standby backup vehicle\u00A0policy.'}
               </p>
               <Link to="/convoy" className="button stroke gold w200">
                 READ MORE
               </Link>
-            </div>
+            </article>
           </div>
 
           {/* Block B: Text Left, Image Right */}
           <div className="wrapper column-left mg-home-split-row reverse">
-            <div className="column mg-home-split-copy">
+            <article className="column mg-home-split-copy mg-slide-left">
               <h2
                 style={{
                   fontFamily: 'DINCondensed, sans-serif',
@@ -1268,9 +1354,10 @@ export const HomePage: React.FC = () => {
                   letterSpacing: '0.3rem',
                   lineHeight: '0.95em',
                   marginBottom: '26px',
+                  textWrap: 'balance',
                 }}
               >
-                BARAAT &amp; EVENTS
+                {'BARAAT &\u00A0EVENTS'}
               </h2>
               <p
                 style={{
@@ -1279,12 +1366,13 @@ export const HomePage: React.FC = () => {
                   fontSize: '0.98rem',
                   lineHeight: 1.75,
                   marginBottom: '16px',
+                  textWrap: 'pretty',
                 }}
               >
                 From royal open-canopy baraats and serene vidaais to sangeet nights and pre-wedding
                 photoshoots, our chauffeur-driven fleet anchors celebrations across{' '}
-                {RANCHI_HERITAGE.venues.join(', ')}—with white-glove venue coordination at every
-                porte-cochère.
+                {RANCHI_HERITAGE.venues.join(', ')}—with white-glove venue coordination at{' '}
+                {'every\u00A0porte-cochère.'}
               </p>
               <p
                 style={{
@@ -1293,18 +1381,19 @@ export const HomePage: React.FC = () => {
                   fontSize: '0.98rem',
                   lineHeight: 1.75,
                   marginBottom: '30px',
+                  textWrap: 'pretty',
                 }}
               >
                 Celebrating beyond the capital? We dispatch outstation wedding fleets across
                 Jharkhand—including {SERVICE_COVERAGE.outstation.join(', ')}—with flatbed staging
-                for heritage vintage classics and transparent highway quotes.
+                for heritage vintage classics and transparent {'highway\u00A0quotes.'}
               </p>
               <Link to="/events" className="button stroke gold w200">
                 SEE PACKAGES
               </Link>
-            </div>
+            </article>
 
-            <div className="image-wrapper mg-home-split-media">
+            <div className="image-wrapper mg-home-split-media mg-slide-right">
               <div className="image mg-home-split-media-box">
                 <img
                   src={`${import.meta.env.BASE_URL}showcase/rolls-royce-silver-ghost.jpg`}
@@ -1324,7 +1413,7 @@ export const HomePage: React.FC = () => {
         aria-label="Ranchi venues and service partners"
       >
         <div className="mg-home-inner">
-          <div className="heading" style={{ textAlign: 'center' }}>
+          <div className="heading mg-slide-left" style={{ textAlign: 'center' }}>
             <h2
               style={{
                 fontFamily: 'DINCondensed, sans-serif',
@@ -1333,9 +1422,10 @@ export const HomePage: React.FC = () => {
                 letterSpacing: '0.3rem',
                 lineHeight: '0.95em',
                 marginBottom: '18px',
+                textWrap: 'balance',
               }}
             >
-              MEET OUR RANCHI VENUES &amp; PARTNERS
+              {'MEET OUR RANCHI VENUES &\u00A0PARTNERS'}
             </h2>
             <p
               style={{
@@ -1345,13 +1435,15 @@ export const HomePage: React.FC = () => {
                 textTransform: 'uppercase',
                 color: '#c2a05b',
                 margin: '0 auto',
+                maxWidth: '780px',
+                textWrap: 'pretty',
               }}
             >
-              OPERATING IN RANCHI SINCE 2002 · CHAUFFEUR, DECOR, CONVOY &amp; HOSPITALITY
+              {'OPERATING IN RANCHI SINCE 2002 · CHAUFFEUR, DECOR, CONVOY &\u00A0HOSPITALITY'}
             </p>
           </div>
 
-          <div className="grid mg-home-venues-grid">
+          <div className="grid mg-home-venues-grid mg-slide-right">
             {VENUES_AND_PARTNERS.map((partner) => (
               <Link
                 key={partner.slug}
