@@ -365,7 +365,13 @@ export const Navigation: React.FC<NavigationProps> = ({
             width: 100%;
             justify-content: center;
             align-items: center;
-            padding: 16px 16px 0;
+            padding: 10px 16px 20px;
+            background: linear-gradient(
+              180deg,
+              rgba(12, 27, 13, 0.72) 0%,
+              rgba(12, 27, 13, 0.32) 55%,
+              rgba(12, 27, 13, 0) 100%
+            );
             z-index: 98;
             pointer-events: none;
           }
@@ -374,19 +380,20 @@ export const Navigation: React.FC<NavigationProps> = ({
             display: inline-flex;
             align-items: center;
             justify-content: center;
+            min-height: 44px;
             text-decoration: none;
           }
           .wcr-mb-topbar a.is-badged {
             background-color: #152a16;
             border: 1px solid rgba(194, 160, 91, 0.55);
-            padding: 8px 16px;
+            padding: 6px 14px;
             box-shadow: 0 10px 24px -8px rgba(21, 42, 22, 0.35);
           }
           .wcr-mb-topbar .wcr-mb-logo-link img,
           .wcr-mb-topbar img {
-            height: 92px;
+            height: 62px;
             width: auto;
-            max-width: 200px;
+            max-width: 180px;
             object-fit: contain;
             display: block;
           }
@@ -484,7 +491,7 @@ export const Navigation: React.FC<NavigationProps> = ({
           /* Floating bottom-right menu toggle matching mygarage.dk button.nav-button */
           .wcr-mb-nav-btn {
             position: fixed;
-            bottom: 24px;
+            bottom: max(18px, env(safe-area-inset-bottom));
             right: 16px;
             width: 55px;
             height: 55px;
@@ -530,7 +537,7 @@ export const Navigation: React.FC<NavigationProps> = ({
           /* Floating bottom-left quick button (WhatsApp normally, Search inside open drawer) */
           .wcr-mb-quick-btn {
             position: fixed;
-            bottom: 24px;
+            bottom: max(18px, env(safe-area-inset-bottom));
             left: 16px;
             width: 55px;
             height: 55px;
@@ -546,6 +553,23 @@ export const Navigation: React.FC<NavigationProps> = ({
             cursor: pointer;
             z-index: 995;
             padding: 0;
+          }
+          @media only screen and (max-width: 480px) {
+            .wcr-mb-topbar .wcr-mb-logo-link img,
+            .wcr-mb-topbar img {
+              height: 58px;
+            }
+            button.nav-button.wcr-mb-nav-btn,
+            .wcr-mb-quick-btn {
+              width: 50px;
+              height: 50px;
+            }
+            button.nav-button.wcr-mb-nav-btn .line {
+              width: 22px;
+            }
+            button.nav-button.wcr-mb-nav-btn .line__1 {
+              margin-top: 15px;
+            }
           }
         }
       `}</style>

@@ -32,19 +32,12 @@ function resolveCarOption(preselected?: string): string {
   return match ? match.name : ALL_CARS[0].name;
 }
 
-function formatIndianDateInput(raw: string): string {
-  const digits = raw.replace(/\D/g, '').slice(0, 8);
-  if (digits.length <= 2) return digits;
-  if (digits.length <= 4) return `${digits.slice(0, 2)}/${digits.slice(2)}`;
-  return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
-}
-
-function parseIndianDate(value: string): Date | null {
-  const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(value.trim());
+function parseIsoDate(value: string): Date | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value.trim());
   if (!match) return null;
-  const day = Number(match[1]);
+  const year = Number(match[1]);
   const month = Number(match[2]);
-  const year = Number(match[3]);
+  const day = Number(match[3]);
   if (month < 1 || month > 12 || day < 1 || day > 31) return null;
   const dt = new Date(year, month - 1, day);
   if (dt.getFullYear() !== year || dt.getMonth() !== month - 1 || dt.getDate() !== day) {
@@ -53,11 +46,24 @@ function parseIndianDate(value: string): Date | null {
   return dt;
 }
 
+function formatDisplayDate(isoDate: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate.trim());
+  if (!match) return isoDate;
+  return `${match[3]}/${match[2]}/${match[1]}`;
+}
+
 export const ContactBand: React.FC<ContactBandProps> = ({ preselectedCar, id }) => {
   const todayStart = useMemo(() => {
     const now = new Date();
     return new Date(now.getFullYear(), now.getMonth(), now.getDate());
   }, []);
+
+  const todayIso = useMemo(() => {
+    const y = todayStart.getFullYear();
+    const m = String(todayStart.getMonth() + 1).padStart(2, '0');
+    const d = String(todayStart.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }, [todayStart]);
 
   const [weddingDate, setWeddingDate] = useState('');
   const [pickupArea, setPickupArea] = useState('');
@@ -112,11 +118,11 @@ export const ContactBand: React.FC<ContactBandProps> = ({ preselectedCar, id }) 
 
   const validate = () => {
     const next: Record<string, string> = {};
-    const parsedDate = parseIndianDate(weddingDate);
+    const parsedDate = parseIsoDate(weddingDate);
     if (!weddingDate.trim()) {
-      next.weddingDate = 'Please enter your wedding date (DD/MM/YYYY).';
+      next.weddingDate = 'Please select your wedding date.';
     } else if (!parsedDate) {
-      next.weddingDate = 'Enter a valid calendar date in DD/MM/YYYY format.';
+      next.weddingDate = 'Please choose a valid wedding date.';
     } else if (parsedDate < todayStart) {
       next.weddingDate = 'Please choose today or a future wedding date.';
     }
@@ -136,7 +142,8 @@ export const ContactBand: React.FC<ContactBandProps> = ({ preselectedCar, id }) 
       return;
     }
 
-    const baseUrl = buildWhatsAppUrl(selectedCar, weddingDate);
+    const displayDate = formatDisplayDate(weddingDate);
+    const baseUrl = buildWhatsAppUrl(selectedCar, displayDate);
     const extra = encodeURIComponent(` | Pickup: ${pickupArea.trim()} | Phone: ${phone.trim()}`);
     const fullUrl = `${baseUrl}${extra}`;
     setSubmittedUrl(fullUrl);
@@ -271,6 +278,7 @@ export const ContactBand: React.FC<ContactBandProps> = ({ preselectedCar, id }) 
         section.page-bottom.wcr-contact-band .form-wrapper .field .wcr-cb-input,
         section.page-bottom.wcr-contact-band .form-wrapper .field .wcr-cb-select {
           width: 100%;
+          min-height: 52px;
           background: transparent;
           border: none;
           border-bottom: 2px solid #ffffff;
@@ -331,6 +339,7 @@ export const ContactBand: React.FC<ContactBandProps> = ({ preselectedCar, id }) 
           display: flex;
           align-items: center;
           gap: 12px;
+          min-height: 44px;
           cursor: pointer;
           color: rgba(255, 255, 255, 0.92);
           font-family: 'DINLight', sans-serif;
@@ -481,15 +490,13 @@ export const ContactBand: React.FC<ContactBandProps> = ({ preselectedCar, id }) 
               </label>
               <input
                 id="wcr-inquiry-date"
-                type="text"
-                inputMode="numeric"
+                type="date"
+                min={todayIso}
                 autoComplete="off"
-                maxLength={10}
-                placeholder="DD/MM/YYYY"
                 className="wcr-cb-input"
                 value={weddingDate}
                 onChange={(e) => {
-                  setWeddingDate(formatIndianDateInput(e.target.value));
+                  setWeddingDate(e.target.value);
                   if (errors.weddingDate) setErrors((prev) => ({ ...prev, weddingDate: '' }));
                 }}
                 aria-invalid={Boolean(errors.weddingDate)}
@@ -566,6 +573,8 @@ export const ContactBand: React.FC<ContactBandProps> = ({ preselectedCar, id }) 
               <input
                 id="wcr-inquiry-phone"
                 type="tel"
+                inputMode="tel"
+                autoComplete="tel"
                 className="wcr-cb-input"
                 placeholder="+91 98350 XXXXX"
                 value={phone}
@@ -624,7 +633,7 @@ export const ContactBand: React.FC<ContactBandProps> = ({ preselectedCar, id }) 
                   textWrap: 'pretty',
                 }}
               >
-                {selectedCar} for <strong>{weddingDate}</strong> at{' '}
+                {selectedCar} for <strong>{formatDisplayDate(weddingDate)}</strong> at{' '}
                 <strong>{pickupArea.trim()}</strong>. Tap below to send directly to our Ranchi
                 WhatsApp concierge for instant{'\u00A0'}confirmation.
               </p>

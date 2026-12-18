@@ -141,26 +141,28 @@ export const Footer: React.FC = () => {
           flex-direction: column;
           align-items: center;
         }
-        footer.wcr-footer .wcr-ft-socials {
+        footer.wcr-footer .bottom .left ul.icons.wcr-ft-socials {
           list-style: none;
           margin: 0 auto 26px;
           padding: 0;
           display: flex;
           justify-content: center;
           align-items: center;
-          gap: 24px;
+          gap: 12px;
         }
-        footer.wcr-footer .wcr-ft-socials li {
+        footer.wcr-footer .bottom .left ul.icons.wcr-ft-socials li {
           margin: 0;
-          height: 25px;
-          width: 25px;
+          height: 44px;
+          width: 44px;
           display: flex;
           flex-flow: row;
           justify-content: center;
           align-items: center;
         }
-        footer.wcr-footer .wcr-ft-socials a {
+        footer.wcr-footer .bottom .left ul.icons.wcr-ft-socials li a {
           color: #ffffff;
+          width: 44px;
+          height: 44px;
           display: inline-flex;
           align-items: center;
           justify-content: center;
@@ -226,7 +228,15 @@ export const Footer: React.FC = () => {
           letter-spacing: 0.6px;
           text-wrap: pretty;
         }
+        @media only screen and (max-width: 1024px) {
+          footer.wcr-footer .wcr-ft-copyright {
+            padding: 18px 24px calc(96px + env(safe-area-inset-bottom));
+          }
+        }
         @media only screen and (max-width: 767px) {
+          footer.wcr-footer .wcr-ft-divider {
+            width: calc(100% - 40px);
+          }
           footer.wcr-footer .wcr-ft-top .wcr-ft-logo img {
             height: 96px;
           }
@@ -236,7 +246,7 @@ export const Footer: React.FC = () => {
           }
           footer.wcr-footer .wcr-ft-bottom {
             flex-direction: column;
-            padding: 48px 20px 64px;
+            padding: 48px 20px 44px;
             gap: 42px;
             text-align: center;
           }
@@ -247,7 +257,7 @@ export const Footer: React.FC = () => {
             order: 2;
           }
           footer.wcr-footer .wcr-ft-socials {
-            margin: 0 auto 26px;
+            margin: 0 auto 20px;
             justify-content: center;
           }
           footer.wcr-footer .wcr-ft-right {
@@ -257,9 +267,10 @@ export const Footer: React.FC = () => {
             order: 1;
           }
           footer.wcr-footer .wcr-ft-watermark {
-            width: 280px;
+            width: 260px;
             right: -95px;
             bottom: -110px;
+            opacity: 0.05;
           }
         }
       `}</style>

@@ -147,6 +147,33 @@ export const HomePage: React.FC = () => {
     typeof window === 'undefined' ? 5 : getMarquesPerPage(window.innerWidth),
   );
   const [marquePage, setMarquePage] = useState(0);
+  const swipeStartRef = useRef<{ x: number; y: number } | null>(null);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    const touch = e.touches[0];
+    if (touch) swipeStartRef.current = { x: touch.clientX, y: touch.clientY };
+  };
+
+  const handleSwipeEnd = (
+    e: React.TouchEvent,
+    currentPage: number,
+    totalPages: number,
+    setPage: React.Dispatch<React.SetStateAction<number>>,
+  ) => {
+    const start = swipeStartRef.current;
+    swipeStartRef.current = null;
+    const touch = e.changedTouches[0];
+    if (!start || !touch) return;
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      if (dx < 0 && currentPage < totalPages - 1) {
+        setPage((prev) => Math.min(totalPages - 1, prev + 1));
+      } else if (dx > 0 && currentPage > 0) {
+        setPage((prev) => Math.max(0, prev - 1));
+      }
+    }
+  };
 
   const marquePages = useMemo(() => {
     const pages: (typeof MARQUE_ITEMS)[] = [];
@@ -270,8 +297,9 @@ export const HomePage: React.FC = () => {
         }
         @media only screen and (max-width: 1024px) {
           .mg-home-hero {
-            height: 75vh !important;
-            min-height: 480px;
+            height: 78svh !important;
+            min-height: 500px;
+            max-height: 760px;
           }
         }
         .mg-home-hero-slide {
@@ -354,8 +382,27 @@ export const HomePage: React.FC = () => {
           flex-shrink: 0;
         }
         @media only screen and (max-width: 767px) {
-          .mg-home-hero-cta {
-            display: none;
+          .mg-home-hero-caption {
+            bottom: 24px;
+          }
+          .mg-home-hero-caption-inner {
+            gap: 12px;
+          }
+          .mg-home-hero-title {
+            font-size: clamp(1.95rem, 8.2vw, 2.6rem);
+            margin-bottom: 6px;
+          }
+          .mg-home-hero-sub {
+            font-size: 0.92rem;
+            line-height: 1.45;
+          }
+          .mg-home-hero-cta .button {
+            padding: 11px 22px;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
           }
         }
         .mg-home-hero-eyebrow {
@@ -390,22 +437,25 @@ export const HomePage: React.FC = () => {
         .mg-home-hero-dots {
           display: flex;
           justify-content: center;
-          gap: 10px;
-          margin-top: 18px;
+          gap: 4px;
+          margin-top: 2px;
           pointer-events: auto;
         }
         .mg-home-hero-dot {
-          width: 28px;
-          height: 3px;
-          padding: 0;
+          width: 44px;
+          height: 44px;
+          padding: 20px 8px 21px;
           border: none;
           background: rgba(255, 255, 255, 0.35);
+          background-clip: content-box;
           cursor: pointer;
-          transition: background 0.3s ease, width 0.3s ease;
+          transition: background-color 0.3s ease, width 0.3s ease;
         }
         .mg-home-hero-dot.is-active {
-          width: 44px;
+          width: 56px;
+          padding: 20px 6px 21px;
           background: #c2a05b;
+          background-clip: content-box;
         }
         #scroll-indicator {
           transition: opacity 0.35s ease, transform 0.35s ease;
@@ -449,6 +499,7 @@ export const HomePage: React.FC = () => {
           flex: 1;
           min-width: 0;
           padding: 4px 0;
+          touch-action: pan-y;
         }
         .mg-home-marque-track {
           display: flex;
@@ -542,12 +593,24 @@ export const HomePage: React.FC = () => {
           display: block;
           margin-top: 6px;
           font-family: DINLight, sans-serif;
-          font-size: 0.76rem;
+          font-size: 0.8125rem;
           line-height: 1.35;
           letter-spacing: 0.05em;
           text-transform: uppercase;
           color: rgba(19, 57, 34, 0.85);
           text-wrap: balance;
+        }
+        @media only screen and (max-width: 767px) {
+          #marque-strip .mg-marque-title {
+            font-size: clamp(0.82rem, 3.6vw, 1.05rem);
+            letter-spacing: 0.05em;
+            line-height: 1.18;
+            white-space: normal;
+            overflow-wrap: break-word;
+          }
+          #marque-strip .mg-marque-subtitle {
+            font-size: 0.8125rem;
+          }
         }
         .mg-home-round-btn {
           width: 46px;
@@ -634,6 +697,7 @@ export const HomePage: React.FC = () => {
           overflow: hidden;
           width: 100%;
           padding: 22px 2px 14px;
+          touch-action: pan-y;
         }
         .mg-home-carousel-track {
           display: flex;
@@ -801,14 +865,21 @@ export const HomePage: React.FC = () => {
           }
           section.one-column-image .wrapper .column.mg-home-split-copy {
             padding: 0;
+            width: 100%;
+            max-width: 100%;
             text-align: center;
             align-items: center;
           }
           section.one-column-image .wrapper .column.mg-home-split-copy h2,
           section.one-column-image .wrapper .column.mg-home-split-copy p {
             text-align: center;
+            max-width: 100%;
             margin-left: auto;
             margin-right: auto;
+          }
+          section.one-column-image .wrapper .column.mg-home-split-copy p {
+            font-size: clamp(0.9375rem, 3.8vw, 1rem);
+            line-height: 1.6;
           }
           section.one-column-image .wrapper .column.mg-home-split-copy .button {
             align-self: center;
@@ -846,6 +917,12 @@ export const HomePage: React.FC = () => {
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 20px 12px;
           }
+          section.partner-grid:not(#marque-strip) .mg-marque-title {
+            font-size: clamp(0.92rem, 4vw, 1.15rem);
+            line-height: 1.2;
+            white-space: normal;
+            overflow-wrap: break-word;
+          }
           section.partner-grid a.partner.mg-home-partner-tile::after {
             width: 84px;
             left: calc(50% - 42px);
@@ -880,19 +957,6 @@ export const HomePage: React.FC = () => {
                 </p>
                 <h1 className="mg-home-hero-title">{noOrphans(activeHero.title)}</h1>
                 <p className="mg-home-hero-sub">{noOrphans(activeHero.subtitle)}</p>
-                <div className="mg-home-hero-dots" role="tablist" aria-label="Hero showcase slides">
-                  {HERO_SLIDES.map((slide, idx) => (
-                    <button
-                      key={slide.slug}
-                      type="button"
-                      role="tab"
-                      aria-selected={idx === heroIndex}
-                      aria-label={`Show ${slide.title}`}
-                      className={`mg-home-hero-dot${idx === heroIndex ? ' is-active' : ''}`}
-                      onClick={() => setHeroIndex(idx)}
-                    />
-                  ))}
-                </div>
               </div>
 
               <div className="mg-home-hero-cta">
@@ -903,6 +967,20 @@ export const HomePage: React.FC = () => {
                 >
                   VIEW VEHICLE
                 </Link>
+              </div>
+
+              <div className="mg-home-hero-dots" role="tablist" aria-label="Hero showcase slides">
+                {HERO_SLIDES.map((slide, idx) => (
+                  <button
+                    key={slide.slug}
+                    type="button"
+                    role="tab"
+                    aria-selected={idx === heroIndex}
+                    aria-label={`Show ${slide.title}`}
+                    className={`mg-home-hero-dot${idx === heroIndex ? ' is-active' : ''}`}
+                    onClick={() => setHeroIndex(idx)}
+                  />
+                ))}
               </div>
             </div>
           </div>
@@ -941,7 +1019,11 @@ export const HomePage: React.FC = () => {
               <ChevronLeft size={24} strokeWidth={2.25} />
             </button>
 
-            <div className="mg-home-marque-viewport">
+            <div
+              className="mg-home-marque-viewport"
+              onTouchStart={handleTouchStart}
+              onTouchEnd={(e) => handleSwipeEnd(e, marquePage, marquePages.length, setMarquePage)}
+            >
               <div
                 className="mg-home-marque-track"
                 style={{ transform: `translateX(-${marquePage * 100}%)` }}
@@ -1363,7 +1445,11 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          <div className="mg-home-carousel-viewport mg-slide-right">
+          <div
+            className="mg-home-carousel-viewport mg-slide-right"
+            onTouchStart={handleTouchStart}
+            onTouchEnd={(e) => handleSwipeEnd(e, carPage, carPages.length, setCarPage)}
+          >
             <div
               className="mg-home-carousel-track"
               style={{ transform: `translateX(-${carPage * 100}%)` }}
