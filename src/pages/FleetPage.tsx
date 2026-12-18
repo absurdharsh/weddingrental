@@ -269,7 +269,7 @@ export const FleetPage: React.FC<FleetPageProps> = ({ initialCategory = 'all' })
           font-size: 1rem;
           letter-spacing: 0.16em;
           text-transform: uppercase;
-          color: #c2a05b;
+          color: #7C5F25;
           margin: 0 auto 12px;
           text-align: center;
           text-wrap: balance;
@@ -325,7 +325,7 @@ export const FleetPage: React.FC<FleetPageProps> = ({ initialCategory = 'all' })
           display: flex;
           align-items: center;
           justify-content: center;
-          color: #c2a05b;
+          color: #7C5F25;
           flex-shrink: 0;
         }
 
@@ -343,8 +343,10 @@ export const FleetPage: React.FC<FleetPageProps> = ({ initialCategory = 'all' })
         }
 
         .fleet-search-input::placeholder {
-          color: #c2a05b;
+          color: #7C5F25;
           opacity: 1;
+          text-transform: none;
+          letter-spacing: 0;
         }
 
         .search-filter-wrapper.fleet-filter-bar .search-wrapper.fleet-search-box button.fleet-clear-query {
@@ -383,7 +385,7 @@ export const FleetPage: React.FC<FleetPageProps> = ({ initialCategory = 'all' })
           font-size: 0.78rem;
           letter-spacing: 0.12em;
           text-transform: uppercase;
-          color: #c2a05b;
+          color: #7C5F25;
           white-space: nowrap;
         }
 
@@ -396,7 +398,7 @@ export const FleetPage: React.FC<FleetPageProps> = ({ initialCategory = 'all' })
           font-family: DINBoldCondensed, sans-serif;
           font-size: 1.05rem;
           letter-spacing: 0.04em;
-          text-transform: uppercase;
+          text-transform: none;
           cursor: pointer;
           padding: 4px 0;
         }
@@ -496,7 +498,7 @@ export const FleetPage: React.FC<FleetPageProps> = ({ initialCategory = 'all' })
           font-size: 0.95rem;
           letter-spacing: 0.1em;
           text-transform: uppercase;
-          color: #c2a05b;
+          color: #7C5F25;
           white-space: nowrap;
         }
 
@@ -738,7 +740,7 @@ export const FleetPage: React.FC<FleetPageProps> = ({ initialCategory = 'all' })
         {/* Status Row & Quick Collection Pills */}
         <div className="fleet-status-row">
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
-            <SlidersHorizontal size={16} color="#c2a05b" aria-hidden="true" />
+            <SlidersHorizontal size={16} color="#7C5F25" aria-hidden="true" />
             <span>
               Showing {filteredCars.length} of {ALL_CARS.length} vehicles
               {brand !== 'all' ? ` · ${brand}` : ''}
