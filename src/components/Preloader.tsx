@@ -87,7 +87,7 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
           src={LOGO_STACKED}
           alt="Wedding Car Rental Ranchi"
           style={{
-            width: 'clamp(220px, 34vw, 340px)',
+            width: 'min(360px, 78vw)',
             height: 'auto',
             display: 'block',
           }}

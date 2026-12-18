@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Award, CheckCircle2, Mail, MapPin, Navigation as NavIcon, Phone } from 'lucide-react';
 import { ALL_CARS, LUXURY_CARS, VINTAGE_CARS } from '../data/fleet';
 import { buildWhatsAppUrl, RANCHI_HERITAGE, SERVICE_COVERAGE } from '../data/policies';
@@ -48,12 +48,49 @@ export const ContactBand: React.FC<ContactBandProps> = ({ preselectedCar, id }) 
   const [consent, setConsent] = useState(true);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submittedUrl, setSubmittedUrl] = useState<string | null>(null);
+  const infoColRef = useRef<HTMLDivElement>(null);
+  const formColRef = useRef<HTMLDivElement>(null);
+  const [infoVisible, setInfoVisible] = useState(false);
+  const [formVisible, setFormVisible] = useState(false);
 
   useEffect(() => {
     if (preselectedCar) {
       setSelectedCar(resolveCarOption(preselectedCar));
     }
   }, [preselectedCar]);
+
+  useEffect(() => {
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
+      setInfoVisible(true);
+      setFormVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          if (entry.target === infoColRef.current) {
+            setInfoVisible(true);
+            observer.unobserve(entry.target);
+          } else if (entry.target === formColRef.current) {
+            setFormVisible(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14 }
+    );
+
+    if (infoColRef.current) observer.observe(infoColRef.current);
+    if (formColRef.current) observer.observe(formColRef.current);
+
+    return () => observer.disconnect();
+  }, []);
 
   const validate = () => {
     const next: Record<string, string> = {};
@@ -88,6 +125,7 @@ export const ContactBand: React.FC<ContactBandProps> = ({ preselectedCar, id }) 
         padding: '95px 0 60px',
         backgroundColor: '#152a16',
         color: '#ffffff',
+        overflowX: 'clip',
       }}
     >
       <style>{`
@@ -109,6 +147,13 @@ export const ContactBand: React.FC<ContactBandProps> = ({ preselectedCar, id }) 
           letter-spacing: 0.28rem;
           text-transform: uppercase;
           margin: 0 0 28px;
+          text-wrap: balance;
+        }
+        .wcr-contact-band .wcr-cb-info {
+          text-align: center;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
         }
         .wcr-contact-band .wcr-cb-intro {
           color: rgba(255, 255, 255, 0.88);
@@ -116,7 +161,8 @@ export const ContactBand: React.FC<ContactBandProps> = ({ preselectedCar, id }) 
           font-size: 0.98rem;
           line-height: 1.65;
           max-width: 440px;
-          margin: 0 0 36px;
+          margin: 0 auto 36px;
+          text-wrap: pretty;
         }
         .wcr-contact-band .wcr-cb-info h4 {
           color: #ffffff;
@@ -125,6 +171,7 @@ export const ContactBand: React.FC<ContactBandProps> = ({ preselectedCar, id }) 
           letter-spacing: 1.2px;
           text-transform: uppercase;
           margin: 0 0 22px;
+          text-wrap: balance;
         }
         .wcr-contact-band ul.wcr-cb-icons {
           list-style: none;
@@ -132,15 +179,19 @@ export const ContactBand: React.FC<ContactBandProps> = ({ preselectedCar, id }) 
           padding: 0;
           display: flex;
           flex-direction: column;
+          align-items: center;
           gap: 14px;
         }
         .wcr-contact-band ul.wcr-cb-icons li {
           display: flex;
           align-items: center;
-          gap: 16px;
+          justify-content: center;
+          gap: 12px;
           color: #ffffff;
           font-family: 'DINLight', sans-serif;
           font-size: 0.98rem;
+          text-align: center;
+          text-wrap: pretty;
         }
         .wcr-contact-band ul.wcr-cb-icons li span.icon {
           min-width: 24px;
@@ -291,18 +342,24 @@ export const ContactBand: React.FC<ContactBandProps> = ({ preselectedCar, id }) 
             gap: 48px;
             padding: 0 22px;
           }
+          .wcr-contact-band .form-wrapper h2 {
+            text-align: center;
+          }
           .wcr-contact-band .wcr-cb-actions {
-            justify-content: flex-start;
+            justify-content: center;
           }
         }
       `}</style>
 
       <div className="wcr-cb-container">
-        <div className="contact-info wcr-cb-info">
+        <div
+          ref={infoColRef}
+          className={`contact-info wcr-cb-info mg-slide-left${infoVisible ? ' is-visible' : ''}`}
+        >
           <h2>CONTACT US</h2>
           <p className="wcr-cb-intro">
             Reserve a chauffeur-driven luxury flagship or heritage vintage classic for your baraat,
-            reception, or pre-wedding shoot across Ranchi and Jharkhand. Peak lagan dates fill early.
+            reception, or pre-wedding shoot across Ranchi and Jharkhand. Peak lagan dates fill{'\u00A0'}early.
           </p>
 
           <div className="contact">
@@ -336,13 +393,16 @@ export const ContactBand: React.FC<ContactBandProps> = ({ preselectedCar, id }) 
                 <span className="icon" aria-hidden="true">
                   <NavIcon size={20} strokeWidth={1.8} />
                 </span>
-                <span>Service: Ranchi &amp; All Jharkhand</span>
+                <span>Service: Ranchi &amp; All{'\u00A0'}Jharkhand</span>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="form-wrapper">
+        <div
+          ref={formColRef}
+          className={`form-wrapper mg-slide-right${formVisible ? ' is-visible' : ''}`}
+        >
           <h2 style={{ marginBottom: '22px' }}>CHECK AVAILABILITY</h2>
 
           <form onSubmit={handleSubmit} noValidate>
@@ -484,10 +544,17 @@ export const ContactBand: React.FC<ContactBandProps> = ({ preselectedCar, id }) 
                 <CheckCircle2 size={20} />
                 <span>Availability Request Ready</span>
               </div>
-              <p style={{ margin: 0, fontSize: '0.92rem', color: 'rgba(255,255,255,0.9)' }}>
+              <p
+                style={{
+                  margin: 0,
+                  fontSize: '0.92rem',
+                  color: 'rgba(255,255,255,0.9)',
+                  textWrap: 'pretty',
+                }}
+              >
                 {selectedCar} for <strong>{weddingDate}</strong> at{' '}
                 <strong>{pickupArea.trim()}</strong>. Tap below to send directly to our Ranchi
-                WhatsApp concierge for instant confirmation.
+                WhatsApp concierge for instant{'\u00A0'}confirmation.
               </p>
               <div>
                 <a

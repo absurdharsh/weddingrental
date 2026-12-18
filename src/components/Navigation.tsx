@@ -175,7 +175,7 @@ export const Navigation: React.FC<NavigationProps> = ({
           opacity: 0.85;
         }
         .wcr-ds-header nav.wcr-ds-nav {
-          height: 70px;
+          height: 108px;
           width: 100%;
           display: flex;
           justify-content: center;
@@ -184,7 +184,7 @@ export const Navigation: React.FC<NavigationProps> = ({
         }
         .wcr-ds-header nav.wcr-ds-nav ul {
           height: 100%;
-          width: calc(50vw - 108px);
+          width: calc(50vw - 135px);
           margin: 0;
           padding: 0;
           list-style: none;
@@ -222,8 +222,8 @@ export const Navigation: React.FC<NavigationProps> = ({
           text-decoration: none;
         }
         .wcr-ds-header .wcr-ds-logo-link {
-          height: 74px;
-          min-width: 156px;
+          height: 112px;
+          min-width: 230px;
           display: inline-flex;
           align-items: center;
           justify-content: center;
@@ -237,32 +237,57 @@ export const Navigation: React.FC<NavigationProps> = ({
         .wcr-ds-header .wcr-ds-logo-link.is-badged {
           background-color: #152a16;
           border: 1px solid rgba(194, 160, 91, 0.55);
-          padding: 6px 14px;
-          height: 76px;
+          padding: 8px 18px;
+          height: 112px;
           box-shadow: 0 10px 24px -6px rgba(21, 42, 22, 0.28);
         }
         .wcr-ds-header .wcr-ds-logo-link img {
-          height: 100%;
+          height: 112px;
           width: auto;
-          max-width: 162px;
+          max-width: 230px;
           object-fit: contain;
           display: block;
         }
+        .wcr-ds-header .wcr-ds-logo-link.is-badged img {
+          height: 100%;
+          max-width: 100%;
+        }
 
-        /* Compact desktop spacing so labels never wrap or collide around 1025-1240px */
+        /* Compact desktop spacing so labels never wrap or collide around 1025-1260px */
         @media only screen and (min-width: 1025px) and (max-width: 1260px) {
+          .wcr-ds-header nav.wcr-ds-nav {
+            height: 92px;
+            padding: 0 16px;
+          }
+          .wcr-ds-header .wcr-ds-logo-link {
+            height: 92px;
+            min-width: 190px;
+          }
+          .wcr-ds-header .wcr-ds-logo-link.is-badged {
+            height: 92px;
+            padding: 6px 14px;
+          }
+          .wcr-ds-header .wcr-ds-logo-link img {
+            height: 92px;
+            max-width: 190px;
+          }
+          .wcr-ds-header .wcr-ds-logo-link.is-badged img {
+            height: 100%;
+            max-width: 100%;
+          }
           .wcr-ds-header nav.wcr-ds-nav ul {
-            font-size: 1rem;
-            width: calc(50vw - 92px);
+            font-size: 0.94rem;
+            letter-spacing: 0.65px;
+            width: calc(50vw - 110px);
           }
           .wcr-ds-header nav.wcr-ds-nav ul li {
-            margin: 0 10px -4px;
+            margin: 0 7px -4px;
           }
           .wcr-ds-header nav.wcr-ds-nav ul.left {
-            padding-right: 14px;
+            padding-right: 10px;
           }
           .wcr-ds-header nav.wcr-ds-nav ul.right {
-            padding-left: 14px;
+            padding-left: 10px;
           }
         }
 
@@ -300,13 +325,15 @@ export const Navigation: React.FC<NavigationProps> = ({
           .wcr-mb-topbar a.is-badged {
             background-color: #152a16;
             border: 1px solid rgba(194, 160, 91, 0.55);
-            padding: 6px 14px;
+            padding: 8px 16px;
             box-shadow: 0 10px 24px -8px rgba(21, 42, 22, 0.35);
           }
+          .wcr-mb-topbar .wcr-mb-logo-link img,
           .wcr-mb-topbar img {
-            height: 60px;
+            height: 92px;
             width: auto;
-            max-width: 150px;
+            max-width: 200px;
+            object-fit: contain;
             display: block;
           }
 
@@ -346,9 +373,12 @@ export const Navigation: React.FC<NavigationProps> = ({
             justify-content: center;
             margin-bottom: 22px;
           }
+          .curtain__header .wcr-mb-drawer-logo img,
           .wcr-mb-drawer-logo img {
-            height: 68px;
+            height: 96px;
             width: auto;
+            max-width: 220px;
+            object-fit: contain;
           }
           .wcr-mb-contact-list {
             list-style: none;
@@ -586,7 +616,7 @@ export const Navigation: React.FC<NavigationProps> = ({
       <div className="wcr-mb-topbar">
         <Link
           to="/"
-          className={showLogoBadge && !menuOpen ? 'is-badged' : undefined}
+          className={`wcr-mb-logo-link${showLogoBadge && !menuOpen ? ' is-badged' : ''}`}
           aria-label="Wedding Car Rental Ranchi Home"
         >
           <img src={LOGO_STACKED} alt="Wedding Car Rental Ranchi" />

@@ -50,7 +50,7 @@ export const Footer: React.FC = () => {
           display: inline-block;
         }
         .wcr-footer .wcr-ft-logo img {
-          height: 82px;
+          height: 124px;
           width: auto;
           display: block;
           margin: 0 auto;
@@ -129,17 +129,22 @@ export const Footer: React.FC = () => {
           letter-spacing: 1.4px;
           text-transform: uppercase;
           margin: 0 0 24px;
+          text-wrap: balance;
         }
         .wcr-footer .wcr-ft-left {
           width: 50%;
-          padding-left: 8%;
-          padding-right: 6%;
+          padding: 0 24px;
+          text-align: center;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
         }
         .wcr-footer .wcr-ft-socials {
           list-style: none;
           margin: 0 0 26px;
           padding: 0;
           display: flex;
+          justify-content: center;
           align-items: center;
           gap: 24px;
         }
@@ -156,7 +161,11 @@ export const Footer: React.FC = () => {
         }
         .wcr-footer .wcr-ft-right {
           width: 50%;
-          padding-left: 24px;
+          padding: 0 24px;
+          text-align: center;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
         }
         .wcr-footer .wcr-ft-hours p {
           margin: 0 0 8px;
@@ -164,6 +173,13 @@ export const Footer: React.FC = () => {
           font-family: 'DINLight', sans-serif;
           font-size: 0.95rem;
           line-height: 1.6;
+          text-wrap: pretty;
+        }
+        .wcr-footer .wcr-ft-hours .wcr-ft-hours-note {
+          max-width: 340px;
+          margin: 10px auto 0;
+          opacity: 0.85;
+          text-wrap: pretty;
         }
         .wcr-footer .wcr-ft-hours strong {
           color: #c2a05b;
@@ -194,8 +210,12 @@ export const Footer: React.FC = () => {
           font-family: 'DINLight', sans-serif;
           font-size: 0.82rem;
           letter-spacing: 0.6px;
+          text-wrap: pretty;
         }
         @media only screen and (max-width: 767px) {
+          .wcr-footer .wcr-ft-logo img {
+            height: 96px;
+          }
           .wcr-footer .wcr-ft-nav ul {
             gap: 10px 20px;
             font-size: 1.05rem;
@@ -317,10 +337,10 @@ export const Footer: React.FC = () => {
             <strong>Mon – Sun:</strong> 08.00 – 21.00
           </p>
           <p>
-            <strong>Peak Lagan Season:</strong> 24/7 Dispatch
+            <strong>Peak Lagan Season:</strong> 24/7{'\u00A0'}Dispatch
           </p>
-          <p style={{ marginTop: '10px', opacity: 0.85 }}>
-            Advance showroom viewings at Kanke Road, Ranchi by appointment.
+          <p className="wcr-ft-hours-note">
+            Advance showroom viewings at Kanke Road, Ranchi by{'\u00A0'}appointment.
           </p>
           <div className="links" style={{ marginTop: '20px' }}>
             <Link
@@ -336,7 +356,7 @@ export const Footer: React.FC = () => {
                 paddingBottom: '2px',
               }}
             >
-              View Dispatch &amp; Showroom Hours
+              View Dispatch &amp; Showroom{'\u00A0'}Hours
             </Link>
           </div>
         </div>
@@ -358,7 +378,7 @@ export const Footer: React.FC = () => {
       </div>
 
       <div className="wcr-ft-copyright">
-        © {new Date().getFullYear()} Wedding Car Rental Ranchi · Operating in Ranchi Since 2002
+        © {new Date().getFullYear()} Wedding Car Rental Ranchi · Operating in Ranchi Since{'\u00A0'}2002
       </div>
     </footer>
   );
