@@ -74,24 +74,35 @@ export const Navigation: React.FC<NavigationProps> = ({
     return location.pathname === to || location.pathname.startsWith(`${to}/`);
   };
 
-  const utilityColor = searchOpen ? '#ffffff' : invert ? '#9a7a38' : '#c2a05b';
+  const utilityColor = searchOpen ? '#ffffff' : invert ? '#7C5F25' : '#c2a05b';
   const navLinkColor = searchOpen ? '#ffffff' : invert ? '#133922' : '#ffffff';
-  const navHoverColor = searchOpen ? '#133922' : '#c2a05b';
+  const navHoverColor = searchOpen ? '#133922' : invert ? '#7C5F25' : '#c2a05b';
+  const activeNavColor = searchOpen ? '#133922' : invert ? '#7C5F25' : '#c2a05b';
   const showLogoBadge = invert && !searchOpen;
+  const showHeaderScrim = !invert && !searchOpen;
 
   return (
     <>
       <style>{`
-        .wcr-ds-header {
+        header.ds.wcr-ds-header {
           position: absolute;
           top: 0;
           left: 0;
           width: 100%;
           z-index: 99;
         }
-        .wcr-ds-header .wcr-ds-top {
+        header.ds.wcr-ds-header.has-scrim {
+          background: linear-gradient(
+            180deg,
+            rgba(12, 27, 13, 0.82) 0%,
+            rgba(12, 27, 13, 0.48) 65%,
+            rgba(12, 27, 13, 0) 100%
+          );
+          padding-bottom: 18px;
+        }
+        header.ds.wcr-ds-header .wcr-ds-top {
           width: 100%;
-          padding: 15px 30px;
+          padding: 15px 40px;
           display: flex;
           flex-flow: row nowrap;
           justify-content: space-between;
@@ -101,24 +112,35 @@ export const Navigation: React.FC<NavigationProps> = ({
           font-weight: 400;
           font-size: 1rem;
         }
-        .wcr-ds-header .wcr-ds-phone {
+        header.ds.wcr-ds-header .wcr-ds-phone {
           display: flex;
           align-items: center;
           gap: 14px;
         }
-        .wcr-ds-header .wcr-ds-phone-link {
+        header.ds.wcr-ds-header .wcr-ds-phone .icon {
+          margin-left: 0;
+          padding-top: 0;
+          display: inline-flex;
+        }
+        header.ds.wcr-ds-header .wcr-ds-phone .icon svg {
+          height: 18px;
+          width: 18px;
+          stroke: currentColor;
+        }
+        header.ds.wcr-ds-header .wcr-ds-phone-link {
           display: inline-flex;
           align-items: center;
           gap: 9px;
+          margin-left: 0;
           text-decoration: none;
           letter-spacing: 0.6px;
           transition: opacity 0.25s ease;
         }
-        .wcr-ds-header .wcr-ds-phone-link:hover {
+        header.ds.wcr-ds-header .wcr-ds-phone-link:hover {
           opacity: 0.8;
           text-decoration: none;
         }
-        .wcr-ds-header .wcr-ds-badge {
+        header.ds.wcr-ds-header .wcr-ds-badge {
           display: inline-flex;
           align-items: center;
           gap: 6px;
@@ -132,32 +154,33 @@ export const Navigation: React.FC<NavigationProps> = ({
           text-decoration: none;
           transition: background-color 0.25s ease, color 0.25s ease;
         }
-        .wcr-ds-header .wcr-ds-badge:hover {
+        header.ds.wcr-ds-header .wcr-ds-badge:hover {
           background-color: #c2a05b;
           border-color: #c2a05b;
           color: #152a16 !important;
           text-decoration: none;
         }
-        .wcr-ds-header .wcr-ds-utils {
+        header.ds.wcr-ds-header .wcr-ds-utils {
           display: flex;
           align-items: center;
           gap: 18px;
         }
-        .wcr-ds-header .wcr-ds-util-link {
+        header.ds.wcr-ds-header .top .search-lang-wrapper a.wcr-ds-util-link {
           font-family: 'DINCondensed', sans-serif;
           font-size: 1.1rem;
           letter-spacing: 0.9px;
           line-height: 1;
           text-transform: uppercase;
           text-decoration: none;
+          margin-right: 0;
           padding: 6px 2px 4px;
           transition: opacity 0.25s ease;
         }
-        .wcr-ds-header .wcr-ds-util-link:hover {
+        header.ds.wcr-ds-header .top .search-lang-wrapper a.wcr-ds-util-link:hover {
           opacity: 0.78;
           text-decoration: none;
         }
-        .wcr-ds-header .wcr-ds-search-btn {
+        header.ds.wcr-ds-header .top .search-lang-wrapper .wcr-ds-search-btn {
           width: 30px;
           height: 30px;
           padding: 0;
@@ -170,124 +193,153 @@ export const Navigation: React.FC<NavigationProps> = ({
           justify-content: center;
           transition: transform 0.25s ease, opacity 0.25s ease;
         }
-        .wcr-ds-header .wcr-ds-search-btn:hover {
+        header.ds.wcr-ds-header .top .search-lang-wrapper .wcr-ds-search-btn svg {
+          stroke: currentColor;
+          transform: none;
+        }
+        header.ds.wcr-ds-header .top .search-lang-wrapper .wcr-ds-search-btn:hover {
           transform: scale(1.08);
           opacity: 0.85;
         }
-        .wcr-ds-header nav.wcr-ds-nav {
+        header.ds.wcr-ds-header.invert .top,
+        header.ds.wcr-ds-header.invert .top .phone .number {
+          color: #7C5F25;
+        }
+        header.ds.wcr-ds-header.invert .top .phone .icon svg,
+        header.ds.wcr-ds-header.invert .top .search-lang-wrapper .wcr-ds-search-btn svg {
+          stroke: #7C5F25;
+        }
+        header.ds.wcr-ds-header nav.wcr-ds-nav {
           height: 108px;
           width: 100%;
-          display: flex;
-          justify-content: center;
-          align-items: flex-end;
-          padding: 0 24px;
+          display: grid;
+          grid-template-columns: 1fr auto 1fr;
+          align-items: end;
+          padding: 0 40px;
         }
-        .wcr-ds-header nav.wcr-ds-nav ul {
+        header.ds.wcr-ds-header nav.wcr-ds-nav .logo-wrapper {
+          width: auto;
           height: 100%;
-          width: calc(50vw - 135px);
+          display: flex;
+          align-items: flex-end;
+          justify-content: center;
+        }
+        header.ds.wcr-ds-header nav.wcr-ds-nav ul {
+          height: 100%;
+          width: 100%;
+          min-width: 0;
           margin: 0;
           padding: 0;
           list-style: none;
           display: flex;
           flex-flow: row nowrap;
           align-items: flex-end;
+          justify-content: space-between;
+          gap: 16px;
           font-family: 'DINMediumCondensed', 'DINCondensed', sans-serif;
           letter-spacing: 1px;
           font-weight: 400;
           font-size: 1.15rem;
           text-transform: uppercase;
         }
-        .wcr-ds-header nav.wcr-ds-nav ul.left {
-          justify-content: flex-end;
-          padding-right: 22px;
+        header.ds.wcr-ds-header nav.wcr-ds-nav ul.left {
+          padding-right: 32px;
         }
-        .wcr-ds-header nav.wcr-ds-nav ul.right {
-          justify-content: flex-start;
-          padding-left: 22px;
+        header.ds.wcr-ds-header nav.wcr-ds-nav ul.right {
+          padding-left: 32px;
         }
-        .wcr-ds-header nav.wcr-ds-nav ul li {
+        header.ds.wcr-ds-header nav.wcr-ds-nav ul li {
           display: inline-block;
-          margin: 0 16px -4px;
+          margin: 0 0 -4px;
           line-height: 1;
           white-space: nowrap;
         }
-        .wcr-ds-header nav.wcr-ds-nav ul li a {
+        header.ds.wcr-ds-header nav.wcr-ds-nav ul li a {
           text-decoration: none;
           display: block;
           transition: color 0.3s ease;
           padding-bottom: 6px;
         }
-        .wcr-ds-header nav.wcr-ds-nav ul li a:hover {
+        header.ds.wcr-ds-header nav.wcr-ds-nav ul li a:hover {
           color: var(--wcr-nav-hover) !important;
           text-decoration: none;
         }
-        .wcr-ds-header .wcr-ds-logo-link {
+        header.ds.wcr-ds-header .wcr-ds-logo-link {
+          position: relative;
+          top: 10px;
           height: 112px;
           min-width: 230px;
           display: inline-flex;
-          align-items: center;
+          align-items: flex-end;
           justify-content: center;
           flex-shrink: 0;
           text-decoration: none;
           transition: transform 0.3s ease;
         }
-        .wcr-ds-header .wcr-ds-logo-link:hover {
+        header.ds.wcr-ds-header .wcr-ds-logo-link:hover {
           transform: scale(1.025);
         }
-        .wcr-ds-header .wcr-ds-logo-link.is-badged {
+        header.ds.wcr-ds-header .wcr-ds-logo-link.is-badged {
+          top: 0;
           background-color: #152a16;
           border: 1px solid rgba(194, 160, 91, 0.55);
-          padding: 8px 18px;
-          height: 112px;
+          padding: 10px 18px 4px;
+          height: 110px;
+          align-items: center;
           box-shadow: 0 10px 24px -6px rgba(21, 42, 22, 0.28);
         }
-        .wcr-ds-header .wcr-ds-logo-link img {
+        header.ds.wcr-ds-header .wcr-ds-logo-link img {
           height: 112px;
           width: auto;
           max-width: 230px;
           object-fit: contain;
           display: block;
         }
-        .wcr-ds-header .wcr-ds-logo-link.is-badged img {
+        header.ds.wcr-ds-header .wcr-ds-logo-link.is-badged img {
           height: 100%;
           max-width: 100%;
         }
 
         /* Compact desktop spacing so labels never wrap or collide around 1025-1260px */
         @media only screen and (min-width: 1025px) and (max-width: 1260px) {
-          .wcr-ds-header nav.wcr-ds-nav {
-            height: 92px;
-            padding: 0 16px;
+          header.ds.wcr-ds-header .wcr-ds-top {
+            padding: 15px 28px;
           }
-          .wcr-ds-header .wcr-ds-logo-link {
+          header.ds.wcr-ds-header nav.wcr-ds-nav {
+            height: 92px;
+            padding: 0 28px;
+          }
+          header.ds.wcr-ds-header .wcr-ds-logo-link {
+            top: 8px;
             height: 92px;
             min-width: 190px;
           }
-          .wcr-ds-header .wcr-ds-logo-link.is-badged {
+          header.ds.wcr-ds-header .wcr-ds-logo-link.is-badged {
+            top: 0;
             height: 92px;
-            padding: 6px 14px;
+            padding: 8px 14px 4px;
           }
-          .wcr-ds-header .wcr-ds-logo-link img {
+          header.ds.wcr-ds-header .wcr-ds-logo-link img {
             height: 92px;
             max-width: 190px;
           }
-          .wcr-ds-header .wcr-ds-logo-link.is-badged img {
+          header.ds.wcr-ds-header .wcr-ds-logo-link.is-badged img {
             height: 100%;
             max-width: 100%;
           }
-          .wcr-ds-header nav.wcr-ds-nav ul {
+          header.ds.wcr-ds-header nav.wcr-ds-nav ul {
             font-size: 0.94rem;
             letter-spacing: 0.65px;
-            width: calc(50vw - 110px);
+            gap: 10px;
           }
-          .wcr-ds-header nav.wcr-ds-nav ul li {
-            margin: 0 7px -4px;
+          header.ds.wcr-ds-header nav.wcr-ds-nav ul li {
+            margin: 0 0 -4px;
           }
-          .wcr-ds-header nav.wcr-ds-nav ul.left {
-            padding-right: 10px;
+          header.ds.wcr-ds-header nav.wcr-ds-nav ul.left {
+            padding-right: 18px;
           }
-          .wcr-ds-header nav.wcr-ds-nav ul.right {
-            padding-left: 10px;
+          header.ds.wcr-ds-header nav.wcr-ds-nav ul.right {
+            padding-left: 18px;
           }
         }
 
@@ -498,7 +550,7 @@ export const Navigation: React.FC<NavigationProps> = ({
 
       {/* Desktop Header */}
       <header
-        className={`ds wcr-ds-header${invert ? ' invert' : ''}${searchOpen ? ' search' : ''}`}
+        className={`ds wcr-ds-header${invert ? ' invert' : ''}${searchOpen ? ' search' : ''}${showHeaderScrim ? ' has-scrim' : ''}`}
       >
         <div className="top wcr-ds-top" style={{ color: utilityColor }}>
           <div className="phone wcr-ds-phone">
@@ -508,7 +560,7 @@ export const Navigation: React.FC<NavigationProps> = ({
               style={{ color: utilityColor }}
             >
               <span className="icon" style={{ marginLeft: 0, paddingTop: 0, display: 'inline-flex' }}>
-                <Phone size={18} strokeWidth={1.8} />
+                <Phone size={18} strokeWidth={1.8} color={utilityColor} />
               </span>
               <span>+91 98350 00000</span>
             </a>
@@ -528,7 +580,7 @@ export const Navigation: React.FC<NavigationProps> = ({
               to="/faq"
               className="magasin__link wcr-ds-util-link"
               style={{
-                color: isActive('/faq') ? '#ffffff' : utilityColor,
+                color: isActive('/faq') ? (invert && !searchOpen ? '#133922' : '#ffffff') : utilityColor,
                 textDecoration: isActive('/faq') ? 'underline' : 'none',
               }}
             >
@@ -550,7 +602,7 @@ export const Navigation: React.FC<NavigationProps> = ({
               aria-label="Search fleet, venues, and FAQ"
               style={{ color: utilityColor }}
             >
-              <Search size={20} strokeWidth={2} />
+              <Search size={20} strokeWidth={2} color={utilityColor} />
             </button>
           </div>
         </div>
@@ -565,9 +617,9 @@ export const Navigation: React.FC<NavigationProps> = ({
                     to={item.to}
                     style={
                       {
-                        color: active ? (searchOpen ? '#133922' : '#c2a05b') : navLinkColor,
+                        color: active ? activeNavColor : navLinkColor,
                         '--wcr-nav-hover': navHoverColor,
-                        borderBottom: active ? '2px solid #c2a05b' : '2px solid transparent',
+                        borderBottom: active ? `2px solid ${activeNavColor}` : '2px solid transparent',
                       } as React.CSSProperties
                     }
                   >
@@ -597,9 +649,9 @@ export const Navigation: React.FC<NavigationProps> = ({
                     to={item.to}
                     style={
                       {
-                        color: active ? (searchOpen ? '#133922' : '#c2a05b') : navLinkColor,
+                        color: active ? activeNavColor : navLinkColor,
                         '--wcr-nav-hover': navHoverColor,
-                        borderBottom: active ? '2px solid #c2a05b' : '2px solid transparent',
+                        borderBottom: active ? `2px solid ${activeNavColor}` : '2px solid transparent',
                       } as React.CSSProperties
                     }
                   >
