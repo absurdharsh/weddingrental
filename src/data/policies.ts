@@ -24,7 +24,7 @@ export interface FaqItem {
   answer: string;
 }
 
-export const WHATSAPP_NUMBER = '919835000000';
+export const WHATSAPP_NUMBER = '919334224111';
 
 export function buildWhatsAppUrl(carName: string, date?: string): string {
   const formattedDate = date && date.trim().length > 0 ? date.trim() : '[Date]';

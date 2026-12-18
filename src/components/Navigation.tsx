@@ -581,14 +581,14 @@ export const Navigation: React.FC<NavigationProps> = ({
         <div className="top wcr-ds-top" style={{ color: utilityColor }}>
           <div className="phone wcr-ds-phone">
             <a
-              href="tel:+919835000000"
+              href="tel:+919334224111"
               className="number wcr-ds-phone-link"
               style={{ color: utilityColor }}
             >
               <span className="icon" style={{ marginLeft: 0, paddingTop: 0, display: 'inline-flex' }}>
                 <Phone size={18} strokeWidth={1.8} color={utilityColor} />
               </span>
-              <span>+91 98350 00000</span>
+              <span>+91 93342 24111</span>
             </a>
             <Link
               to="/vintage"
@@ -721,7 +721,7 @@ export const Navigation: React.FC<NavigationProps> = ({
               </li>
               <li>
                 <Phone size={17} color="#c2a05b" strokeWidth={1.8} />
-                <a href="tel:+919835000000">+91 98350 00000</a>
+                <a href="tel:+919334224111">+91 93342 24111</a>
               </li>
               <li>
                 <Mail size={17} color="#c2a05b" strokeWidth={1.8} />

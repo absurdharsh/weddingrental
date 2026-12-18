@@ -509,7 +509,7 @@ export const QuickInquiryPanel: React.FC<QuickInquiryPanelProps> = ({
                     type="tel"
                     name="phone"
                     inputMode="tel"
-                    placeholder="+91 98350 XXXXX"
+                    placeholder="+91 93342 XXXXX"
                     value={phone}
                     aria-invalid={shouldShowError('phone')}
                     onBlur={() => setTouched((prev) => ({ ...prev, phone: true }))}

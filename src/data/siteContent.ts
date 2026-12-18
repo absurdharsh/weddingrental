@@ -83,8 +83,8 @@ const BASE = import.meta.env.BASE_URL;
 export const CONTACT_INFO: ContactInfo = {
   company: 'WEDDING CAR RENTAL RANCHI',
   address: 'Kanke Road, Ranchi 834008, Jharkhand',
-  phone: '+91 98350 00000',
-  phoneHref: 'tel:+919835000000',
+  phone: '+91 93342 24111',
+  phoneHref: 'tel:+919334224111',
   email: 'concierge@weddingcarranchi.in',
   regNote: 'EST. 2002 · 1,400+ WEDDINGS',
   hoursWeekday: 'Mon – Sun: 08:00 – 21:00',

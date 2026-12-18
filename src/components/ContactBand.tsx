@@ -453,7 +453,7 @@ export const ContactBand: React.FC<ContactBandProps> = ({ preselectedCar, id }) 
                 <span className="icon" aria-hidden="true">
                   <Phone size={20} strokeWidth={1.8} />
                 </span>
-                <a href="tel:+919835000000">+91 98350 00000</a>
+                <a href="tel:+919334224111">+91 93342 24111</a>
               </li>
               <li className="email">
                 <span className="icon" aria-hidden="true">
@@ -576,7 +576,7 @@ export const ContactBand: React.FC<ContactBandProps> = ({ preselectedCar, id }) 
                 inputMode="tel"
                 autoComplete="tel"
                 className="wcr-cb-input"
-                placeholder="+91 98350 XXXXX"
+                placeholder="+91 93342 XXXXX"
                 value={phone}
                 onChange={(e) => {
                   setPhone(e.target.value);
