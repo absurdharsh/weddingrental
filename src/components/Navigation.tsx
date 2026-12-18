@@ -1,470 +1,685 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ChevronDown } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { Mail, MapPin, MessageCircle, Phone, Search } from 'lucide-react';
+import { buildWhatsAppUrl } from '../data/policies';
 
-export interface NavCarItem {
-  slug: string;
-  name: string;
-  year: number | string;
-  rate: string;
+export interface NavigationProps {
+  invert?: boolean;
+  searchOpen?: boolean;
+  onOpenSearch: () => void;
 }
 
-interface NavigationProps {
-  cars: NavCarItem[];
-  activeSlug?: string;
-  onSelectCar?: (slug: string) => void;
-}
+const LOGO_STACKED = `${import.meta.env.BASE_URL}logo/wcr-ranchi-heritage-atelier-stacked-burgundy.svg`;
+
+const LEFT_LINKS = [
+  { label: 'ABOUT US', to: '/about' },
+  { label: 'CONVOY & DECOR', to: '/convoy' },
+  { label: 'FLEET', to: '/fleet' },
+];
+
+const RIGHT_LINKS = [
+  { label: 'BARAAT & EVENTS', to: '/events' },
+  { label: 'VENUES & PARTNERS', to: '/venues' },
+  { label: 'STORIES', to: '/stories' },
+  { label: 'CONTACT', to: '/contact' },
+];
+
+const MOBILE_LINKS = [
+  { label: 'ABOUT US', to: '/about' },
+  { label: 'CONVOY & DECOR', to: '/convoy' },
+  { label: 'FLEET', to: '/fleet' },
+  { label: 'VINTAGE FLEET', to: '/vintage' },
+  { label: 'BARAAT & EVENTS', to: '/events' },
+  { label: 'VENUES & PARTNERS', to: '/venues' },
+  { label: 'STORIES', to: '/stories' },
+  { label: 'FAQ', to: '/faq' },
+  { label: 'CONTACT', to: '/contact' },
+];
 
 export const Navigation: React.FC<NavigationProps> = ({
-  cars,
-  activeSlug,
-  onSelectCar,
+  invert = false,
+  searchOpen = false,
+  onOpenSearch,
 }) => {
+  const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
-  const navigate = useNavigate();
-  const [indexOpen, setIndexOpen] = useState(false);
-  const [isMobile, setIsMobile] = useState(() =>
-    typeof window !== 'undefined' ? window.innerWidth <= 991 : false
-  );
-  const navRef = useRef<HTMLDivElement>(null);
-  const scrimRef = useRef<HTMLDivElement>(null);
-  const toggleBtnRef = useRef<HTMLButtonElement>(null);
-  const listRef = useRef<HTMLDivElement>(null);
-  const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
+  const whatsappHref = buildWhatsAppUrl('Royal Wedding Fleet');
 
-  const isDetailPage = location.pathname.startsWith('/car/');
-  const isVintage = location.pathname === '/vintage';
-  const isLuxury = location.pathname === '/';
-
+  // Close mobile drawer on route change
   useEffect(() => {
-    const mq = window.matchMedia('(max-width: 991px)');
-    const update = () => setIsMobile(mq.matches);
-    update();
-    mq.addEventListener('change', update);
-    return () => mq.removeEventListener('change', update);
-  }, []);
+    setMenuOpen(false);
+  }, [location.pathname, location.search]);
 
+  // Close mobile drawer on Escape and lock body scroll when open
   useEffect(() => {
-    setIndexOpen(false);
-    setHoveredSlug(null);
-  }, [location.pathname]);
+    if (!menuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
 
-  useEffect(() => {
-    if (!indexOpen) return;
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        setIndexOpen(false);
-        toggleBtnRef.current?.focus();
-      }
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
     };
-    const handleClickOutside = (e: PointerEvent) => {
-      const target = e.target as Node | null;
-      if (!target) return;
-      if (navRef.current?.contains(target)) return;
-      if (scrimRef.current?.contains(target)) return;
-      setIndexOpen(false);
-    };
-    window.addEventListener('keydown', handleKey);
-    window.addEventListener('pointerdown', handleClickOutside);
+    window.addEventListener('keydown', onKeyDown);
     return () => {
-      window.removeEventListener('keydown', handleKey);
-      window.removeEventListener('pointerdown', handleClickOutside);
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
     };
-  }, [indexOpen]);
+  }, [menuOpen]);
 
-  const handleCarClick = (slug: string) => {
-    setIndexOpen(false);
-    setHoveredSlug(null);
-    if (onSelectCar) {
-      onSelectCar(slug);
-    } else {
-      navigate(`/car/${slug}`);
+  const isActive = (to: string) => {
+    if (to === '/') return location.pathname === '/';
+    if (to === '/fleet') {
+      return location.pathname === '/fleet' || location.pathname.startsWith('/car/');
     }
+    return location.pathname === to || location.pathname.startsWith(`${to}/`);
   };
 
-  const handleListKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    const buttons = Array.from(
-      listRef.current?.querySelectorAll<HTMLButtonElement>('[role="option"]') ?? []
-    );
-    if (buttons.length === 0) return;
-    const currentIdx = buttons.indexOf(document.activeElement as HTMLButtonElement);
-
-    if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      buttons[(currentIdx + 1) % buttons.length]?.focus();
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      buttons[(currentIdx - 1 + buttons.length) % buttons.length]?.focus();
-    } else if (e.key === 'Home') {
-      e.preventDefault();
-      buttons[0]?.focus();
-    } else if (e.key === 'End') {
-      e.preventDefault();
-      buttons[buttons.length - 1]?.focus();
-    }
-  };
-
-  const countLabel = String(cars.length).padStart(2, '0');
-  const listboxId = 'wcrr-fleet-index-listbox';
+  const utilityColor = searchOpen ? '#ffffff' : invert ? '#9a7a38' : '#c2a05b';
+  const navLinkColor = searchOpen ? '#ffffff' : invert ? '#133922' : '#ffffff';
+  const navHoverColor = searchOpen ? '#133922' : '#c2a05b';
+  const showLogoBadge = invert && !searchOpen;
 
   return (
     <>
-      {/* Backdrop Scrim when Index Drawer is Open */}
-      {indexOpen && !isDetailPage && (
-        <div
-          ref={scrimRef}
-          aria-hidden="true"
-          onPointerDown={(e) => e.stopPropagation()}
-          onClick={() => setIndexOpen(false)}
-          style={{
-            position: 'fixed',
-            inset: 0,
-            zIndex: 3900,
-            backgroundColor: 'rgba(18, 2, 6, 0.58)',
-            backdropFilter: 'blur(3px)',
-            transition: 'opacity 0.25s ease',
-          }}
-        />
-      )}
-
       <style>{`
-        .wcrr-index-scroll::-webkit-scrollbar {
-          width: 4px;
+        .wcr-ds-header {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          z-index: 99;
         }
-        .wcrr-index-scroll::-webkit-scrollbar-track {
-          background: rgba(212, 175, 55, 0.12);
+        .wcr-ds-header .wcr-ds-top {
+          width: 100%;
+          padding: 15px 30px;
+          display: flex;
+          flex-flow: row nowrap;
+          justify-content: space-between;
+          align-items: center;
+          font-family: 'DINMediumCondensed', 'DINCondensed', sans-serif;
+          letter-spacing: 1px;
+          font-weight: 400;
+          font-size: 1rem;
         }
-        .wcrr-index-scroll::-webkit-scrollbar-thumb {
-          background: #D4AF37;
+        .wcr-ds-header .wcr-ds-phone {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+        }
+        .wcr-ds-header .wcr-ds-phone-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 9px;
+          text-decoration: none;
+          letter-spacing: 0.6px;
+          transition: opacity 0.25s ease;
+        }
+        .wcr-ds-header .wcr-ds-phone-link:hover {
+          opacity: 0.8;
+          text-decoration: none;
+        }
+        .wcr-ds-header .wcr-ds-badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 4px 10px 3px;
+          border: 1px solid currentColor;
+          font-family: 'DINCondensed', sans-serif;
+          font-size: 0.9rem;
+          letter-spacing: 1.4px;
+          line-height: 1;
+          text-transform: uppercase;
+          text-decoration: none;
+          transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        .wcr-ds-header .wcr-ds-badge:hover {
+          background-color: #c2a05b;
+          border-color: #c2a05b;
+          color: #152a16 !important;
+          text-decoration: none;
+        }
+        .wcr-ds-header .wcr-ds-utils {
+          display: flex;
+          align-items: center;
+          gap: 18px;
+        }
+        .wcr-ds-header .wcr-ds-util-link {
+          font-family: 'DINCondensed', sans-serif;
+          font-size: 1.1rem;
+          letter-spacing: 0.9px;
+          line-height: 1;
+          text-transform: uppercase;
+          text-decoration: none;
+          padding: 6px 2px 4px;
+          transition: opacity 0.25s ease;
+        }
+        .wcr-ds-header .wcr-ds-util-link:hover {
+          opacity: 0.78;
+          text-decoration: none;
+        }
+        .wcr-ds-header .wcr-ds-search-btn {
+          width: 30px;
+          height: 30px;
+          padding: 0;
+          margin: 0;
+          border: none;
+          background: none;
+          cursor: pointer;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+        .wcr-ds-header .wcr-ds-search-btn:hover {
+          transform: scale(1.08);
+          opacity: 0.85;
+        }
+        .wcr-ds-header nav.wcr-ds-nav {
+          height: 70px;
+          width: 100%;
+          display: flex;
+          justify-content: center;
+          align-items: flex-end;
+          padding: 0 24px;
+        }
+        .wcr-ds-header nav.wcr-ds-nav ul {
+          height: 100%;
+          width: calc(50vw - 108px);
+          margin: 0;
+          padding: 0;
+          list-style: none;
+          display: flex;
+          flex-flow: row nowrap;
+          align-items: flex-end;
+          font-family: 'DINMediumCondensed', 'DINCondensed', sans-serif;
+          letter-spacing: 1px;
+          font-weight: 400;
+          font-size: 1.15rem;
+          text-transform: uppercase;
+        }
+        .wcr-ds-header nav.wcr-ds-nav ul.left {
+          justify-content: flex-end;
+          padding-right: 22px;
+        }
+        .wcr-ds-header nav.wcr-ds-nav ul.right {
+          justify-content: flex-start;
+          padding-left: 22px;
+        }
+        .wcr-ds-header nav.wcr-ds-nav ul li {
+          display: inline-block;
+          margin: 0 16px -4px;
+          line-height: 1;
+          white-space: nowrap;
+        }
+        .wcr-ds-header nav.wcr-ds-nav ul li a {
+          text-decoration: none;
+          display: block;
+          transition: color 0.3s ease;
+          padding-bottom: 6px;
+        }
+        .wcr-ds-header nav.wcr-ds-nav ul li a:hover {
+          color: var(--wcr-nav-hover) !important;
+          text-decoration: none;
+        }
+        .wcr-ds-header .wcr-ds-logo-link {
+          height: 74px;
+          min-width: 156px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          text-decoration: none;
+          transition: transform 0.3s ease;
+        }
+        .wcr-ds-header .wcr-ds-logo-link:hover {
+          transform: scale(1.025);
+        }
+        .wcr-ds-header .wcr-ds-logo-link.is-badged {
+          background-color: #152a16;
+          border: 1px solid rgba(194, 160, 91, 0.55);
+          padding: 6px 14px;
+          height: 76px;
+          box-shadow: 0 10px 24px -6px rgba(21, 42, 22, 0.28);
+        }
+        .wcr-ds-header .wcr-ds-logo-link img {
+          height: 100%;
+          width: auto;
+          max-width: 162px;
+          object-fit: contain;
+          display: block;
+        }
+
+        /* Compact desktop spacing so labels never wrap or collide around 1025-1240px */
+        @media only screen and (min-width: 1025px) and (max-width: 1260px) {
+          .wcr-ds-header nav.wcr-ds-nav ul {
+            font-size: 1rem;
+            width: calc(50vw - 92px);
+          }
+          .wcr-ds-header nav.wcr-ds-nav ul li {
+            margin: 0 10px -4px;
+          }
+          .wcr-ds-header nav.wcr-ds-nav ul.left {
+            padding-right: 14px;
+          }
+          .wcr-ds-header nav.wcr-ds-nav ul.right {
+            padding-left: 14px;
+          }
+        }
+
+        /* Mobile chrome (hidden on desktop) */
+        .wcr-mb-topbar,
+        .wcr-mb-curtain,
+        .wcr-mb-nav-btn,
+        .wcr-mb-quick-btn {
+          display: none;
+        }
+
+        @media only screen and (max-width: 1024px) {
+          .wcr-ds-header {
+            display: none !important;
+          }
+          .wcr-mb-topbar {
+            display: flex;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            justify-content: center;
+            align-items: center;
+            padding: 16px 16px 0;
+            z-index: 98;
+            pointer-events: none;
+          }
+          .wcr-mb-topbar a {
+            pointer-events: auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+          }
+          .wcr-mb-topbar a.is-badged {
+            background-color: #152a16;
+            border: 1px solid rgba(194, 160, 91, 0.55);
+            padding: 6px 14px;
+            box-shadow: 0 10px 24px -8px rgba(21, 42, 22, 0.35);
+          }
+          .wcr-mb-topbar img {
+            height: 60px;
+            width: auto;
+            max-width: 150px;
+            display: block;
+          }
+
+          .wcr-mb-curtain {
+            display: block;
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #152a16;
+            z-index: 990;
+            transform-origin: top center;
+            transform: scaleY(0);
+            transition: transform 0.45s cubic-bezier(0.77, 0, 0.175, 1);
+            overflow-y: auto;
+          }
+          .wcr-mb-curtain.open {
+            transform: scaleY(1);
+          }
+          .wcr-mb-curtain-inner {
+            min-height: 100%;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 28px 28px 110px;
+            opacity: 0;
+            transform: translateY(-16px);
+            transition: opacity 0.3s ease 0.12s, transform 0.35s ease 0.12s;
+          }
+          .wcr-mb-curtain.open .wcr-mb-curtain-inner {
+            opacity: 1;
+            transform: translateY(0);
+          }
+          .wcr-mb-drawer-logo {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 22px;
+          }
+          .wcr-mb-drawer-logo img {
+            height: 68px;
+            width: auto;
+          }
+          .wcr-mb-contact-list {
+            list-style: none;
+            margin: 0 0 28px;
+            padding: 0 0 22px;
+            border-bottom: 1px solid rgba(194, 160, 91, 0.35);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+          }
+          .wcr-mb-contact-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #ffffff;
+            font-family: 'DINRegular', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 0.2px;
+          }
+          .wcr-mb-contact-list a {
+            color: #ffffff;
+            text-decoration: none;
+          }
+          .wcr-mb-contact-list a:hover {
+            color: #c2a05b;
+          }
+          .wcr-mb-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+          }
+          .wcr-mb-links li a {
+            font-family: 'DINCondensed', 'DINMediumCondensed', sans-serif;
+            font-size: clamp(1.85rem, 6.2vw, 2.35rem);
+            line-height: 1.05;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: color 0.25s ease;
+          }
+          .wcr-mb-links li a:hover {
+            color: #c2a05b !important;
+          }
+
+          /* Floating bottom-right menu toggle matching mygarage.dk button.nav-button */
+          .wcr-mb-nav-btn {
+            position: fixed;
+            bottom: 24px;
+            right: 16px;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background-color: #152a16;
+            border: 1px solid rgba(194, 160, 91, 0.55);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            cursor: pointer;
+            z-index: 995;
+            padding: 0;
+          }
+          .wcr-mb-nav-btn .line {
+            width: 25px;
+            height: 2px;
+            background-color: #c2a05b;
+            margin: 3px 0;
+            transition: all 0.35s cubic-bezier(0.9, 0, 0.33, 1);
+          }
+          .wcr-mb-nav-btn .line__1 {
+            margin-top: 17px;
+            transform-origin: left center;
+          }
+          .wcr-mb-nav-btn .line__2 {
+            transform-origin: center;
+          }
+          .wcr-mb-nav-btn .line__3 {
+            transform-origin: right center;
+          }
+          .wcr-mb-nav-btn.close .line__1 {
+            transform: rotate(45deg) translate(2px, -3px);
+          }
+          .wcr-mb-nav-btn.close .line__2 {
+            transform: rotate(-45deg);
+          }
+          .wcr-mb-nav-btn.close .line__3 {
+            transform: rotate(45deg) translate(-2px, 3px);
+          }
+
+          /* Floating bottom-left quick button (WhatsApp normally, Search inside open drawer) */
+          .wcr-mb-quick-btn {
+            position: fixed;
+            bottom: 24px;
+            left: 16px;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background-color: #152a16;
+            border: 1px solid rgba(194, 160, 91, 0.55);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #c2a05b;
+            text-decoration: none;
+            cursor: pointer;
+            z-index: 995;
+            padding: 0;
+          }
         }
       `}</style>
 
+      {/* Desktop Header */}
       <header
-        ref={navRef}
-        style={
-          isMobile
-            ? {
-                position: 'fixed',
-                bottom: '1.15em',
-                left: '50%',
-                transform: 'translateX(-50%)',
-                zIndex: 4000,
-                width: 'calc(100% - 2.5em)',
-                maxWidth: '24em',
-                pointerEvents: 'auto',
-              }
-            : {
-                position: 'fixed',
-                top: '1.25em',
-                left: '50%',
-                transform: 'translateX(-50%)',
-                zIndex: 4000,
-                width: 'auto',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                pointerEvents: 'auto',
-              }
-        }
+        className={`ds wcr-ds-header${invert ? ' invert' : ''}${searchOpen ? ' search' : ''}`}
       >
-        {/* Index Dropdown / Upward Drawer */}
-        {indexOpen && !isDetailPage && (
-          <div
-            id={listboxId}
-            ref={listRef}
-            role="listbox"
-            aria-label="Fleet index"
-            onKeyDown={handleListKeyDown}
-            onPointerDown={(e) => e.stopPropagation()}
-            style={{
-              position: 'absolute',
-              ...(isMobile
-                ? {
-                    bottom: 'calc(100% + 0.55em)',
-                    left: 0,
-                    right: 0,
-                  }
-                : {
-                    top: 'calc(100% + 0.5em)',
-                    left: '50%',
-                    transform: 'translateX(-50%)',
-                    width: 'min(27em, calc(100vw - 2em))',
-                  }),
-              zIndex: 4100,
-              backgroundColor: 'rgba(34, 4, 11, 0.96)',
-              backdropFilter: 'blur(12px)',
-              border: '0.5px solid var(--color-gold-dim)',
-              padding: '0.75em',
-              boxShadow: '0 20px 50px rgba(0, 0, 0, 0.55)',
-              pointerEvents: 'auto',
-            }}
-          >
-            {/* Subtle Royal Header */}
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                padding: '0.15em 0.65em 0.6em',
-                marginBottom: '0.4em',
-                borderBottom: '0.5px solid var(--color-gold-dim)',
-              }}
+        <div className="top wcr-ds-top" style={{ color: utilityColor }}>
+          <div className="phone wcr-ds-phone">
+            <a
+              href="tel:+919835000000"
+              className="number wcr-ds-phone-link"
+              style={{ color: utilityColor }}
             >
-              <span
-                className="eyebrow paragraph-xxs"
-                style={{ color: 'var(--color-gold)', letterSpacing: '0.16em' }}
-              >
-                {isVintage ? 'Vintage Collection' : 'Luxury Fleet'}
+              <span className="icon" style={{ marginLeft: 0, paddingTop: 0, display: 'inline-flex' }}>
+                <Phone size={18} strokeWidth={1.8} />
               </span>
-              <span
-                className="paragraph-xxs"
-                style={{
-                  color: 'var(--color-ivory-muted)',
-                  fontVariantNumeric: 'tabular-nums',
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase',
-                }}
-              >
-                {countLabel} Vehicles
-              </span>
-            </div>
-
-            <div
-              className="wcrr-index-scroll"
-              style={{
-                maxHeight: isMobile ? '48dvh' : 'min(62dvh, 30em)',
-                overflowY: 'auto',
-                paddingRight: '0.35em',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '0.2em',
-              }}
-            >
-              {cars.map((car) => {
-                const isActive = car.slug === activeSlug;
-                const isHovered = hoveredSlug === car.slug;
-                return (
-                  <button
-                    key={car.slug}
-                    type="button"
-                    role="option"
-                    aria-selected={isActive}
-                    onClick={() => handleCarClick(car.slug)}
-                    onMouseEnter={() => setHoveredSlug(car.slug)}
-                    onMouseLeave={() => setHoveredSlug(null)}
-                    onFocus={() => setHoveredSlug(car.slug)}
-                    onBlur={() => setHoveredSlug(null)}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: '0.85em',
-                      width: '100%',
-                      textAlign: 'left',
-                      padding: '0.6em 0.7em',
-                      borderLeft: isActive
-                        ? '2px solid var(--color-ivory)'
-                        : isHovered
-                        ? '2px solid var(--color-gold)'
-                        : '2px solid transparent',
-                      backgroundColor: isActive
-                        ? 'var(--color-gold)'
-                        : isHovered
-                        ? 'rgba(212, 175, 55, 0.14)'
-                        : 'transparent',
-                      color: isActive ? 'var(--color-wine-deep)' : 'var(--color-ivory)',
-                      transition:
-                        'background-color 0.2s var(--ease-ui), color 0.2s var(--ease-ui), border-color 0.2s var(--ease-ui)',
-                    }}
-                  >
-                    <span
-                      style={{
-                        fontFamily: 'var(--font-display)',
-                        fontSize: '1.08em',
-                        lineHeight: 1.15,
-                        letterSpacing: '0.01em',
-                        fontWeight: isActive ? 600 : 500,
-                        whiteSpace: 'nowrap',
-                        overflow: 'hidden',
-                        textOverflow: 'ellipsis',
-                      }}
-                    >
-                      {car.name}
-                    </span>
-                    <span
-                      className="paragraph-xs"
-                      style={{
-                        fontVariantNumeric: 'tabular-nums',
-                        color: isActive
-                          ? 'var(--color-wine-deep)'
-                          : isHovered
-                          ? 'var(--color-gold-light)'
-                          : 'var(--color-ivory-muted)',
-                        textAlign: 'right',
-                        flexShrink: 0,
-                        whiteSpace: 'nowrap',
-                      }}
-                    >
-                      {car.year} · {car.rate}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        )}
-
-        {/* Main Nav Bar / Mobile Dock Pill */}
-        <nav
-          aria-label="Primary navigation"
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: isMobile ? 'space-between' : 'center',
-            gap: isMobile ? '0.75em' : '1.5em',
-            height: isMobile ? '3.5em' : '2.85em',
-            padding: isMobile ? '0 1.25em' : '0 1.4em',
-            backgroundColor: 'rgba(34, 4, 11, 0.92)',
-            backdropFilter: 'blur(10px)',
-            border: '0.5px solid var(--color-gold-dim)',
-            color: 'var(--color-ivory)',
-            borderRadius: isMobile ? '999px' : '2px',
-          }}
-        >
-          {/* WCRR Gold Monogram SVG */}
-          <Link
-            to="/"
-            aria-label="Wedding Car Rental Ranchi Home"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.45em',
-              flexShrink: 0,
-            }}
-          >
-            <svg width="26" height="16" viewBox="0 0 44 26" fill="none" aria-hidden="true">
-              <path
-                d="M3 4L10 22L17 8L24 22L31 4"
-                stroke="#D4AF37"
-                strokeWidth="2.3"
-                strokeLinecap="square"
-              />
-              <circle cx="38" cy="13" r="5" stroke="#D4AF37" strokeWidth="1.7" />
-            </svg>
-            <span
-              className="eyebrow paragraph-xxs"
-              style={{ color: 'var(--color-gold)', letterSpacing: '0.14em' }}
-            >
-              WCRR
-            </span>
-          </Link>
-
-          {/* Route Links with Sliding Active Dot */}
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: isMobile ? '1.15em' : '1.35em',
-            }}
-          >
-            <Link
-              to="/"
-              style={{
-                position: 'relative',
-                padding: '0.25em 0',
-                color: isLuxury ? 'var(--color-ivory)' : 'var(--color-ivory-muted)',
-                fontWeight: isLuxury ? 500 : 400,
-                transition: 'color 0.25s ease',
-              }}
-              className="paragraph-s"
-            >
-              Luxury
-              {isLuxury && (
-                <span
-                  aria-hidden="true"
-                  style={{
-                    position: 'absolute',
-                    left: '50%',
-                    bottom: '-0.35em',
-                    width: '4px',
-                    height: '4px',
-                    borderRadius: '50%',
-                    backgroundColor: 'var(--color-gold)',
-                    transform: 'translateX(-50%)',
-                  }}
-                />
-              )}
-            </Link>
-
+              <span>+91 98350 00000</span>
+            </a>
             <Link
               to="/vintage"
-              style={{
-                position: 'relative',
-                padding: '0.25em 0',
-                color: isVintage ? 'var(--color-ivory)' : 'var(--color-ivory-muted)',
-                fontWeight: isVintage ? 500 : 400,
-                transition: 'color 0.25s ease',
-              }}
-              className="paragraph-s"
+              className="wcr-ds-badge"
+              style={{ color: utilityColor, borderColor: utilityColor }}
             >
-              Vintage
-              {isVintage && (
-                <span
-                  aria-hidden="true"
-                  style={{
-                    position: 'absolute',
-                    left: '50%',
-                    bottom: '-0.35em',
-                    width: '4px',
-                    height: '4px',
-                    borderRadius: '50%',
-                    backgroundColor: 'var(--color-gold)',
-                    transform: 'translateX(-50%)',
-                  }}
-                />
-              )}
+              <span>EST. 2002</span>
+              <span style={{ opacity: 0.65 }}>·</span>
+              <span>VINTAGE</span>
             </Link>
           </div>
 
-          {/* Index Toggle (hidden on /car/:slug) */}
-          {!isDetailPage && (
-            <button
-              ref={toggleBtnRef}
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setIndexOpen((prev) => !prev);
-              }}
-              aria-expanded={indexOpen}
-              aria-haspopup="listbox"
-              aria-controls={indexOpen ? listboxId : undefined}
-              aria-label={indexOpen ? 'Close fleet index' : 'Open fleet index'}
-              className="paragraph-s"
+          <div className="search-lang-wrapper wcr-ds-utils">
+            <Link
+              to="/faq"
+              className="magasin__link wcr-ds-util-link"
               style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.35em',
-                color: indexOpen ? 'var(--color-gold)' : 'var(--color-ivory)',
-                fontVariantNumeric: 'tabular-nums',
-                flexShrink: 0,
-                whiteSpace: 'nowrap',
-                pointerEvents: 'auto',
+                color: isActive('/faq') ? '#ffffff' : utilityColor,
+                textDecoration: isActive('/faq') ? 'underline' : 'none',
               }}
             >
-              <span>Index</span>
-              <ChevronDown
-                size={14}
-                aria-hidden="true"
-                style={{
-                  transform: indexOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                  transition: 'transform 0.25s var(--ease-ui)',
-                }}
-              />
+              FAQ
+            </Link>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="shop__link wcr-ds-util-link"
+              style={{ color: utilityColor }}
+            >
+              WHATSAPP
+            </a>
+            <button
+              type="button"
+              className="search wcr-ds-search-btn"
+              onClick={onOpenSearch}
+              aria-label="Search fleet, venues, and FAQ"
+              style={{ color: utilityColor }}
+            >
+              <Search size={20} strokeWidth={2} />
             </button>
-          )}
+          </div>
+        </div>
+
+        <nav className="wcr-ds-nav" aria-label="Primary navigation">
+          <ul className="left">
+            {LEFT_LINKS.map((item) => {
+              const active = isActive(item.to);
+              return (
+                <li key={item.to}>
+                  <Link
+                    to={item.to}
+                    style={
+                      {
+                        color: active ? (searchOpen ? '#133922' : '#c2a05b') : navLinkColor,
+                        '--wcr-nav-hover': navHoverColor,
+                        borderBottom: active ? '2px solid #c2a05b' : '2px solid transparent',
+                      } as React.CSSProperties
+                    }
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+
+          <div className="logo-wrapper">
+            <Link
+              to="/"
+              className={`wcr-ds-logo-link${showLogoBadge ? ' is-badged' : ''}`}
+              aria-label="Wedding Car Rental Ranchi Home"
+            >
+              <img src={LOGO_STACKED} alt="Wedding Car Rental Ranchi" />
+            </Link>
+          </div>
+
+          <ul className="right">
+            {RIGHT_LINKS.map((item) => {
+              const active = isActive(item.to);
+              return (
+                <li key={item.to}>
+                  <Link
+                    to={item.to}
+                    style={
+                      {
+                        color: active ? (searchOpen ? '#133922' : '#c2a05b') : navLinkColor,
+                        '--wcr-nav-hover': navHoverColor,
+                        borderBottom: active ? '2px solid #c2a05b' : '2px solid transparent',
+                      } as React.CSSProperties
+                    }
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </nav>
       </header>
+
+      {/* Mobile Top Centered Logo */}
+      <div className="wcr-mb-topbar">
+        <Link
+          to="/"
+          className={showLogoBadge && !menuOpen ? 'is-badged' : undefined}
+          aria-label="Wedding Car Rental Ranchi Home"
+        >
+          <img src={LOGO_STACKED} alt="Wedding Car Rental Ranchi" />
+        </Link>
+      </div>
+
+      {/* Mobile Fullscreen Curtain Navigation */}
+      <div
+        className={`curtain__header wcr-mb-curtain${menuOpen ? ' open' : ''}`}
+        aria-hidden={!menuOpen}
+      >
+        <div className={`mb wcr-mb-curtain-inner`}>
+          <div>
+            <div className="wcr-mb-drawer-logo">
+              <Link to="/" onClick={() => setMenuOpen(false)}>
+                <img src={LOGO_STACKED} alt="Wedding Car Rental Ranchi" />
+              </Link>
+            </div>
+
+            <ul className="wcr-mb-contact-list">
+              <li>
+                <MapPin size={17} color="#c2a05b" strokeWidth={1.8} />
+                <span>Kanke Road, Ranchi 834008, Jharkhand</span>
+              </li>
+              <li>
+                <Phone size={17} color="#c2a05b" strokeWidth={1.8} />
+                <a href="tel:+919835000000">+91 98350 00000</a>
+              </li>
+              <li>
+                <Mail size={17} color="#c2a05b" strokeWidth={1.8} />
+                <a href="mailto:concierge@weddingcarranchi.in">concierge@weddingcarranchi.in</a>
+              </li>
+            </ul>
+          </div>
+
+          <nav aria-label="Mobile navigation">
+            <ul className="wcr-mb-links">
+              {MOBILE_LINKS.map((item) => {
+                const active = isActive(item.to);
+                return (
+                  <li key={item.to}>
+                    <Link
+                      to={item.to}
+                      onClick={() => setMenuOpen(false)}
+                      style={{ color: active ? '#c2a05b' : '#ffffff' }}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        </div>
+      </div>
+
+      {/* Mobile Bottom-Left Quick Button: Search when drawer open, WhatsApp otherwise */}
+      {menuOpen ? (
+        <button
+          type="button"
+          className="cart-button wcr-mb-quick-btn"
+          aria-label="Open global search"
+          onClick={() => {
+            setMenuOpen(false);
+            onOpenSearch();
+          }}
+        >
+          <Search size={22} color="#c2a05b" strokeWidth={2} />
+        </button>
+      ) : (
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="cart-button wcr-mb-quick-btn"
+          aria-label="Chat on WhatsApp"
+        >
+          <MessageCircle size={22} color="#c2a05b" strokeWidth={1.8} />
+        </a>
+      )}
+
+      {/* Mobile Bottom-Right Floating Hamburger -> X */}
+      <button
+        type="button"
+        className={`nav-button wcr-mb-nav-btn${menuOpen ? ' close' : ''}`}
+        aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+        aria-expanded={menuOpen}
+        onClick={() => setMenuOpen((prev) => !prev)}
+      >
+        <span className="line line__1" />
+        <span className="line line__2" />
+        <span className="line line__3" />
+      </button>
     </>
   );
 };
