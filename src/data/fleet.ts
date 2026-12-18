@@ -14,6 +14,37 @@ export interface WeddingHighlight {
   items: string[];
 }
 
+export interface FloralDecorOptions {
+  included: string;
+  customizable: string;
+}
+
+export interface ConvoyPackage {
+  title: string;
+  composition: string;
+  startingRateInr: number;
+  note: string;
+}
+
+export interface PackageBreakdown {
+  baseDurationKm: string;
+  extraHourRateInr: number;
+  extraKmRateInr: number;
+  fuelIncluded: string;
+  chauffeurIncluded: string;
+  floralDecorOptions: FloralDecorOptions;
+  convoyPackage: ConvoyPackage;
+}
+
+export interface RealEventItem {
+  id: string;
+  title: string;
+  venue: string;
+  kind: 'photo' | 'clip';
+  src?: string;
+  caption: string;
+}
+
 export interface CarItem {
   slug: string;
   name: string;
@@ -33,10 +64,14 @@ export interface CarItem {
   description: string;
   specs: PackageSpec[];
   highlights: WeddingHighlight[];
+  packageBreakdown: PackageBreakdown;
+  realEvents: RealEventItem[];
   carPng: string;
   showcaseImg: string;
   galleryImages: string[];
 }
+
+export type CarSpec = CarItem;
 
 export const LUXURY_CARS: CarItem[] = [
   {
@@ -87,6 +122,47 @@ export const LUXURY_CARS: CarItem[] = [
       {
         category: 'Signature Finish',
         items: ['Coach Doors & Lambswool Mats', 'Zero-Logo Discreet Plates'],
+      },
+    ],
+    packageBreakdown: {
+      baseDurationKm: '8 hrs / 80 km',
+      extraHourRateInr: 12000,
+      extraKmRateInr: 350,
+      fuelIncluded: 'Included within 80 km Ranchi city & Kanke hub limit',
+      chauffeurIncluded: 'Sovereign white-glove tuxedoed chauffeur (fuel & protocol included)',
+      floralDecorOptions: {
+        included: 'Fresh ivory phalaenopsis orchid bonnet spray & silk door ribbons',
+        customizable: 'Custom floral canopy, monogrammed crest, or matching rose petals via approved florist (at actuals)',
+      },
+      convoyPackage: {
+        title: 'The Royal Baraat Trio',
+        composition: 'Rolls-Royce Ghost lead + 2 Mercedes-Maybach / BMW 7 Series escorts',
+        startingRateInr: 145000,
+        note: 'Coordinated arrival timing, matching ivory floral theme & dedicated route pilot across Ranchi.',
+      },
+    },
+    realEvents: [
+      {
+        id: 'rrg-ev-1',
+        title: 'Evening Baraat Arrival',
+        venue: 'Chanakya BNR, Ranchi',
+        kind: 'photo',
+        src: `${import.meta.env.BASE_URL}showcase/rolls-royce-ghost.jpg`,
+        caption: 'English White Ghost staged 40 minutes early beneath the Chanakya BNR portico.',
+      },
+      {
+        id: 'rrg-ev-2',
+        title: 'Starlight Vidaai Portrait',
+        venue: 'Radisson Blu, Ranchi',
+        kind: 'photo',
+        caption: 'Client event photo slot — ready for verified Ranchi wedding photography.',
+      },
+      {
+        id: 'rrg-ev-3',
+        title: 'Baraat Entry Reel',
+        venue: 'Kanke Road, Ranchi',
+        kind: 'clip',
+        caption: 'Short wedding clip slot — whisper-quiet coach-door arrival reel.',
       },
     ],
     carPng: `${import.meta.env.BASE_URL}cars/rolls-royce-ghost.png`,
@@ -147,6 +223,47 @@ export const LUXURY_CARS: CarItem[] = [
         items: ['Acoustic Glass Isolation', 'Ambient Gold Cabin Lighting'],
       },
     ],
+    packageBreakdown: {
+      baseDurationKm: '8 hrs / 80 km',
+      extraHourRateInr: 8000,
+      extraKmRateInr: 240,
+      fuelIncluded: 'Included within 80 km Ranchi city & Patratu approach limit',
+      chauffeurIncluded: 'Uniformed executive ceremonial chauffeur with umbrella escort',
+      floralDecorOptions: {
+        included: 'Crimson rose & marigold garland bonnet accent with gold tissue ribbons',
+        customizable: 'Orchid-and-pearl bridal styling or custom colour palette matching lehenga/sherwani',
+      },
+      convoyPackage: {
+        title: 'The Sovereign Family Convoy',
+        composition: 'Maybach S680 bridal car + 2 Audi A8 L family sedans',
+        startingRateInr: 108000,
+        note: 'Ideal for synchronized baraat & VIP family arrivals at Capitol Hill or Morabadi lawns.',
+      },
+    },
+    realEvents: [
+      {
+        id: 'maybach-ev-1',
+        title: 'Ceremonial Portico Arrival',
+        venue: 'Hotel Capitol Hill, Ranchi',
+        kind: 'photo',
+        src: `${import.meta.env.BASE_URL}showcase/mercedes-maybach-s680.jpg`,
+        caption: 'First-class rear lounge dressed in crimson rose garlands for a Morabadi baraat.',
+      },
+      {
+        id: 'maybach-ev-2',
+        title: 'Bridal Suite Pickup',
+        venue: 'Morabadi, Ranchi',
+        kind: 'photo',
+        caption: 'Client event photo slot — ready for real bridal departure frames.',
+      },
+      {
+        id: 'maybach-ev-3',
+        title: 'Night Reception Exit Clip',
+        venue: 'Gymkhana Club, Ranchi',
+        kind: 'clip',
+        caption: 'Short wedding clip slot — ambient cabin & power-door departure reel.',
+      },
+    ],
     carPng: `${import.meta.env.BASE_URL}cars/mercedes-maybach-s680.png`,
     showcaseImg: `${import.meta.env.BASE_URL}showcase/mercedes-maybach-s680.jpg`,
     galleryImages: [
@@ -203,6 +320,47 @@ export const LUXURY_CARS: CarItem[] = [
       {
         category: 'Convoy Presence',
         items: ['Signature LED DRLs', 'Meridian Signature Audio'],
+      },
+    ],
+    packageBreakdown: {
+      baseDurationKm: '8 hrs / 80 km',
+      extraHourRateInr: 7000,
+      extraKmRateInr: 220,
+      fuelIncluded: 'Included within 80 km Ranchi, Bariatu & Ring Road limit',
+      chauffeurIncluded: 'Royal escort chauffeur trained for hill-resort & highway convoys',
+      floralDecorOptions: {
+        included: 'Fresh white jasmine strands & gold zari satin ribbon trim',
+        customizable: 'Patratu destination botanical bonnet drape or pastel floral handle ties',
+      },
+      convoyPackage: {
+        title: 'The Patratu Valley Estate Convoy',
+        composition: 'Range Rover Autobiography lead + 2 BMW 7 Series escorts',
+        startingRateInr: 110000,
+        note: 'Curated for Patratu Lake Resort & Ormanjhi farmhouse weddings with hill-route timing.',
+      },
+    },
+    realEvents: [
+      {
+        id: 'rr-ev-1',
+        title: 'Destination Hill Approach',
+        venue: 'Patratu Lake Resort',
+        kind: 'photo',
+        src: `${import.meta.env.BASE_URL}showcase/range-rover-autobiography.jpg`,
+        caption: 'Pearl-white Autobiography staged for sunset pheras along the Patratu ridge.',
+      },
+      {
+        id: 'rr-ev-2',
+        title: 'Baraat Escort Lineup',
+        venue: 'Ormanjhi Farmhouse Estates',
+        kind: 'photo',
+        caption: 'Client event photo slot — ready for verified convoy arrival shots.',
+      },
+      {
+        id: 'rr-ev-3',
+        title: 'Ring Road Procession Clip',
+        venue: 'Bariatu, Ranchi',
+        kind: 'clip',
+        caption: 'Short wedding clip slot — rolling sunset convoy video reel.',
       },
     ],
     carPng: `${import.meta.env.BASE_URL}cars/range-rover-autobiography.png`,
@@ -263,6 +421,47 @@ export const LUXURY_CARS: CarItem[] = [
         items: ['Live GPS Share for Planners', 'Bottled Artesian Water'],
       },
     ],
+    packageBreakdown: {
+      baseDurationKm: '8 hrs / 80 km',
+      extraHourRateInr: 5000,
+      extraKmRateInr: 160,
+      fuelIncluded: 'Included within 80 km Ranchi city limits',
+      chauffeurIncluded: 'Senior uniformed city protocol chauffeur with live GPS sharing',
+      floralDecorOptions: {
+        included: 'Champagne rose & marigold bonnet spray with satin ribbon ties',
+        customizable: 'Minimal white orchid trim or themed floral crest for reception exits',
+      },
+      convoyPackage: {
+        title: 'The Executive Baraat Lineup',
+        composition: 'BMW 7 Series lead + 2 Audi A8 L escort sedans',
+        startingRateInr: 92000,
+        note: 'Popular for Radisson Blu & Le Lac Sarovar Portico multi-car family arrivals.',
+      },
+    },
+    realEvents: [
+      {
+        id: 'bmw7-ev-1',
+        title: 'Chandelier Reception Drop',
+        venue: 'Radisson Blu, Ranchi',
+        kind: 'photo',
+        src: `${import.meta.env.BASE_URL}showcase/bmw-7-series.jpg`,
+        caption: 'Metallic bronze finish photographed beneath warm evening porte-cochère lights.',
+      },
+      {
+        id: 'bmw7-ev-2',
+        title: 'Groom Departure Frame',
+        venue: 'Doranda, Ranchi',
+        kind: 'photo',
+        caption: 'Client event photo slot — ready for verified client wedding photos.',
+      },
+      {
+        id: 'bmw7-ev-3',
+        title: 'Sky Lounge Vidaai Clip',
+        venue: 'Le Lac Sarovar Portico',
+        kind: 'clip',
+        caption: 'Short wedding clip slot — illuminated grille & reception exit reel.',
+      },
+    ],
     carPng: `${import.meta.env.BASE_URL}cars/bmw-7-series.png`,
     showcaseImg: `${import.meta.env.BASE_URL}showcase/bmw-7-series.jpg`,
     galleryImages: [
@@ -321,6 +520,47 @@ export const LUXURY_CARS: CarItem[] = [
         items: ['Pre-Arrival Detail Polish', 'Dedicated Floral Stylist'],
       },
     ],
+    packageBreakdown: {
+      baseDurationKm: '8 hrs / 80 km',
+      extraHourRateInr: 10500,
+      extraKmRateInr: 300,
+      fuelIncluded: 'Included within 80 km Ranchi city & Kanke hub limit',
+      chauffeurIncluded: 'White-glove heritage specialist chauffeur in formal dark suit',
+      floralDecorOptions: {
+        included: 'White tuberose garland & antique gold silk ribbon accents',
+        customizable: 'Bespoke orchid-and-hydrangea styling coordinated with your venue floral theme',
+      },
+      convoyPackage: {
+        title: 'The Grand British Procession',
+        composition: 'Bentley Flying Spur lead + 1 Range Rover Autobiography + 1 BMW 7 Series',
+        startingRateInr: 142000,
+        note: 'Staged 30–45 minutes early with matching antique-gold ribbon dressing.',
+      },
+    },
+    realEvents: [
+      {
+        id: 'bentley-ev-1',
+        title: 'Illuminated Flying B Entry',
+        venue: 'Chanakya BNR Lawn',
+        kind: 'photo',
+        src: `${import.meta.env.BASE_URL}showcase/bentley-flying-spur.jpg`,
+        caption: 'Silver-mist Flying Spur leading an intimate royal baraat on Kanke Road.',
+      },
+      {
+        id: 'bentley-ev-2',
+        title: 'Veneer Cabin Portrait',
+        venue: 'Jade Square, Kanke',
+        kind: 'photo',
+        caption: 'Client event photo slot — ready for couple cabin portrait submissions.',
+      },
+      {
+        id: 'bentley-ev-3',
+        title: 'Grand Driveway Clip',
+        venue: 'Kanke Road, Ranchi',
+        kind: 'clip',
+        caption: 'Short wedding clip slot — slow-motion W12 arrival reel.',
+      },
+    ],
     carPng: `${import.meta.env.BASE_URL}cars/bentley-flying-spur.png`,
     showcaseImg: `${import.meta.env.BASE_URL}showcase/bentley-flying-spur.jpg`,
     galleryImages: [
@@ -377,6 +617,47 @@ export const LUXURY_CARS: CarItem[] = [
       {
         category: 'Comfort',
         items: ['Predictive Active Suspension', 'Valcona Leather Cabin'],
+      },
+    ],
+    packageBreakdown: {
+      baseDurationKm: '8 hrs / 80 km',
+      extraHourRateInr: 4500,
+      extraKmRateInr: 140,
+      fuelIncluded: 'Included within 80 km Ranchi, Lalpur & Bariatu limit',
+      chauffeurIncluded: 'Uniformed executive chauffeur trained in reception etiquette',
+      floralDecorOptions: {
+        included: 'Ivory rose bouquet bonnet accent & gold organza ribbons',
+        customizable: 'Soft pastel floral runners or marigold-only traditional styling',
+      },
+      convoyPackage: {
+        title: 'The Reception VIP Fleet',
+        composition: '3× Audi A8 L coordinated sedans (or paired with Maybach S680)',
+        startingRateInr: 86000,
+        note: 'Designed for seamless sangeet, cocktail, and VIP family guest transfers.',
+      },
+    },
+    realEvents: [
+      {
+        id: 'audi-ev-1',
+        title: 'Cocktail Night Arrival',
+        venue: 'Capitol Hill, Ranchi',
+        kind: 'photo',
+        src: `${import.meta.env.BASE_URL}showcase/audi-a8-l.jpg`,
+        caption: 'Florett Silver A8 L styled with ivory roses for a pastel reception theme.',
+      },
+      {
+        id: 'audi-ev-2',
+        title: 'Family VIP Transfer',
+        venue: 'Bariatu Banquet Lawns',
+        kind: 'photo',
+        caption: 'Client event photo slot — ready for real event photography.',
+      },
+      {
+        id: 'audi-ev-3',
+        title: 'Matrix LED Arrival Clip',
+        venue: 'Lalpur, Ranchi',
+        kind: 'clip',
+        caption: 'Short wedding clip slot — evening lighting choreography reel.',
       },
     ],
     carPng: `${import.meta.env.BASE_URL}cars/audi-a8-l.png`,
@@ -440,6 +721,47 @@ export const VINTAGE_CARS: CarItem[] = [
         items: ['Dedicated Mechanical Attendant', 'Zero-Heat Idle Cooling'],
       },
     ],
+    packageBreakdown: {
+      baseDurationKm: '6 hrs / 30 km (Local Baraat & Venue)',
+      extraHourRateInr: 14000,
+      extraKmRateInr: 450,
+      fuelIncluded: 'Included within 30 km local Ranchi limit (flatbed staging quoted transparently out-of-zone)',
+      chauffeurIncluded: 'Turbaned heritage concours chauffeur + dedicated mechanical attendant',
+      floralDecorOptions: {
+        included: 'Royal marigold & jasmine brass-lamp drape with paint-safe cotton ties',
+        customizable: 'Heritage rose petal arch or soft ivory silk canopy ties (no adhesive tape on vintage lacquer)',
+      },
+      convoyPackage: {
+        title: 'The Maharaja Centenary Convoy',
+        composition: '1923 Rolls-Royce Silver Ghost + Rolls-Royce Ghost (AC vidaai) + 1 escort sedan',
+        startingRateInr: 175000,
+        note: 'Pairs open-canopy baraat theatre with an air-conditioned modern flagship for the late-night vidaai.',
+      },
+    },
+    realEvents: [
+      {
+        id: 'rrsg-ev-1',
+        title: 'Centenary Baraat Procession',
+        venue: 'Kanke Road, Ranchi',
+        kind: 'photo',
+        src: `${import.meta.env.BASE_URL}showcase/rolls-royce-silver-ghost.jpg`,
+        caption: 'Hand-polished brass lamps and open canopy staged via flatbed at the venue gate.',
+      },
+      {
+        id: 'rrsg-ev-2',
+        title: 'Portico Heritage Portrait',
+        venue: 'Chanakya BNR, Ranchi',
+        kind: 'photo',
+        caption: 'Client event photo slot — ready for real royal baraat photography.',
+      },
+      {
+        id: 'rrsg-ev-3',
+        title: 'Open-Canopy Baraat Clip',
+        venue: 'Morabadi, Ranchi',
+        kind: 'clip',
+        caption: 'Short wedding clip slot — brass-band procession & confetti reel.',
+      },
+    ],
     carPng: `${import.meta.env.BASE_URL}cars/rolls-royce-silver-ghost.png`,
     showcaseImg: `${import.meta.env.BASE_URL}showcase/rolls-royce-silver-ghost.jpg`,
     galleryImages: [
@@ -496,6 +818,47 @@ export const VINTAGE_CARS: CarItem[] = [
       {
         category: 'Ranchi Favourite',
         items: ['Most-Requested Vidaai Car', 'Compact Venue Access'],
+      },
+    ],
+    packageBreakdown: {
+      baseDurationKm: '6 hrs / 40 km (Local Ranchi)',
+      extraHourRateInr: 4000,
+      extraKmRateInr: 120,
+      fuelIncluded: 'Included within 40 km Ranchi, Morabadi & Kanke limit',
+      chauffeurIncluded: 'Classic attire heritage chauffeur familiar with tight venue lanes',
+      floralDecorOptions: {
+        included: "Baby's breath garland, pastel satin bow & 'Just Married' brass plate",
+        customizable: 'Fresh yellow marigold haldi theme or pink carnation photo-shoot styling',
+      },
+      convoyPackage: {
+        title: 'The Haldi & Vidaai Pair',
+        composition: '1967 VW Beetle + Audi A8 L family escort',
+        startingRateInr: 56000,
+        note: 'Built for haldi/mehendi mornings and charming Kanke Dam pre-wedding shoots.',
+      },
+    },
+    realEvents: [
+      {
+        id: 'beetle-ev-1',
+        title: 'Golden-Hour Pre-Wedding',
+        venue: 'Kanke Dam, Ranchi',
+        kind: 'photo',
+        src: `${import.meta.env.BASE_URL}showcase/volkswagen-beetle.jpg`,
+        caption: 'Ivory 1967 Beetle paired with baby’s breath ribbons by the lake.',
+      },
+      {
+        id: 'beetle-ev-2',
+        title: 'Haldi Morning Entry',
+        venue: 'Morabadi, Ranchi',
+        kind: 'photo',
+        caption: 'Client event photo slot — ready for candid haldi & mehendi photos.',
+      },
+      {
+        id: 'beetle-ev-3',
+        title: 'Just Married Vidaai Clip',
+        venue: 'Lalpur, Ranchi',
+        kind: 'clip',
+        caption: 'Short wedding clip slot — confetti-lined vintage send-off reel.',
       },
     ],
     carPng: `${import.meta.env.BASE_URL}cars/volkswagen-beetle.png`,
@@ -556,6 +919,47 @@ export const VINTAGE_CARS: CarItem[] = [
         items: ['Radisson Blu Portico', 'Capitol Hill Drive'],
       },
     ],
+    packageBreakdown: {
+      baseDurationKm: '6 hrs / 40 km (Local Ranchi)',
+      extraHourRateInr: 9000,
+      extraKmRateInr: 260,
+      fuelIncluded: 'Included within 40 km Ranchi city & Capitol Hill limit',
+      chauffeurIncluded: 'Formal vintage chauffeur experienced with open-top baraat pacing',
+      floralDecorOptions: {
+        included: 'Crimson rose & gold tassel bonnet ribbon (paint-safe magnetic/tie mounts)',
+        customizable: 'White orchid contrast drape or custom monogrammed rear deck ribbon',
+      },
+      convoyPackage: {
+        title: 'The Old-Hollywood Baraat Trio',
+        composition: '1966 Cadillac Eldorado open-top + 2 BMW 7 Series escorts',
+        startingRateInr: 124000,
+        note: 'Ideal for dramatic evening baraat entries with modern AC family support right behind.',
+      },
+    },
+    realEvents: [
+      {
+        id: 'eldorado-ev-1',
+        title: 'Open-Top Fireworks Entry',
+        venue: 'Radisson Blu Portico',
+        kind: 'photo',
+        src: `${import.meta.env.BASE_URL}showcase/cadillac-eldorado.jpg`,
+        caption: 'Ruby-crimson convertible with whitewall tires gleaming beneath evening chandeliers.',
+      },
+      {
+        id: 'eldorado-ev-2',
+        title: 'Drone Baraat Frame',
+        venue: 'Capitol Hill Drive',
+        kind: 'photo',
+        caption: 'Client event photo slot — ready for aerial open-top baraat shots.',
+      },
+      {
+        id: 'eldorado-ev-3',
+        title: 'Chrome Convertible Clip',
+        venue: 'Bariatu, Ranchi',
+        kind: 'clip',
+        caption: 'Short wedding clip slot — cold-spark baraat drive-in reel.',
+      },
+    ],
     carPng: `${import.meta.env.BASE_URL}cars/cadillac-eldorado.png`,
     showcaseImg: `${import.meta.env.BASE_URL}showcase/cadillac-eldorado.jpg`,
     galleryImages: [
@@ -612,6 +1016,47 @@ export const VINTAGE_CARS: CarItem[] = [
       {
         category: 'Service',
         items: ['Climate-Checked Staging', 'Backup Support Vehicle'],
+      },
+    ],
+    packageBreakdown: {
+      baseDurationKm: '6 hrs / 40 km (Local Ranchi)',
+      extraHourRateInr: 8500,
+      extraKmRateInr: 240,
+      fuelIncluded: 'Included within 40 km Ranchi, Doranda & Morabadi limit',
+      chauffeurIncluded: 'Vintage protocol specialist chauffeur with formal uniform',
+      floralDecorOptions: {
+        included: 'White jasmine strand & vintage ivory satin ribbon dressing',
+        customizable: 'Pastel rose & eucalyptus accents tailored to turquoise coachwork',
+      },
+      convoyPackage: {
+        title: 'The Golden-Era Reception Pair',
+        composition: '1956 Cadillac Series 62 + 1966 Cadillac Eldorado (or modern Maybach S680)',
+        startingRateInr: 108000,
+        note: 'Includes backup climate-controlled staging vehicle on standby.',
+      },
+    },
+    realEvents: [
+      {
+        id: 'cad62-ev-1',
+        title: 'Mid-Century Club Arrival',
+        venue: 'Doranda Club, Ranchi',
+        kind: 'photo',
+        src: `${import.meta.env.BASE_URL}showcase/cadillac-series-62.jpg`,
+        caption: 'Celeste-turquoise tailfins framed by ivory jasmine garlands.',
+      },
+      {
+        id: 'cad62-ev-2',
+        title: 'Bridal Lehenga Cabin Shot',
+        venue: 'Morabadi, Ranchi',
+        kind: 'photo',
+        caption: 'Client event photo slot — ready for verified reception photography.',
+      },
+      {
+        id: 'cad62-ev-3',
+        title: 'Tailfin Sunset Roll Clip',
+        venue: 'Hinoo, Ranchi',
+        kind: 'clip',
+        caption: 'Short wedding clip slot — classic jet-age silhouette video reel.',
       },
     ],
     carPng: `${import.meta.env.BASE_URL}cars/cadillac-series-62.png`,
@@ -672,6 +1117,47 @@ export const VINTAGE_CARS: CarItem[] = [
         items: ['Ceramic Show-Wax Finish', 'Dedicated Escort Van'],
       },
     ],
+    packageBreakdown: {
+      baseDurationKm: '6 hrs / 40 km (Local Ranchi & Kanke)',
+      extraHourRateInr: 6500,
+      extraKmRateInr: 190,
+      fuelIncluded: 'Included within 40 km Ranchi & Kanke Dam route limit',
+      chauffeurIncluded: 'Vintage performance specialist chauffeur (strictly chauffeur-driven)',
+      floralDecorOptions: {
+        included: 'Gold silk ribbon & deep red rose grille accent',
+        customizable: 'Minimalist unadorned show-wax look for cinematic pre-wedding reels',
+      },
+      convoyPackage: {
+        title: 'The Classic Muscle Duo',
+        composition: '1966 Ford Mustang Fastback + 1968 Chevrolet Camaro SS',
+        startingRateInr: 82000,
+        note: 'Synchronized V8 groom-and-brothers entrance for sangeet & baraat nights.',
+      },
+    },
+    realEvents: [
+      {
+        id: 'mustang-ev-1',
+        title: 'Fastback Sunset Shoot',
+        venue: 'Patratu Valley Hairpins',
+        kind: 'photo',
+        src: `${import.meta.env.BASE_URL}showcase/ford-mustang-1966.jpg`,
+        caption: 'Raven-black 1966 Fastback waxed to mirror depth for golden-hour portraits.',
+      },
+      {
+        id: 'mustang-ev-2',
+        title: 'Groom Solo Entry Frame',
+        venue: 'Kanke Road, Ranchi',
+        kind: 'photo',
+        caption: 'Client event photo slot — ready for sangeet & groom entry photos.',
+      },
+      {
+        id: 'mustang-ev-3',
+        title: 'V8 Exhaust Soundtrack Clip',
+        venue: 'Kanke Dam, Ranchi',
+        kind: 'clip',
+        caption: 'Short wedding clip slot — authentic 289ci V8 cinematic audio reel.',
+      },
+    ],
     carPng: `${import.meta.env.BASE_URL}cars/ford-mustang-1966.png`,
     showcaseImg: `${import.meta.env.BASE_URL}showcase/ford-mustang-1966.jpg`,
     galleryImages: [
@@ -728,6 +1214,47 @@ export const VINTAGE_CARS: CarItem[] = [
       {
         category: 'Assurance',
         items: ['Pre-Event Mechanical Check', 'On-Site Concierge'],
+      },
+    ],
+    packageBreakdown: {
+      baseDurationKm: '6 hrs / 40 km (Local Ranchi)',
+      extraHourRateInr: 6500,
+      extraKmRateInr: 190,
+      fuelIncluded: 'Included within 40 km Ranchi, Morabadi & Ormanjhi approach limit',
+      chauffeurIncluded: 'Classic touring specialist chauffeur in formal attire',
+      floralDecorOptions: {
+        included: 'Ivory orchid & gold crest ribbon across the hood line',
+        customizable: 'Sleek crimson-only show finish or subtle white floral door ties',
+      },
+      convoyPackage: {
+        title: 'The Sangeet Heritage Pair',
+        composition: '1968 Chevrolet Camaro SS + Range Rover Autobiography escort',
+        startingRateInr: 88000,
+        note: 'Pairs classic American muscle presence with spacious family comfort.',
+      },
+    },
+    realEvents: [
+      {
+        id: 'camaro-ev-1',
+        title: 'Sangeet Night Theatre',
+        venue: 'Gymkhana Club, Ranchi',
+        kind: 'photo',
+        src: `${import.meta.env.BASE_URL}showcase/chevrolet-camaro-1968.jpg`,
+        caption: 'Garnet-red 1968 Camaro SS framed beneath warm club courtyard lights.',
+      },
+      {
+        id: 'camaro-ev-2',
+        title: 'Couple Stage Approach',
+        venue: 'Chanakya BNR Driveway',
+        kind: 'photo',
+        caption: 'Client event photo slot — ready for verified wedding photography.',
+      },
+      {
+        id: 'camaro-ev-3',
+        title: 'Crimson Muscle Roll-In Clip',
+        venue: 'Morabadi, Ranchi',
+        kind: 'clip',
+        caption: 'Short wedding clip slot — evening SS entrance highlight reel.',
       },
     ],
     carPng: `${import.meta.env.BASE_URL}cars/chevrolet-camaro-1968.png`,
