@@ -2517,6 +2517,55 @@ footer .water-mark svg path {
   }
 }
 
+/* --------------------------------------------------------------------------
+   18. Editorial Typography, Overflow Safety & Scroll-Reveal Slide-Ins
+   -------------------------------------------------------------------------- */
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+section,
+main,
+footer {
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  text-wrap: balance;
+}
+
+p,
+li,
+blockquote {
+  text-wrap: pretty;
+}
+
+.mg-slide-left {
+  opacity: 0;
+  transform: translate3d(-64px, 0, 0);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.mg-slide-right {
+  opacity: 0;
+  transform: translate3d(64px, 0, 0);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.mg-slide-left.is-visible,
+.mg-slide-right.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
 /* Reduced motion compliance */
 @media (prefers-reduced-motion: reduce) {
   #scroll-indicator .indicator-wrapper::before,
@@ -2530,5 +2579,12 @@ footer .water-mark svg path {
   .button.stroke.gold,
   .button.stroke.gold::before {
     transition: none;
+  }
+
+  .mg-slide-left,
+  .mg-slide-right {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }
