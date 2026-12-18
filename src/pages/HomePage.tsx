@@ -1,0 +1,1408 @@
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ChevronLeft, ChevronRight, Pause, Play, X } from 'lucide-react';
+import { ALL_CARS } from '../data/fleet';
+import { GUARANTEE_NOTE, RANCHI_HERITAGE, SERVICE_COVERAGE } from '../data/policies';
+import { MARQUE_ITEMS, STORY_REEL_FRAMES, VENUES_AND_PARTNERS } from '../data/siteContent';
+import { CarCard } from '../components/CarCard';
+import { ContactBand } from '../components/ContactBand';
+import { Footer } from '../components/Footer';
+
+interface HeroSlide {
+  src: string;
+  title: string;
+  subtitle: string;
+  slug: string;
+}
+
+const HERO_SLIDES: HeroSlide[] = [
+  {
+    src: `${import.meta.env.BASE_URL}showcase/rolls-royce-ghost.jpg`,
+    title: 'Rolls-Royce Ghost',
+    subtitle: 'Sovereign Flagship · Chauffeur-Driven in Ranchi',
+    slug: 'rolls-royce-ghost',
+  },
+  {
+    src: `${import.meta.env.BASE_URL}showcase/mercedes-maybach-s680.jpg`,
+    title: 'Mercedes-Maybach S680',
+    subtitle: 'First-Class Bridal Lounge · Morabadi & Capitol Hill',
+    slug: 'mercedes-maybach-s680',
+  },
+  {
+    src: `${import.meta.env.BASE_URL}showcase/rolls-royce-silver-ghost.jpg`,
+    title: '1923 Rolls-Royce Silver Ghost',
+    subtitle: 'Centenary Open-Canopy Baraat Heritage',
+    slug: 'rolls-royce-silver-ghost',
+  },
+  {
+    src: `${import.meta.env.BASE_URL}showcase/bentley-flying-spur.jpg`,
+    title: 'Bentley Flying Spur',
+    subtitle: 'British Grand Tourer · Kanke Road & Chanakya BNR',
+    slug: 'bentley-flying-spur',
+  },
+];
+
+function getCardsPerPage(width: number): number {
+  if (width >= 1200) return 4;
+  if (width >= 768) return 2;
+  return 1;
+}
+
+function usePrefersReducedMotion(): boolean {
+  const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReduced(mq.matches);
+    update();
+    mq.addEventListener?.('change', update);
+    return () => mq.removeEventListener?.('change', update);
+  }, []);
+
+  return reduced;
+}
+
+export const HomePage: React.FC = () => {
+  const reducedMotion = usePrefersReducedMotion();
+
+  // Section 0: Hero slideshow & scroll indicator visibility
+  const [heroIndex, setHeroIndex] = useState(0);
+  const [showScrollIndicator, setShowScrollIndicator] = useState(true);
+  const heroRef = useRef<HTMLElement | null>(null);
+  const marqueSectionRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (reducedMotion) return;
+    const id = window.setInterval(() => {
+      setHeroIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 6000);
+    return () => window.clearInterval(id);
+  }, [reducedMotion]);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const heroHeight = heroRef.current?.offsetHeight ?? window.innerHeight;
+      setShowScrollIndicator(window.scrollY < heroHeight * 0.55);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const scrollToMarques = () => {
+    marqueSectionRef.current?.scrollIntoView({
+      behavior: reducedMotion ? 'auto' : 'smooth',
+      block: 'start',
+    });
+  };
+
+  // Section 1: Marque carousel controls
+  const marqueTrackRef = useRef<HTMLDivElement | null>(null);
+  const scrollMarquesBy = (direction: -1 | 1) => {
+    const el = marqueTrackRef.current;
+    if (!el) return;
+    const step = Math.max(240, el.clientWidth * 0.6);
+    el.scrollBy({
+      left: direction * step,
+      behavior: reducedMotion ? 'auto' : 'smooth',
+    });
+  };
+
+  // Section 3: Interactive inline showcase reel
+  const [reelOpen, setReelOpen] = useState(false);
+  const [reelPaused, setReelPaused] = useState(false);
+  const [reelIndex, setReelIndex] = useState(0);
+  const [reelProgress, setReelProgress] = useState(0);
+
+  const reelFrames = useMemo(() => {
+    if (STORY_REEL_FRAMES.length > 0) return STORY_REEL_FRAMES;
+    return HERO_SLIDES.map((s) => ({ src: s.src, title: s.title, subtitle: s.subtitle }));
+  }, []);
+
+  const closeReel = useCallback(() => {
+    setReelOpen(false);
+    setReelPaused(false);
+    setReelProgress(0);
+  }, []);
+
+  const stepReel = useCallback(
+    (delta: number) => {
+      setReelIndex((prev) => (prev + delta + reelFrames.length) % reelFrames.length);
+      setReelProgress(0);
+    },
+    [reelFrames.length],
+  );
+
+  useEffect(() => {
+    if (!reelOpen || reelPaused || reducedMotion) return;
+    const durationMs = 5000;
+    const tickMs = 50;
+    const id = window.setInterval(() => {
+      setReelProgress((prev) => {
+        const next = prev + (tickMs / durationMs) * 100;
+        if (next >= 100) {
+          setReelIndex((idx) => (idx + 1) % reelFrames.length);
+          return 0;
+        }
+        return next;
+      });
+    }, tickMs);
+    return () => window.clearInterval(id);
+  }, [reelOpen, reelPaused, reducedMotion, reelFrames.length]);
+
+  useEffect(() => {
+    if (!reelOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeReel();
+      if (e.key === 'ArrowRight') stepReel(1);
+      if (e.key === 'ArrowLeft') stepReel(-1);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [reelOpen, closeReel, stepReel]);
+
+  // Section 4: Featured Rental Cars carousel (4 desktop / 2 tablet / 1 mobile)
+  const [cardsPerPage, setCardsPerPage] = useState<number>(() =>
+    typeof window === 'undefined' ? 4 : getCardsPerPage(window.innerWidth),
+  );
+  const [carPage, setCarPage] = useState(0);
+
+  useEffect(() => {
+    const onResize = () => {
+      const next = getCardsPerPage(window.innerWidth);
+      setCardsPerPage(next);
+    };
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  const carPages = useMemo(() => {
+    const pages: (typeof ALL_CARS)[] = [];
+    for (let i = 0; i < ALL_CARS.length; i += cardsPerPage) {
+      pages.push(ALL_CARS.slice(i, i + cardsPerPage));
+    }
+    return pages;
+  }, [cardsPerPage]);
+
+  useEffect(() => {
+    setCarPage((prev) => Math.min(prev, Math.max(0, carPages.length - 1)));
+  }, [carPages.length]);
+
+  const activeHero = HERO_SLIDES[heroIndex];
+  const activeReel = reelFrames[reelIndex];
+
+  return (
+    <main className="mg-home-page">
+      <style>{`
+        .mg-home-page {
+          width: 100%;
+          overflow-x: clip;
+          background: #ebe7de;
+        }
+        .mg-home-inner {
+          width: 100%;
+          max-width: 1320px;
+          margin: 0 auto;
+          padding: 0 30px;
+        }
+        .mg-home-hero {
+          position: relative;
+          width: 100%;
+          height: 100vh;
+          min-height: 600px;
+          overflow: hidden;
+          background: #152a16;
+        }
+        @media only screen and (max-width: 1024px) {
+          .mg-home-hero {
+            height: 75vh !important;
+            min-height: 480px;
+          }
+        }
+        .mg-home-hero-slide {
+          position: absolute;
+          inset: 0;
+          opacity: 0;
+          transition: opacity 1.35s ease;
+          will-change: opacity, transform;
+        }
+        .mg-home-hero-slide.is-active {
+          opacity: 1;
+          z-index: 1;
+        }
+        .mg-home-hero-slide img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: center;
+          display: block;
+          transform: scale(1.02);
+        }
+        .mg-home-hero-slide.is-active img.animate-kb {
+          animation: mgHeroKenBurns 7s ease-out forwards;
+        }
+        @keyframes mgHeroKenBurns {
+          0% { transform: scale(1.0); }
+          100% { transform: scale(1.065); }
+        }
+        .mg-home-hero-overlay {
+          position: absolute;
+          inset: 0;
+          z-index: 2;
+          pointer-events: none;
+          background: linear-gradient(
+            180deg,
+            rgba(21, 42, 22, 0.72) 0%,
+            rgba(21, 42, 22, 0.28) 32%,
+            rgba(21, 42, 22, 0.22) 62%,
+            rgba(21, 42, 22, 0.78) 100%
+          );
+        }
+        .mg-home-hero-caption {
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: 56px;
+          z-index: 4;
+        }
+        .mg-home-hero-caption-inner {
+          display: flex;
+          align-items: flex-end;
+          justify-content: space-between;
+          gap: 24px;
+          padding-right: 110px;
+        }
+        .mg-home-hero-cta {
+          display: flex;
+          gap: 12px;
+          flex-shrink: 0;
+        }
+        @media only screen and (max-width: 767px) {
+          .mg-home-hero-cta {
+            display: none;
+          }
+        }
+        @media only screen and (max-width: 1024px) {
+          .mg-home-hero-caption-inner {
+            padding-right: 0;
+          }
+        }
+        .mg-home-hero-eyebrow {
+          font-family: DINMediumCondensed, sans-serif;
+          font-size: 0.95rem;
+          letter-spacing: 0.22em;
+          text-transform: uppercase;
+          color: #c2a05b;
+          margin: 0 0 8px;
+        }
+        .mg-home-hero-title {
+          font-family: DINCondensed, sans-serif;
+          font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+          line-height: 0.95em;
+          letter-spacing: 0.18rem;
+          text-transform: uppercase;
+          color: #ffffff;
+          margin: 0 0 8px;
+        }
+        .mg-home-hero-sub {
+          font-family: DINLight, sans-serif;
+          font-size: 0.98rem;
+          letter-spacing: 0.04em;
+          color: rgba(255, 255, 255, 0.88);
+          margin: 0;
+        }
+        .mg-home-hero-dots {
+          display: flex;
+          gap: 10px;
+          margin-top: 18px;
+          pointer-events: auto;
+        }
+        .mg-home-hero-dot {
+          width: 28px;
+          height: 3px;
+          padding: 0;
+          border: none;
+          background: rgba(255, 255, 255, 0.35);
+          cursor: pointer;
+          transition: background 0.3s ease, width 0.3s ease;
+        }
+        .mg-home-hero-dot.is-active {
+          width: 44px;
+          background: #c2a05b;
+        }
+        #scroll-indicator {
+          transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+        #scroll-indicator.is-hidden {
+          opacity: 0;
+          pointer-events: none;
+          transform: translateY(12px);
+        }
+        @media only screen and (max-width: 1024px) {
+          .mg-home-hero-caption {
+            bottom: 34px;
+          }
+          .mg-home-inner {
+            padding: 0 18px;
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          #scroll-indicator .indicator-wrapper::before,
+          #scroll-indicator .indicator-wrapper::after,
+          #scroll-indicator .indicator,
+          .mg-home-hero-slide.is-active img.animate-kb,
+          .mg-home-reel-play::after {
+            animation: none !important;
+          }
+        }
+
+        /* Marque Carousel */
+        .mg-home-marques {
+          background: #ebe7de;
+          color: #133922;
+          padding: 58px 0 42px;
+        }
+        .mg-home-marque-bar {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+        }
+        .mg-home-marque-track {
+          display: flex;
+          flex-flow: row nowrap;
+          gap: 18px;
+          overflow-x: auto;
+          scroll-behavior: smooth;
+          scrollbar-width: none;
+          -ms-overflow-style: none;
+          flex: 1;
+          padding: 4px 2px;
+        }
+        .mg-home-marque-track::-webkit-scrollbar {
+          display: none;
+        }
+        .mg-home-partner-tile {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          position: relative;
+          height: 115px;
+          padding: 18px 20px 24px;
+          text-decoration: none !important;
+          color: #133922;
+          text-align: center;
+        }
+        .mg-home-partner-tile::after {
+          position: absolute;
+          left: calc(50% - 60px);
+          bottom: 0;
+          content: "";
+          width: 120px;
+          height: 3px;
+          background: #133922;
+          display: block;
+          transition: background 0.3s ease-out;
+        }
+        .mg-home-partner-tile:hover::after {
+          background: #c2a05b;
+        }
+        .mg-home-partner-tile .mg-partner-content {
+          transition: transform 0.3s ease;
+        }
+        .mg-home-partner-tile:hover .mg-partner-content {
+          transform: scale(1.08);
+        }
+        .mg-home-marque-track .mg-home-partner-tile {
+          flex: 0 0 185px;
+        }
+        .mg-home-round-btn {
+          width: 46px;
+          height: 46px;
+          min-width: 46px;
+          border-radius: 50%;
+          border: 2px solid #c2a05b;
+          background: transparent;
+          color: #c2a05b;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          transition: background 0.25s ease, color 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
+        }
+        .mg-home-round-btn:hover:not(:disabled) {
+          background: #c2a05b;
+          color: #ffffff;
+          transform: scale(1.05);
+        }
+        .mg-home-round-btn:disabled {
+          opacity: 0.35;
+          cursor: not-allowed;
+        }
+
+        /* Story Reel */
+        .mg-home-reel-frame {
+          position: relative;
+          width: 100%;
+          aspect-ratio: 16 / 9;
+          background: #152a16;
+          overflow: hidden;
+        }
+        .mg-home-reel-play {
+          position: absolute;
+          top: calc(50% - 45px);
+          left: calc(50% - 45px);
+          height: 90px;
+          width: 90px;
+          background: rgba(194, 160, 91, 0.85);
+          border: none;
+          border-radius: 50%;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          cursor: pointer;
+          z-index: 3;
+          color: #ffffff;
+          transition: transform 0.25s ease, background 0.25s ease;
+        }
+        .mg-home-reel-play:hover {
+          transform: scale(1.06);
+          background: rgba(194, 160, 91, 0.98);
+        }
+        .mg-home-reel-play::after {
+          content: "";
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          border-radius: 50%;
+          box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.75);
+          animation: mgPulseBIG 2.5s cubic-bezier(0.66, 0, 0, 1) infinite;
+        }
+        @keyframes mgPulseBIG {
+          to {
+            box-shadow: 0 0 0 42px rgba(255, 255, 255, 0);
+          }
+        }
+        @media only screen and (max-width: 767px) {
+          .mg-home-reel-play {
+            height: 68px;
+            width: 68px;
+            top: calc(50% - 34px);
+            left: calc(50% - 34px);
+          }
+          .mg-home-marque-track .mg-home-partner-tile {
+            flex: 0 0 156px;
+          }
+          .mg-home-marque-arrow {
+            display: none;
+          }
+        }
+
+        /* Featured Cars Carousel */
+        .mg-home-carousel-viewport {
+          overflow: hidden;
+          width: 100%;
+          padding: 22px 2px 14px;
+        }
+        .mg-home-carousel-track {
+          display: flex;
+          transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+          will-change: transform;
+        }
+        .mg-home-carousel-page {
+          flex: 0 0 100%;
+          width: 100%;
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 8px;
+        }
+        @media only screen and (max-width: 1199px) {
+          .mg-home-carousel-page {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+        }
+        @media only screen and (max-width: 767px) {
+          .mg-home-carousel-page {
+            grid-template-columns: minmax(0, 1fr);
+          }
+        }
+        .mg-home-featured-header {
+          position: relative;
+          display: flex;
+          align-items: flex-start;
+          justify-content: space-between;
+          gap: 20px;
+          margin-bottom: 24px;
+        }
+        @media only screen and (max-width: 767px) {
+          .mg-home-featured-header {
+            flex-direction: column;
+            align-items: flex-start;
+          }
+          .mg-home-featured-controls {
+            align-self: flex-end;
+          }
+        }
+
+        /* Split Feature Cards */
+        .mg-home-split-row {
+          display: flex;
+          flex-flow: row;
+          align-items: center;
+          gap: 44px;
+          margin: 56px 0;
+        }
+        .mg-home-split-row.reverse .mg-home-split-media {
+          order: 2;
+        }
+        .mg-home-split-row.reverse .mg-home-split-copy {
+          order: 1;
+        }
+        .mg-home-split-media {
+          flex: 0 0 calc(50% - 22px);
+          width: calc(50% - 22px);
+        }
+        .mg-home-split-media-box {
+          width: 100%;
+          aspect-ratio: 15 / 10;
+          overflow: hidden;
+          background: #dad6cc;
+          box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .mg-home-split-media-box img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+          transition: transform 0.6s ease;
+        }
+        .mg-home-split-media-box:hover img {
+          transform: scale(1.03);
+        }
+        .mg-home-split-copy {
+          flex: 1;
+          padding: 12px 16px;
+        }
+        @media only screen and (max-width: 991px) {
+          .mg-home-split-row,
+          .mg-home-split-row.reverse {
+            flex-direction: column;
+            gap: 24px;
+            margin: 44px 0;
+          }
+          .mg-home-split-row.reverse .mg-home-split-media {
+            order: 1;
+          }
+          .mg-home-split-row.reverse .mg-home-split-copy {
+            order: 2;
+          }
+          .mg-home-split-media {
+            flex: 0 0 auto;
+            width: 100%;
+          }
+          .mg-home-split-copy {
+            padding: 0;
+          }
+        }
+
+        /* Venues & Partners Grid */
+        .mg-home-venues-grid {
+          margin-top: 52px;
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 28px 20px;
+        }
+        @media only screen and (max-width: 1024px) {
+          .mg-home-venues-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+          }
+        }
+        @media only screen and (max-width: 767px) {
+          .mg-home-venues-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px 12px;
+          }
+          .mg-home-partner-tile::after {
+            width: 84px;
+            left: calc(50% - 42px);
+          }
+        }
+      `}</style>
+
+      {/* SECTION 0 — HERO */}
+      <section ref={heroRef} className="hero mg-home-hero" aria-label="Flagship wedding fleet showcase">
+        {HERO_SLIDES.map((slide, idx) => (
+          <div
+            key={slide.slug}
+            className={`mg-home-hero-slide${idx === heroIndex ? ' is-active' : ''}`}
+            aria-hidden={idx !== heroIndex}
+          >
+            <img
+              src={slide.src}
+              alt={`${slide.title} — ${slide.subtitle}`}
+              className={idx === heroIndex && !reducedMotion ? 'animate-kb' : ''}
+              loading={idx === 0 ? 'eager' : 'lazy'}
+            />
+          </div>
+        ))}
+        <div className="mg-home-hero-overlay" />
+
+        <div className="mg-home-hero-caption">
+          <div className="mg-home-inner">
+            <div className="mg-home-hero-caption-inner">
+              <div>
+                <p className="mg-home-hero-eyebrow">
+                  {RANCHI_HERITAGE.title} · Chauffeur-Driven
+                </p>
+                <h1 className="mg-home-hero-title">{activeHero.title}</h1>
+                <p className="mg-home-hero-sub">{activeHero.subtitle}</p>
+                <div className="mg-home-hero-dots" role="tablist" aria-label="Hero showcase slides">
+                  {HERO_SLIDES.map((slide, idx) => (
+                    <button
+                      key={slide.slug}
+                      type="button"
+                      role="tab"
+                      aria-selected={idx === heroIndex}
+                      aria-label={`Show ${slide.title}`}
+                      className={`mg-home-hero-dot${idx === heroIndex ? ' is-active' : ''}`}
+                      onClick={() => setHeroIndex(idx)}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              <div className="mg-home-hero-cta">
+                <Link
+                  to={`/car/${activeHero.slug}`}
+                  className="button stroke gold w200"
+                  style={{ color: '#ffffff', borderColor: '#c2a05b' }}
+                >
+                  VIEW VEHICLE
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button
+          id="scroll-indicator"
+          type="button"
+          onClick={scrollToMarques}
+          aria-label="Scroll to fleet marques"
+          className={`mg-home-scroll-btn${showScrollIndicator ? '' : ' is-hidden'}`}
+        >
+          <span>SCROLL</span>
+          <div className="indicator-wrapper" aria-hidden="true">
+            <div className="indicator" />
+          </div>
+        </button>
+      </section>
+
+      {/* SECTION 1 — TOP MARQUE CAROUSEL */}
+      <section
+        id="marque-strip"
+        ref={marqueSectionRef}
+        className="partner-grid beige mg-home-marques"
+        aria-label="Fleet marques"
+      >
+        <div className="mg-home-inner">
+          <div className="mg-home-marque-bar">
+            <button
+              type="button"
+              className="mg-home-round-btn mg-home-marque-arrow"
+              onClick={() => scrollMarquesBy(-1)}
+              aria-label="Scroll marques left"
+            >
+              <ChevronLeft size={20} />
+            </button>
+
+            <div ref={marqueTrackRef} className="mg-home-marque-track">
+              {MARQUE_ITEMS.map((marque) => (
+                <Link
+                  key={marque.name}
+                  to={`/fleet?brand=${encodeURIComponent(marque.brandFilter)}`}
+                  className="partner mg-home-partner-tile"
+                >
+                  <div className="mg-partner-content">
+                    <span
+                      style={{
+                        display: 'block',
+                        fontFamily: 'DINBoldCondensed, sans-serif',
+                        fontSize: '1.35rem',
+                        letterSpacing: '0.1em',
+                        lineHeight: '1.05em',
+                        textTransform: 'uppercase',
+                        color: '#133922',
+                      }}
+                    >
+                      {marque.name}
+                    </span>
+                    <span
+                      style={{
+                        display: 'block',
+                        marginTop: '6px',
+                        fontFamily: 'DINLight, sans-serif',
+                        fontSize: '0.78rem',
+                        letterSpacing: '0.06em',
+                        textTransform: 'uppercase',
+                        color: 'rgba(19, 57, 34, 0.72)',
+                      }}
+                    >
+                      {marque.subtitle}
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              className="mg-home-round-btn mg-home-marque-arrow"
+              onClick={() => scrollMarquesBy(1)}
+              aria-label="Scroll marques right"
+            >
+              <ChevronRight size={20} />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 2 — STORY INTRO HEADING */}
+      <section
+        className="one-column beige"
+        style={{ background: '#ebe7de', paddingTop: '72px', paddingBottom: '26px' }}
+      >
+        <div className="mg-home-inner">
+          <div className="heading" style={{ textAlign: 'center' }}>
+            <h2
+              style={{
+                fontFamily: 'DINCondensed, sans-serif',
+                color: '#133922',
+                textTransform: 'uppercase',
+                letterSpacing: '0.3rem',
+                lineHeight: '0.95em',
+                margin: 0,
+              }}
+            >
+              WATCH THE STORY OF OUR ROYAL FLEET:
+            </h2>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 3 — INLINE SHOWCASE REEL */}
+      <section
+        className="video-inline bg-sand"
+        style={{ background: '#ebe7de', padding: '24px 0 80px' }}
+      >
+        <div className="mg-home-inner">
+          <div className="video mg-home-reel-frame">
+            {!reelOpen ? (
+              <div
+                className="controls active"
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                }}
+              >
+                <div
+                  className="poster"
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    backgroundImage: `url(${import.meta.env.BASE_URL}showcase/rolls-royce-ghost.jpg)`,
+                    backgroundPosition: '50%',
+                    backgroundRepeat: 'no-repeat',
+                    backgroundSize: 'cover',
+                  }}
+                />
+                <div
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    background:
+                      'linear-gradient(180deg, rgba(21,42,22,0.18) 0%, rgba(21,42,22,0.48) 100%)',
+                  }}
+                />
+                <button
+                  type="button"
+                  className="mg-home-reel-play"
+                  onClick={() => {
+                    setReelIndex(0);
+                    setReelProgress(0);
+                    setReelPaused(false);
+                    setReelOpen(true);
+                  }}
+                  aria-label="Play royal fleet showcase reel"
+                >
+                  <Play size={34} fill="#ffffff" stroke="#ffffff" style={{ marginLeft: '4px' }} />
+                </button>
+                <div
+                  style={{
+                    position: 'absolute',
+                    bottom: '24px',
+                    left: '28px',
+                    right: '28px',
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    color: '#ffffff',
+                    zIndex: 2,
+                  }}
+                >
+                  <span
+                    style={{
+                      fontFamily: 'DINMediumCondensed, sans-serif',
+                      fontSize: '1.05rem',
+                      letterSpacing: '0.18em',
+                      textTransform: 'uppercase',
+                      color: '#c2a05b',
+                    }}
+                  >
+                    {RANCHI_HERITAGE.weddingsServed}
+                  </span>
+                  <span
+                    style={{
+                      fontFamily: 'DINLight, sans-serif',
+                      fontSize: '0.88rem',
+                      letterSpacing: '0.08em',
+                      textTransform: 'uppercase',
+                    }}
+                  >
+                    {reelFrames.length} Curated Frames · Click Play
+                  </span>
+                </div>
+              </div>
+            ) : (
+              <div
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  background: '#152a16',
+                }}
+              >
+                {reelFrames.map((frame, idx) => (
+                  <img
+                    key={`${frame.src}-${idx}`}
+                    src={frame.src}
+                    alt={frame.title}
+                    style={{
+                      position: 'absolute',
+                      inset: 0,
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      opacity: idx === reelIndex ? 1 : 0,
+                      transition: 'opacity 0.7s ease',
+                      transform:
+                        idx === reelIndex && !reelPaused && !reducedMotion
+                          ? 'scale(1.04)'
+                          : 'scale(1)',
+                    }}
+                  />
+                ))}
+
+                <div
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    background:
+                      'linear-gradient(180deg, rgba(21,42,22,0.55) 0%, rgba(21,42,22,0.12) 45%, rgba(21,42,22,0.82) 100%)',
+                    pointerEvents: 'none',
+                  }}
+                />
+
+                {/* Top bar: Counter + Close */}
+                <div
+                  style={{
+                    position: 'absolute',
+                    top: '20px',
+                    left: '24px',
+                    right: '24px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    zIndex: 4,
+                  }}
+                >
+                  <span
+                    style={{
+                      fontFamily: 'DINMediumCondensed, sans-serif',
+                      fontSize: '1.05rem',
+                      letterSpacing: '0.2em',
+                      color: '#c2a05b',
+                      textTransform: 'uppercase',
+                    }}
+                  >
+                    FRAME {String(reelIndex + 1).padStart(2, '0')} /{' '}
+                    {String(reelFrames.length).padStart(2, '0')}
+                  </span>
+
+                  <button
+                    type="button"
+                    onClick={closeReel}
+                    aria-label="Close showcase reel"
+                    style={{
+                      width: '42px',
+                      height: '42px',
+                      borderRadius: '50%',
+                      border: '1px solid rgba(194,160,91,0.75)',
+                      background: 'rgba(21,42,22,0.75)',
+                      color: '#ffffff',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <X size={20} />
+                  </button>
+                </div>
+
+                {/* Bottom overlay: Caption + Controls + Progress bar */}
+                <div
+                  style={{
+                    position: 'absolute',
+                    left: '24px',
+                    right: '24px',
+                    bottom: '22px',
+                    zIndex: 4,
+                  }}
+                >
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      alignItems: 'flex-end',
+                      justifyContent: 'space-between',
+                      gap: '16px',
+                      marginBottom: '14px',
+                    }}
+                  >
+                    <div>
+                      <h3
+                        style={{
+                          fontFamily: 'DINCondensed, sans-serif',
+                          color: '#ffffff',
+                          letterSpacing: '0.18rem',
+                          textTransform: 'uppercase',
+                          margin: '0 0 6px',
+                          fontSize: 'clamp(1.5rem, 3vw, 2.3rem)',
+                        }}
+                      >
+                        {activeReel.title}
+                      </h3>
+                      <p
+                        style={{
+                          fontFamily: 'DINLight, sans-serif',
+                          color: 'rgba(255,255,255,0.88)',
+                          margin: 0,
+                          fontSize: '0.95rem',
+                        }}
+                      >
+                        {activeReel.subtitle}
+                      </p>
+                    </div>
+
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                      <button
+                        type="button"
+                        className="mg-home-round-btn"
+                        onClick={() => stepReel(-1)}
+                        aria-label="Previous reel frame"
+                        style={{ color: '#fff', background: 'rgba(21,42,22,0.65)' }}
+                      >
+                        <ChevronLeft size={18} />
+                      </button>
+                      <button
+                        type="button"
+                        className="mg-home-round-btn"
+                        onClick={() => setReelPaused((p) => !p)}
+                        aria-label={reelPaused ? 'Resume showcase reel' : 'Pause showcase reel'}
+                        style={{
+                          color: '#152a16',
+                          background: '#c2a05b',
+                          borderColor: '#c2a05b',
+                        }}
+                      >
+                        {reelPaused ? <Play size={18} fill="#152a16" /> : <Pause size={18} />}
+                      </button>
+                      <button
+                        type="button"
+                        className="mg-home-round-btn"
+                        onClick={() => stepReel(1)}
+                        aria-label="Next reel frame"
+                        style={{ color: '#fff', background: 'rgba(21,42,22,0.65)' }}
+                      >
+                        <ChevronRight size={18} />
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Frame progress indicators */}
+                  <div style={{ display: 'flex', gap: '6px' }}>
+                    {reelFrames.map((frame, idx) => (
+                      <button
+                        key={`prog-${frame.title}-${idx}`}
+                        type="button"
+                        aria-label={`Jump to frame ${idx + 1}: ${frame.title}`}
+                        onClick={() => {
+                          setReelIndex(idx);
+                          setReelProgress(0);
+                        }}
+                        style={{
+                          flex: 1,
+                          height: '3px',
+                          border: 'none',
+                          padding: 0,
+                          background: 'rgba(255,255,255,0.28)',
+                          cursor: 'pointer',
+                          position: 'relative',
+                          overflow: 'hidden',
+                        }}
+                      >
+                        <span
+                          style={{
+                            position: 'absolute',
+                            inset: 0,
+                            background: '#c2a05b',
+                            transformOrigin: 'left',
+                            transform:
+                              idx < reelIndex
+                                ? 'scaleX(1)'
+                                : idx === reelIndex
+                                  ? `scaleX(${Math.min(1, reelProgress / 100)})`
+                                  : 'scaleX(0)',
+                            transition: idx === reelIndex ? 'transform 0.05s linear' : 'none',
+                          }}
+                        />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 4 — FEATURED RENTAL CARS CAROUSEL */}
+      <section
+        className="featured-cars bg-sand"
+        style={{ background: '#ebe7de', paddingTop: '95px', paddingBottom: '105px' }}
+        aria-label="Featured wedding rental cars"
+      >
+        <div className="mg-home-inner">
+          <div className="heading mg-home-featured-header">
+            <h2
+              style={{
+                fontFamily: 'DINCondensed, sans-serif',
+                color: '#133922',
+                textTransform: 'uppercase',
+                letterSpacing: '0.3rem',
+                lineHeight: '0.95em',
+                margin: 0,
+              }}
+            >
+              FEATURED CARS FROM OUR WEDDING FLEET:
+            </h2>
+
+            <div
+              className="controls mg-home-featured-controls"
+              style={{ display: 'flex', gap: '10px', flexShrink: 0 }}
+            >
+              <button
+                type="button"
+                className="button--prev mg-home-round-btn"
+                onClick={() => setCarPage((prev) => Math.max(0, prev - 1))}
+                disabled={carPage === 0}
+                aria-label="Previous fleet vehicles"
+              >
+                <ChevronLeft size={20} />
+              </button>
+              <button
+                type="button"
+                className="button--next mg-home-round-btn"
+                onClick={() => setCarPage((prev) => Math.min(carPages.length - 1, prev + 1))}
+                disabled={carPage >= carPages.length - 1}
+                aria-label="Next fleet vehicles"
+              >
+                <ChevronRight size={20} />
+              </button>
+            </div>
+          </div>
+
+          <div className="mg-home-carousel-viewport">
+            <div
+              className="mg-home-carousel-track"
+              style={{ transform: `translateX(-${carPage * 100}%)` }}
+            >
+              {carPages.map((pageCars, pageIdx) => (
+                <div key={`page-${pageIdx}`} className="mg-home-carousel-page">
+                  {pageCars.map((car) => (
+                    <CarCard key={car.slug} car={car} />
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Subtle page indicator */}
+          {carPages.length > 1 && (
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'center',
+                gap: '8px',
+                margin: '12px 0 36px',
+              }}
+            >
+              {carPages.map((_, idx) => (
+                <button
+                  key={`car-dot-${idx}`}
+                  type="button"
+                  aria-label={`Show fleet page ${idx + 1}`}
+                  onClick={() => setCarPage(idx)}
+                  style={{
+                    width: idx === carPage ? '36px' : '16px',
+                    height: '3px',
+                    border: 'none',
+                    padding: 0,
+                    cursor: 'pointer',
+                    background: idx === carPage ? '#c2a05b' : 'rgba(19,57,34,0.28)',
+                    transition: 'width 0.3s ease, background 0.3s ease',
+                  }}
+                />
+              ))}
+            </div>
+          )}
+
+          <div style={{ textAlign: 'center', marginTop: '12px' }}>
+            <Link to="/fleet" className="button stroke gold w250">
+              VIEW ALL RENTAL CARS
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 5 — DUAL ALTERNATING SPLIT FEATURE CARDS */}
+      <section
+        className="one-column-image bg-sand"
+        style={{ background: '#ebe7de', padding: '40px 0 70px' }}
+      >
+        <div className="mg-home-inner">
+          {/* Block A: Image Left, Text Right */}
+          <div className="wrapper column-right mg-home-split-row">
+            <div className="image-wrapper mg-home-split-media">
+              <div className="image mg-home-split-media-box">
+                <img
+                  src={`${import.meta.env.BASE_URL}showcase/mercedes-maybach-s680.jpg`}
+                  alt="Mercedes-Maybach S680 bridal convoy and floral styling in Ranchi"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+
+            <div className="column mg-home-split-copy">
+              <h2
+                style={{
+                  fontFamily: 'DINCondensed, sans-serif',
+                  color: '#133922',
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.3rem',
+                  lineHeight: '0.95em',
+                  marginBottom: '26px',
+                }}
+              >
+                CONVOY &amp; DECOR
+              </h2>
+              <p
+                style={{
+                  fontFamily: 'DINLight, sans-serif',
+                  color: '#133922',
+                  fontSize: '0.98rem',
+                  lineHeight: 1.75,
+                  marginBottom: '16px',
+                }}
+              >
+                Orchestrate an unmistakable baraat procession with coordinated multi-car escort
+                convoys—pairing your flagship Rolls-Royce, Maybach, or Bentley with 3–4 matching
+                Fortuner, Innova Hycross, or Mercedes family vehicles timed under one route lead.
+              </p>
+              <p
+                style={{
+                  fontFamily: 'DINLight, sans-serif',
+                  color: '#133922',
+                  fontSize: '0.98rem',
+                  lineHeight: 1.75,
+                  marginBottom: '30px',
+                }}
+              >
+                Every booking includes paint-safe fresh floral &amp; silk ribbon styling—strictly
+                zero harsh tape or glue—backed by our{' '}
+                <strong style={{ fontFamily: 'DINBoldCondensed, sans-serif', letterSpacing: '0.5px' }}>
+                  {GUARANTEE_NOTE.arrivalWindow} early arrival
+                </strong>{' '}
+                and peak-season standby backup vehicle policy.
+              </p>
+              <Link to="/convoy" className="button stroke gold w200">
+                READ MORE
+              </Link>
+            </div>
+          </div>
+
+          {/* Block B: Text Left, Image Right */}
+          <div className="wrapper column-left mg-home-split-row reverse">
+            <div className="column mg-home-split-copy">
+              <h2
+                style={{
+                  fontFamily: 'DINCondensed, sans-serif',
+                  color: '#133922',
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.3rem',
+                  lineHeight: '0.95em',
+                  marginBottom: '26px',
+                }}
+              >
+                BARAAT &amp; EVENTS
+              </h2>
+              <p
+                style={{
+                  fontFamily: 'DINLight, sans-serif',
+                  color: '#133922',
+                  fontSize: '0.98rem',
+                  lineHeight: 1.75,
+                  marginBottom: '16px',
+                }}
+              >
+                From royal open-canopy baraats and serene vidaais to sangeet nights and pre-wedding
+                photoshoots, our chauffeur-driven fleet anchors celebrations across{' '}
+                {RANCHI_HERITAGE.venues.join(', ')}—with white-glove venue coordination at every
+                porte-cochère.
+              </p>
+              <p
+                style={{
+                  fontFamily: 'DINLight, sans-serif',
+                  color: '#133922',
+                  fontSize: '0.98rem',
+                  lineHeight: 1.75,
+                  marginBottom: '30px',
+                }}
+              >
+                Celebrating beyond the capital? We dispatch outstation wedding fleets across
+                Jharkhand—including {SERVICE_COVERAGE.outstation.join(', ')}—with flatbed staging
+                for heritage vintage classics and transparent highway quotes.
+              </p>
+              <Link to="/events" className="button stroke gold w200">
+                SEE PACKAGES
+              </Link>
+            </div>
+
+            <div className="image-wrapper mg-home-split-media">
+              <div className="image mg-home-split-media-box">
+                <img
+                  src={`${import.meta.env.BASE_URL}showcase/rolls-royce-silver-ghost.jpg`}
+                  alt="1923 Rolls-Royce Silver Ghost vintage baraat procession in Ranchi"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 6 — RANCHI VENUES & PARTNERS GRID */}
+      <section
+        className="partner-grid beige"
+        style={{ background: '#ebe7de', padding: '85px 0 95px' }}
+        aria-label="Ranchi venues and service partners"
+      >
+        <div className="mg-home-inner">
+          <div className="heading" style={{ textAlign: 'center' }}>
+            <h2
+              style={{
+                fontFamily: 'DINCondensed, sans-serif',
+                color: '#133922',
+                textTransform: 'uppercase',
+                letterSpacing: '0.3rem',
+                lineHeight: '0.95em',
+                marginBottom: '18px',
+              }}
+            >
+              MEET OUR RANCHI VENUES &amp; PARTNERS
+            </h2>
+            <p
+              style={{
+                fontFamily: 'DINMediumCondensed, sans-serif',
+                fontSize: '1.15rem',
+                letterSpacing: '0.16em',
+                textTransform: 'uppercase',
+                color: '#c2a05b',
+                margin: '0 auto',
+              }}
+            >
+              OPERATING IN RANCHI SINCE 2002 · CHAUFFEUR, DECOR, CONVOY &amp; HOSPITALITY
+            </p>
+          </div>
+
+          <div className="grid mg-home-venues-grid">
+            {VENUES_AND_PARTNERS.map((partner) => (
+              <Link
+                key={partner.slug}
+                to="/venues"
+                className="partner mg-home-partner-tile"
+              >
+                <div className="mg-partner-content">
+                  <span
+                    style={{
+                      display: 'block',
+                      fontFamily: 'DINBoldCondensed, sans-serif',
+                      fontSize: '1.22rem',
+                      letterSpacing: '0.08em',
+                      lineHeight: '1.1em',
+                      textTransform: 'uppercase',
+                      color: '#133922',
+                    }}
+                  >
+                    {partner.name}
+                  </span>
+                  <span
+                    style={{
+                      display: 'block',
+                      marginTop: '6px',
+                      fontFamily: 'DINLight, sans-serif',
+                      fontSize: '0.8rem',
+                      letterSpacing: '0.06em',
+                      textTransform: 'uppercase',
+                      color: 'rgba(19, 57, 34, 0.72)',
+                    }}
+                  >
+                    {partner.category}
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          <div style={{ textAlign: 'center', marginTop: '52px' }}>
+            <Link to="/venues" className="button stroke gold w250">
+              EXPLORE ALL PARTNERS
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 7 — CONTACT BAND & FOOTER */}
+      <ContactBand id="contact" />
+      <Footer />
+    </main>
+  );
+};
+
+export default HomePage;
