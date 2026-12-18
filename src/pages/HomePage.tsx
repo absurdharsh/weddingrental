@@ -682,6 +682,31 @@ export const HomePage: React.FC = () => {
           gap: 10px;
           flex-shrink: 0;
         }
+        .mg-home-featured-controls .mg-home-round-btn {
+          width: 46px;
+          height: 46px;
+          min-width: 46px;
+          border: 2px solid #7C5F25;
+          background: #ebe7de;
+          color: #7C5F25;
+          opacity: 1;
+        }
+        .mg-home-featured-controls .mg-home-round-btn:hover:not(:disabled) {
+          background: #7C5F25;
+          border-color: #7C5F25;
+          color: #ffffff;
+        }
+        .mg-home-featured-controls .mg-home-round-btn:disabled {
+          opacity: 0.35;
+          cursor: not-allowed;
+        }
+        .mg-home-featured-controls .mg-home-round-btn svg {
+          width: 24px;
+          height: 24px;
+          fill: none;
+          stroke: currentColor;
+          transform: none;
+        }
         @media only screen and (max-width: 767px) {
           .mg-home-featured-header h2 {
             max-width: 100%;
@@ -1316,10 +1341,10 @@ export const HomePage: React.FC = () => {
               {'FEATURED CARS FROM OUR WEDDING\u00A0FLEET'}
             </h2>
 
-            <div className="controls mg-home-featured-controls">
+            <div className="mg-home-featured-controls">
               <button
                 type="button"
-                className="button--prev mg-home-round-btn"
+                className="mg-home-featured-prev mg-home-round-btn"
                 onClick={() => setCarPage((prev) => Math.max(0, prev - 1))}
                 disabled={carPage === 0}
                 aria-label="Previous fleet vehicles"
@@ -1328,7 +1353,7 @@ export const HomePage: React.FC = () => {
               </button>
               <button
                 type="button"
-                className="button--next mg-home-round-btn"
+                className="mg-home-featured-next mg-home-round-btn"
                 onClick={() => setCarPage((prev) => Math.min(carPages.length - 1, prev + 1))}
                 disabled={carPage >= carPages.length - 1}
                 aria-label="Next fleet vehicles"
