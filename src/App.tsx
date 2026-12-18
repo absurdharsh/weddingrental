@@ -1,75 +1,72 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import { LUXURY_CARS, VINTAGE_CARS } from './data/fleet';
-import { GrainOverlay } from './components/GrainOverlay';
 import { Preloader } from './components/Preloader';
 import { Navigation } from './components/Navigation';
-import { ShelfPage } from './pages/ShelfPage';
+import { SearchOverlay } from './components/SearchOverlay';
+import { HomePage } from './pages/HomePage';
+import { FleetPage } from './pages/FleetPage';
 import { CarDetailPage } from './pages/CarDetailPage';
+import {
+  AboutPage,
+  ContactPage,
+  ConvoyPage,
+  EventsPage,
+  FaqPage,
+  LegalPage,
+  StoriesPage,
+  VenuesPage,
+} from './pages/InfoPages';
+
+const ScrollToTop: React.FC = () => {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+    }
+    window.scrollTo(0, 0);
+  }, [pathname, hash]);
+
+  return null;
+};
 
 const AppShell: React.FC = () => {
   const location = useLocation();
-  const [luxuryIndex, setLuxuryIndex] = useState(0);
-  const [vintageIndex, setVintageIndex] = useState(0);
+  const [searchOpen, setSearchOpen] = useState(false);
 
-  const isVintage = location.pathname === '/vintage';
-  const shelfCars = isVintage ? VINTAGE_CARS : LUXURY_CARS;
-  const activeIndex = isVintage ? vintageIndex : luxuryIndex;
-  const activeSlug = shelfCars[activeIndex]?.slug;
-
-  const navCars = useMemo(
-    () =>
-      shelfCars.map((c) => ({
-        slug: c.slug,
-        name: c.name,
-        year: c.year,
-        rate: c.rate,
-      })),
-    [shelfCars]
-  );
-
-  const handleSelectCarFromIndex = (slug: string) => {
-    const idx = shelfCars.findIndex((c) => c.slug === slug);
-    if (idx === -1) return;
-    if (isVintage) {
-      setVintageIndex(idx);
-    } else {
-      setLuxuryIndex(idx);
-    }
-  };
+  const isSandHeaderRoute =
+    location.pathname === '/fleet' ||
+    location.pathname === '/vintage' ||
+    location.pathname.startsWith('/car/');
 
   return (
     <>
       <Preloader />
-      <GrainOverlay />
+      <ScrollToTop />
       <Navigation
-        cars={navCars}
-        activeSlug={activeSlug}
-        onSelectCar={handleSelectCarFromIndex}
+        invert={isSandHeaderRoute}
+        searchOpen={searchOpen}
+        onOpenSearch={() => setSearchOpen(true)}
       />
+      <SearchOverlay isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
 
       <Routes>
-        <Route
-          path="/"
-          element={
-            <ShelfPage
-              items={LUXURY_CARS}
-              activeIndex={luxuryIndex}
-              onIndexChange={setLuxuryIndex}
-            />
-          }
-        />
-        <Route
-          path="/vintage"
-          element={
-            <ShelfPage
-              items={VINTAGE_CARS}
-              activeIndex={vintageIndex}
-              onIndexChange={setVintageIndex}
-            />
-          }
-        />
+        <Route path="/" element={<HomePage />} />
+        <Route path="/fleet" element={<FleetPage initialCategory="all" />} />
+        <Route path="/vintage" element={<FleetPage initialCategory="vintage" />} />
         <Route path="/car/:slug" element={<CarDetailPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/convoy" element={<ConvoyPage />} />
+        <Route path="/events" element={<EventsPage />} />
+        <Route path="/venues" element={<VenuesPage />} />
+        <Route path="/stories" element={<StoriesPage />} />
+        <Route path="/faq" element={<FaqPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/legal/:slug" element={<LegalPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </>
