@@ -590,7 +590,7 @@ export const LUXURY_CARS: CarItem[] = [
         rating: 5,
       },
       {
-        quote: 'Best value flagship sedan in Ranchi—spotless interior and courteous driver.',
+        quote: 'Best value flagship sedan in Ranchi — spotless interior and courteous driver.',
         author: 'Prashant Sinha · Morabadi',
         rating: 4.5,
       },
@@ -1187,7 +1187,7 @@ export const VINTAGE_CARS: CarItem[] = [
         rating: 5,
       },
       {
-        quote: 'Immaculate restoration—looks and sounds like it rolled out of 1968 yesterday.',
+        quote: 'Immaculate restoration — looks and sounds like it rolled out of 1968 yesterday.',
         author: 'Gaurav Sharma · Harmu',
         rating: 4.5,
       },

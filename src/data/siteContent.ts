@@ -87,22 +87,22 @@ export const CONTACT_INFO: ContactInfo = {
   phoneHref: 'tel:+919835000000',
   email: 'concierge@weddingcarranchi.in',
   regNote: 'EST. 2002 · 1,400+ WEDDINGS',
-  hoursWeekday: 'Mon – Sun: 08.00 – 21.00',
-  hoursPeak: 'Peak Lagan Season: 24/7 Chauffeur Dispatch',
+  hoursWeekday: 'Mon – Sun: 08:00 – 21:00',
+  hoursPeak: 'Peak Lagan Season: 24/7 Dispatch',
   hoursNote: 'Advance showroom viewings at Kanke Road by appointment.',
 };
 
 export const MARQUE_ITEMS: MarqueItem[] = [
-  { name: 'Rolls-Royce', brandFilter: 'Rolls-Royce', subtitle: 'Ghost & 1923 Silver Ghost' },
-  { name: 'Mercedes-Maybach', brandFilter: 'Maybach', subtitle: 'S680 First-Class Lounge' },
-  { name: 'Bentley', brandFilter: 'Bentley', subtitle: 'Flying Spur W12' },
-  { name: 'Range Rover', brandFilter: 'Range Rover', subtitle: 'Autobiography LWB' },
-  { name: 'BMW', brandFilter: 'BMW', subtitle: '7 Series Executive' },
-  { name: 'Audi', brandFilter: 'Audi', subtitle: 'A8 L Quattro' },
-  { name: 'Cadillac', brandFilter: 'Cadillac', subtitle: '1966 Eldorado & 1956 Series 62' },
-  { name: 'Ford', brandFilter: 'Ford', subtitle: '1966 Mustang Fastback' },
-  { name: 'Chevrolet', brandFilter: 'Chevrolet', subtitle: '1968 Camaro SS' },
-  { name: 'Volkswagen', brandFilter: 'Volkswagen', subtitle: '1967 Ivory Beetle' },
+  { name: 'Rolls-Royce', brandFilter: 'Rolls-Royce', subtitle: 'Ghost & 1923 Silver\u00A0Ghost' },
+  { name: 'Mercedes-Maybach', brandFilter: 'Maybach', subtitle: 'S680 First-Class\u00A0Lounge' },
+  { name: 'Bentley', brandFilter: 'Bentley', subtitle: 'Flying Spur\u00A0W12' },
+  { name: 'Range Rover', brandFilter: 'Range Rover', subtitle: 'Autobiography\u00A0LWB' },
+  { name: 'BMW', brandFilter: 'BMW', subtitle: '7 Series\u00A0Executive' },
+  { name: 'Audi', brandFilter: 'Audi', subtitle: 'A8 L\u00A0Quattro' },
+  { name: 'Cadillac', brandFilter: 'Cadillac', subtitle: '1966 Eldorado & 1956 Series\u00A062' },
+  { name: 'Ford', brandFilter: 'Ford', subtitle: '1966 Mustang\u00A0Fastback' },
+  { name: 'Chevrolet', brandFilter: 'Chevrolet', subtitle: '1968 Camaro\u00A0SS' },
+  { name: 'Volkswagen', brandFilter: 'Volkswagen', subtitle: '1967 Ivory\u00A0Beetle' },
 ];
 
 export const STORY_REEL_FRAMES: StoryReelFrame[] = [

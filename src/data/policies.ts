@@ -84,7 +84,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'chauffeur-policy',
     question: 'Can we self-drive, or are all cars chauffeur-driven?',
     answer:
-      'Every vehicle in our Ranchi fleet—both modern luxury and heritage vintage—is strictly chauffeur-driven to ensure safety, insurance compliance, and seamless venue valet coordination. Modern luxury chauffeurs arrive in formal tailored dark suits with white gloves; vintage concours chauffeurs wear classic ceremonial attire or traditional turbaned livery on request.',
+      'Every vehicle in our Ranchi fleet — both modern luxury and heritage vintage — is strictly chauffeur-driven to ensure safety, insurance compliance, and seamless venue valet coordination. Modern luxury chauffeurs arrive in formal tailored dark suits with white gloves; vintage concours chauffeurs wear classic ceremonial attire or traditional turbaned livery on request.',
   },
   {
     id: 'vintage-practicalities',

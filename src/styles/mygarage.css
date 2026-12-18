@@ -50,6 +50,10 @@
    2. Utility Classes & Surface Helpers
    -------------------------------------------------------------------------- */
 
+:root {
+  --color-gold-dark: #7C5F25;
+}
+
 .beige,
 .bg-sand {
   background-color: #ebe7de;
@@ -69,6 +73,13 @@
 }
 
 .gold {
+  color: #7C5F25;
+}
+
+.bg-green .gold,
+.green .gold,
+section.page-bottom .gold,
+footer .gold {
   color: #c2a05b;
 }
 
@@ -497,7 +508,7 @@ header.ds.invert nav li a {
 }
 
 header.ds.invert nav li a:hover {
-  color: #c2a05b;
+  color: #7C5F25;
 }
 
 header.ds.search,
@@ -1354,7 +1365,7 @@ section.one-column.grey .heading h2 {
 }
 
 section.one-column.grey .heading h3 {
-  color: #c2a05b;
+  color: #7C5F25;
 }
 
 section.one-column.grey .column {
@@ -1370,7 +1381,7 @@ section.one-column.beige .heading h2 {
 }
 
 section.one-column.beige .heading h3 {
-  color: #c2a05b;
+  color: #7C5F25;
 }
 
 section.one-column.beige .column {
@@ -1605,6 +1616,7 @@ section.video-inline .video .controls button svg {
   line-height: 1.3em;
   font-family: DINLight, sans-serif;
   color: #133922;
+  text-wrap: balance;
 }
 
 .car-card a.wrapper .info .misc span.line {
@@ -1614,7 +1626,7 @@ section.video-inline .video .controls button svg {
 }
 
 .car-card a.wrapper .info .price h3 {
-  color: #c2a05b;
+  color: #7C5F25;
   font-size: 1.56rem;
 }
 
@@ -2327,7 +2339,7 @@ footer .water-mark svg path {
 .search-filter-wrapper .search-wrapper button .icon svg {
   height: 26px;
   width: auto;
-  stroke: #c2a05b;
+  stroke: #7C5F25;
   stroke-miterlimit: 10;
   stroke-width: 3;
   transform: rotate(-45deg);
@@ -2347,7 +2359,7 @@ footer .water-mark svg path {
 }
 
 .search-filter-wrapper .search-wrapper input::placeholder {
-  color: #c2a05b;
+  color: #7C5F25;
 }
 
 .search-filter-wrapper .filter {
@@ -2429,6 +2441,11 @@ footer .water-mark svg path {
 }
 
 .faq-trigger:hover {
+  color: #7C5F25;
+}
+
+.bg-green .faq-trigger:hover,
+.green .faq-trigger:hover {
   color: #c2a05b;
 }
 
@@ -2489,8 +2506,13 @@ footer .water-mark svg path {
   font-family: DINMediumCondensed, sans-serif;
   text-transform: uppercase;
   letter-spacing: 1px;
-  color: #c2a05b;
+  color: #7C5F25;
   width: 40%;
+}
+
+.bg-green .mg-spec-table th,
+.green .mg-spec-table th {
+  color: #c2a05b;
 }
 
 .mg-spec-table td {
@@ -2536,13 +2558,15 @@ h1,
 h2,
 h3,
 h4,
-h5 {
+h5,
+h6 {
   text-wrap: balance;
 }
 
 p,
 li,
-blockquote {
+blockquote,
+.mg-home-hero-sub {
   text-wrap: pretty;
 }
 
