@@ -49,7 +49,7 @@ export const Footer: React.FC = () => {
         .wcr-footer .wcr-ft-logo a {
           display: inline-block;
         }
-        .wcr-footer .wcr-ft-logo img {
+        footer.wcr-footer .wcr-ft-top .wcr-ft-logo img {
           height: 124px;
           width: auto;
           display: block;
@@ -213,7 +213,7 @@ export const Footer: React.FC = () => {
           text-wrap: pretty;
         }
         @media only screen and (max-width: 767px) {
-          .wcr-footer .wcr-ft-logo img {
+          footer.wcr-footer .wcr-ft-top .wcr-ft-logo img {
             height: 96px;
           }
           .wcr-footer .wcr-ft-nav ul {
