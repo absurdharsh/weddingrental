@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowRight,
@@ -30,6 +30,54 @@ const formatInr = (amount: number) =>
     maximumFractionDigits: 0,
   }).format(amount);
 
+const preventOrphan = (text: string): string =>
+  text.trim().replace(/\s+(\S+)$/, '\u00A0$1');
+
+function useSlideInRef<T extends HTMLElement = HTMLElement>(dep?: unknown) {
+  const containerRef = useRef<T | null>(null);
+
+  useEffect(() => {
+    const root = containerRef.current;
+    if (!root) return;
+
+    const targets = Array.from(
+      root.querySelectorAll<HTMLElement>('.mg-slide-left, .mg-slide-right')
+    );
+    if (targets.length === 0) return;
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReduced || typeof IntersectionObserver === 'undefined') {
+      targets.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    targets.forEach((el) => {
+      if (!el.classList.contains('is-visible')) {
+        observer.observe(el);
+      }
+    });
+
+    return () => observer.disconnect();
+  }, [dep]);
+
+  return containerRef;
+}
+
 export const CarDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
 
@@ -38,6 +86,7 @@ export const CarDetailPage: React.FC = () => {
   }, [slug]);
 
   const nextCar = useMemo(() => getNextCar(car.slug), [car.slug]);
+  const slideRef = useSlideInRef<HTMLElement>(car.slug);
 
   const [activeImage, setActiveImage] = useState<string>(car.showcaseImg);
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -89,7 +138,7 @@ export const CarDetailPage: React.FC = () => {
   const categoryRoute = car.category === 'luxury' ? '/fleet?collection=luxury' : '/vintage';
 
   return (
-    <main className="car-detail-mg">
+    <main ref={slideRef} className="car-detail-mg">
       <style>{`
         .car-detail-mg {
           background-color: #ebe7de;
@@ -108,6 +157,7 @@ export const CarDetailPage: React.FC = () => {
           display: flex;
           flex-wrap: wrap;
           align-items: center;
+          justify-content: center;
           gap: 8px;
           font-family: DINMediumCondensed, sans-serif;
           font-size: 0.9rem;
@@ -136,9 +186,10 @@ export const CarDetailPage: React.FC = () => {
           padding-bottom: 36px;
           margin-bottom: 42px;
           display: grid;
-          grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
-          gap: 36px;
-          align-items: end;
+          grid-template-columns: 1fr;
+          gap: 20px;
+          justify-items: center;
+          text-align: center;
         }
 
         .detail-badge {
@@ -149,6 +200,7 @@ export const CarDetailPage: React.FC = () => {
           text-transform: uppercase;
           color: #c2a05b;
           margin-bottom: 10px;
+          text-wrap: balance;
         }
 
         .detail-header h1 {
@@ -158,24 +210,26 @@ export const CarDetailPage: React.FC = () => {
           letter-spacing: 0.24rem;
           text-transform: uppercase;
           color: #133922;
-          margin: 0;
+          margin: 0 auto;
+          text-wrap: balance;
         }
 
         .detail-subtitle {
-          margin: 14px 0 0;
+          margin: 14px auto 0;
           font-family: DINMediumCondensed, sans-serif;
           font-size: 1.15rem;
           letter-spacing: 0.08em;
           text-transform: uppercase;
           color: #133922;
           opacity: 0.82;
+          text-wrap: balance;
         }
 
         .detail-meta-strip {
           display: flex;
           flex-direction: column;
-          align-items: flex-end;
-          text-align: right;
+          align-items: center;
+          text-align: center;
           gap: 14px;
         }
 
@@ -205,7 +259,7 @@ export const CarDetailPage: React.FC = () => {
         .detail-cta-row {
           display: flex;
           flex-wrap: wrap;
-          justify-content: flex-end;
+          justify-content: center;
           gap: 12px;
           margin-top: 6px;
         }
@@ -320,6 +374,7 @@ export const CarDetailPage: React.FC = () => {
 
         .detail-section {
           padding: 72px 0;
+          overflow-x: clip;
         }
 
         .detail-section.grey {
@@ -337,7 +392,9 @@ export const CarDetailPage: React.FC = () => {
           letter-spacing: 0.2rem;
           text-transform: uppercase;
           color: #133922;
-          margin: 0 0 12px;
+          margin: 0 auto 12px;
+          text-align: center;
+          text-wrap: balance;
         }
 
         .detail-section-sub {
@@ -346,7 +403,9 @@ export const CarDetailPage: React.FC = () => {
           letter-spacing: 0.12em;
           text-transform: uppercase;
           color: #c2a05b;
-          margin: 0 0 36px;
+          margin: 0 auto 36px;
+          text-align: center;
+          text-wrap: balance;
         }
 
         .specs-two-col {
@@ -402,6 +461,10 @@ export const CarDetailPage: React.FC = () => {
           border-top: 3px solid #c2a05b;
           padding: 20px 22px;
           box-shadow: 0 10px 18px -10px rgba(0, 0, 0, 0.08);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
         }
 
         .package-cell.full {
@@ -414,6 +477,7 @@ export const CarDetailPage: React.FC = () => {
         .package-cell-label {
           display: inline-flex;
           align-items: center;
+          justify-content: center;
           gap: 8px;
           font-family: DINMediumCondensed, sans-serif;
           font-size: 0.85rem;
@@ -421,6 +485,7 @@ export const CarDetailPage: React.FC = () => {
           text-transform: uppercase;
           color: #c2a05b;
           margin-bottom: 8px;
+          text-wrap: balance;
         }
 
         .package-cell-value {
@@ -429,6 +494,7 @@ export const CarDetailPage: React.FC = () => {
           line-height: 1.15;
           color: #133922;
           margin: 0;
+          text-wrap: balance;
         }
 
         .package-cell.full .package-cell-value {
@@ -441,7 +507,9 @@ export const CarDetailPage: React.FC = () => {
           font-size: 0.94rem;
           line-height: 1.55;
           color: #133922;
-          margin: 6px 0 0;
+          margin: 6px auto 0;
+          max-width: 560px;
+          text-wrap: pretty;
         }
 
         .package-cell.full .package-cell-copy {
@@ -452,8 +520,9 @@ export const CarDetailPage: React.FC = () => {
           display: flex;
           flex-wrap: wrap;
           align-items: center;
-          justify-content: space-between;
+          justify-content: center;
           gap: 16px;
+          width: 100%;
           margin-top: 14px;
           padding-top: 14px;
           border-top: 1px solid rgba(194, 160, 91, 0.35);
@@ -478,7 +547,10 @@ export const CarDetailPage: React.FC = () => {
           font-size: 1.1rem;
           line-height: 1.75;
           color: #133922;
-          margin: 0 0 28px;
+          margin: 0 auto 28px;
+          max-width: 720px;
+          text-align: center;
+          text-wrap: pretty;
         }
 
         .highlights-grid {
@@ -491,6 +563,7 @@ export const CarDetailPage: React.FC = () => {
           background: #f2eee7;
           padding: 20px;
           border-bottom: 3px solid #133922;
+          text-align: center;
         }
 
         .highlight-box h4 {
@@ -500,6 +573,7 @@ export const CarDetailPage: React.FC = () => {
           text-transform: uppercase;
           color: #c2a05b;
           margin: 0 0 12px;
+          text-wrap: balance;
         }
 
         .highlight-box ul {
@@ -508,16 +582,20 @@ export const CarDetailPage: React.FC = () => {
           margin: 0;
           display: flex;
           flex-direction: column;
+          align-items: center;
           gap: 8px;
         }
 
         .highlight-box li {
           display: flex;
           align-items: center;
+          justify-content: center;
+          text-align: center;
           gap: 8px;
           font-family: DINRegular, sans-serif;
           font-size: 0.94rem;
           color: #133922;
+          text-wrap: pretty;
         }
 
         .reviews-stack {
@@ -529,8 +607,9 @@ export const CarDetailPage: React.FC = () => {
         .review-card {
           background: #f2eee7;
           padding: 26px 28px;
-          border-left: 3px solid #c2a05b;
+          border-top: 3px solid #c2a05b;
           box-shadow: 0 10px 20px -12px rgba(0, 0, 0, 0.1);
+          text-align: center;
         }
 
         .review-quote {
@@ -538,7 +617,10 @@ export const CarDetailPage: React.FC = () => {
           font-size: 1.04rem;
           line-height: 1.65;
           color: #133922;
-          margin: 12px 0 14px;
+          margin: 12px auto 14px;
+          max-width: 560px;
+          text-align: center;
+          text-wrap: pretty;
         }
 
         .review-author {
@@ -553,29 +635,36 @@ export const CarDetailPage: React.FC = () => {
           margin-top: 40px;
           background: #152a16;
           color: #ffffff;
-          padding: 24px 28px;
+          padding: 32px 28px;
           display: flex;
-          flex-wrap: wrap;
+          flex-direction: column;
           align-items: center;
-          justify-content: space-between;
+          justify-content: center;
+          text-align: center;
           gap: 18px;
-          border-left: 4px solid #c2a05b;
+          border-top: 4px solid #c2a05b;
         }
 
         .trust-inline-banner strong {
           font-family: DINBoldCondensed, sans-serif;
-          font-size: 1.3rem;
+          font-size: 1.35rem;
           letter-spacing: 0.06em;
           text-transform: uppercase;
           color: #c2a05b;
           display: block;
-          margin-bottom: 4px;
+          margin-bottom: 6px;
+          text-wrap: balance;
         }
 
         .trust-inline-banner span {
+          display: block;
+          max-width: 760px;
+          margin: 0 auto;
           font-family: DINLight, sans-serif;
-          font-size: 0.94rem;
+          font-size: 0.96rem;
+          line-height: 1.6;
           color: rgba(255, 255, 255, 0.88);
+          text-wrap: pretty;
         }
 
         .events-grid-mg {
@@ -587,7 +676,8 @@ export const CarDetailPage: React.FC = () => {
         .event-photo-tile {
           display: flex;
           flex-direction: column;
-          text-align: left;
+          text-align: center;
+          align-items: center;
           padding: 0;
           background: #f2eee7;
           border: 1px solid rgba(19, 57, 34, 0.14);
@@ -639,6 +729,8 @@ export const CarDetailPage: React.FC = () => {
 
         .event-body {
           padding: 20px;
+          text-align: center;
+          width: 100%;
         }
 
         .event-venue {
@@ -656,6 +748,7 @@ export const CarDetailPage: React.FC = () => {
           text-transform: uppercase;
           color: #133922;
           margin: 0 0 8px;
+          text-wrap: balance;
         }
 
         .event-caption {
@@ -663,7 +756,9 @@ export const CarDetailPage: React.FC = () => {
           font-size: 0.92rem;
           line-height: 1.5;
           color: #133922;
-          margin: 0;
+          margin: 0 auto;
+          text-align: center;
+          text-wrap: pretty;
         }
 
         .event-placeholder-tile {
@@ -672,7 +767,9 @@ export const CarDetailPage: React.FC = () => {
           padding: 24px;
           display: flex;
           flex-direction: column;
+          align-items: center;
           justify-content: space-between;
+          text-align: center;
           min-height: 290px;
         }
 
@@ -685,7 +782,7 @@ export const CarDetailPage: React.FC = () => {
           display: flex;
           align-items: center;
           justify-content: center;
-          margin-bottom: 16px;
+          margin: 0 auto 16px;
         }
 
         .placeholder-tag {
@@ -704,6 +801,7 @@ export const CarDetailPage: React.FC = () => {
           background: #dad6cc;
           padding: 72px 0;
           border-top: 2px solid #c2a05b;
+          overflow-x: clip;
         }
 
         .next-car-card {
@@ -733,6 +831,13 @@ export const CarDetailPage: React.FC = () => {
           transform: scale(1.04);
         }
 
+        .next-car-copy {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+        }
+
         .next-car-copy h3 {
           font-family: DINCondensed, sans-serif;
           font-size: 3.4rem;
@@ -740,7 +845,8 @@ export const CarDetailPage: React.FC = () => {
           letter-spacing: 0.2rem;
           text-transform: uppercase;
           color: #133922;
-          margin: 8px 0 12px;
+          margin: 8px auto 12px;
+          text-wrap: balance;
         }
 
         .next-car-meta {
@@ -750,6 +856,7 @@ export const CarDetailPage: React.FC = () => {
           text-transform: uppercase;
           color: #133922;
           margin-bottom: 10px;
+          text-wrap: balance;
         }
 
         .next-car-rate {
@@ -768,12 +875,12 @@ export const CarDetailPage: React.FC = () => {
           }
 
           .detail-meta-strip {
-            align-items: flex-start;
-            text-align: left;
+            align-items: center;
+            text-align: center;
           }
 
           .detail-cta-row {
-            justify-content: flex-start;
+            justify-content: center;
           }
 
           .events-grid-mg {
@@ -931,7 +1038,11 @@ export const CarDetailPage: React.FC = () => {
           </p>
 
           <div className="specs-two-col">
-            <div className="spec-table" role="table" aria-label={`${car.name} specifications`}>
+            <div
+              className="spec-table mg-slide-left"
+              role="table"
+              aria-label={`${car.name} specifications`}
+            >
               <div className="spec-row" role="row">
                 <span className="spec-key" role="rowheader">
                   Collection
@@ -976,14 +1087,16 @@ export const CarDetailPage: React.FC = () => {
               ))}
             </div>
 
-            <div className="package-card-grid">
+            <div className="package-card-grid mg-slide-right">
               <div className="package-cell">
                 <span className="package-cell-label">
                   <Sparkles size={14} aria-hidden="true" />
                   Base Duration &amp; Distance
                 </span>
                 <p className="package-cell-value">{pkg.baseDurationKm}</p>
-                <p className="package-cell-copy">Standard rate: {car.rate}</p>
+                <p className="package-cell-copy">
+                  {preventOrphan(`Standard rate: ${car.rate}`)}
+                </p>
               </div>
 
               <div className="package-cell">
@@ -992,7 +1105,9 @@ export const CarDetailPage: React.FC = () => {
                   {formatInr(pkg.extraHourRateInr)} / hr
                 </p>
                 <p className="package-cell-copy">
-                  Extra distance: {formatInr(pkg.extraKmRateInr)} / km beyond base limit
+                  {preventOrphan(
+                    `Extra distance: ${formatInr(pkg.extraKmRateInr)} / km beyond base limit`
+                  )}
                 </p>
               </div>
 
@@ -1002,7 +1117,7 @@ export const CarDetailPage: React.FC = () => {
                   Fuel Included
                 </span>
                 <p className="package-cell-copy" style={{ marginTop: 2 }}>
-                  {pkg.fuelIncluded}
+                  {preventOrphan(pkg.fuelIncluded)}
                 </p>
               </div>
 
@@ -1012,7 +1127,7 @@ export const CarDetailPage: React.FC = () => {
                   Uniformed Chauffeur
                 </span>
                 <p className="package-cell-copy" style={{ marginTop: 2 }}>
-                  {pkg.chauffeurIncluded}
+                  {preventOrphan(pkg.chauffeurIncluded)}
                 </p>
               </div>
 
@@ -1022,7 +1137,7 @@ export const CarDetailPage: React.FC = () => {
                   Included Floral / Ribbon Decor
                 </span>
                 <p className="package-cell-copy" style={{ marginTop: 2 }}>
-                  {pkg.floralDecorOptions.included}
+                  {preventOrphan(pkg.floralDecorOptions.included)}
                 </p>
               </div>
 
@@ -1032,7 +1147,7 @@ export const CarDetailPage: React.FC = () => {
                   Custom Floral Upgrade
                 </span>
                 <p className="package-cell-copy" style={{ marginTop: 2 }}>
-                  {pkg.floralDecorOptions.customizable}
+                  {preventOrphan(pkg.floralDecorOptions.customizable)}
                 </p>
               </div>
 
@@ -1042,8 +1157,8 @@ export const CarDetailPage: React.FC = () => {
                   Multi-Car Baraat Convoy Package
                 </span>
                 <p className="package-cell-value">{pkg.convoyPackage.title}</p>
-                <p className="package-cell-copy">{pkg.convoyPackage.composition}</p>
-                <p className="package-cell-copy">{pkg.convoyPackage.note}</p>
+                <p className="package-cell-copy">{preventOrphan(pkg.convoyPackage.composition)}</p>
+                <p className="package-cell-copy">{preventOrphan(pkg.convoyPackage.note)}</p>
                 <div className="convoy-rate-line">
                   <span className="convoy-rate-num">
                     Starting {formatInr(pkg.convoyPackage.startingRateInr)}
@@ -1071,8 +1186,8 @@ export const CarDetailPage: React.FC = () => {
           </p>
 
           <div className="description-grid">
-            <div>
-              <p className="description-copy">{car.description}</p>
+            <div className="mg-slide-left">
+              <p className="description-copy">{preventOrphan(car.description)}</p>
 
               <div className="highlights-grid">
                 {car.highlights.map((group) => (
@@ -1081,8 +1196,8 @@ export const CarDetailPage: React.FC = () => {
                     <ul>
                       {group.items.map((item) => (
                         <li key={item}>
-                          <Check size={15} color="#c2a05b" aria-hidden="true" />
-                          <span>{item}</span>
+                          <Check size={15} color="#c2a05b" style={{ flexShrink: 0 }} aria-hidden="true" />
+                          <span>{preventOrphan(item)}</span>
                         </li>
                       ))}
                     </ul>
@@ -1091,7 +1206,7 @@ export const CarDetailPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="reviews-stack">
+            <div className="reviews-stack mg-slide-right">
               {car.reviews.map((rev, i) => (
                 <blockquote key={i} className="review-card" style={{ margin: 0 }}>
                   <div
@@ -1108,19 +1223,22 @@ export const CarDetailPage: React.FC = () => {
                       />
                     ))}
                   </div>
-                  <p className="review-quote">&ldquo;{rev.quote}&rdquo;</p>
+                  <p className="review-quote">
+                    &ldquo;{preventOrphan(rev.quote)}&rdquo;
+                  </p>
                   <footer className="review-author">{rev.author}</footer>
                 </blockquote>
               ))}
             </div>
           </div>
 
-          <div className="trust-inline-banner">
+          <div className="trust-inline-banner mg-slide-left">
             <div>
               <strong>{GUARANTEE_NOTE.title}</strong>
               <span>
-                {RANCHI_HERITAGE.title} · {RANCHI_HERITAGE.weddingsServed} · Arrives{' '}
-                {GUARANTEE_NOTE.arrivalWindow} early with standby backup support.
+                {preventOrphan(
+                  `${RANCHI_HERITAGE.title} · ${RANCHI_HERITAGE.weddingsServed} · Arrives ${GUARANTEE_NOTE.arrivalWindow} early with standby backup support.`
+                )}
               </span>
             </div>
             <Link to="/faq" className="button stroke gold" style={{ color: '#ffffff' }}>
@@ -1139,12 +1257,12 @@ export const CarDetailPage: React.FC = () => {
           </p>
 
           <div className="events-grid-mg">
-            {car.realEvents.map((ev) =>
+            {car.realEvents.map((ev, idx) =>
               ev.src ? (
                 <button
                   key={ev.id}
                   type="button"
-                  className="event-photo-tile"
+                  className={`event-photo-tile ${idx % 2 === 0 ? 'mg-slide-left' : 'mg-slide-right'}`}
                   onClick={() => openLightboxForSrc(ev.src)}
                   aria-label={`Open ${ev.title} at ${ev.venue}`}
                 >
@@ -1158,11 +1276,14 @@ export const CarDetailPage: React.FC = () => {
                   <div className="event-body">
                     <p className="event-venue">{ev.venue}</p>
                     <h3 className="event-title">{ev.title}</h3>
-                    <p className="event-caption">{ev.caption}</p>
+                    <p className="event-caption">{preventOrphan(ev.caption)}</p>
                   </div>
                 </button>
               ) : (
-                <div key={ev.id} className="event-placeholder-tile">
+                <div
+                  key={ev.id}
+                  className={`event-placeholder-tile ${idx % 2 === 0 ? 'mg-slide-left' : 'mg-slide-right'}`}
+                >
                   <div>
                     <div className="placeholder-icon-badge" aria-hidden="true">
                       {ev.kind === 'clip' ? <Film size={20} /> : <Camera size={20} />}
@@ -1173,7 +1294,7 @@ export const CarDetailPage: React.FC = () => {
                     <p className="event-venue">{ev.venue}</p>
                     <h3 className="event-title">{ev.title}</h3>
                   </div>
-                  <p className="event-caption">{ev.caption}</p>
+                  <p className="event-caption">{preventOrphan(ev.caption)}</p>
                 </div>
               )
             )}
@@ -1188,10 +1309,10 @@ export const CarDetailPage: React.FC = () => {
             NEXT VEHICLE
           </p>
           <div className="next-car-card">
-            <Link to={`/car/${nextCar.slug}`} className="next-car-image">
+            <Link to={`/car/${nextCar.slug}`} className="next-car-image mg-slide-left">
               <img src={nextCar.showcaseImg} alt={nextCar.name} />
             </Link>
-            <div className="next-car-copy">
+            <div className="next-car-copy mg-slide-right">
               <div className="next-car-meta">
                 {nextCar.category === 'luxury' ? 'ROYAL LUXURY' : 'HERITAGE VINTAGE'} · YEAR{' '}
                 {nextCar.year} · {nextCar.packageBreakdown.baseDurationKm}

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react';
 import { ALL_CARS, type CarItem } from '../data/fleet';
@@ -38,6 +38,54 @@ const normalizeCategory = (raw: string | null, fallback: CategoryFilter): Catego
   if (raw === 'luxury' || raw === 'vintage' || raw === 'all') return raw;
   return fallback;
 };
+
+const preventOrphan = (text: string): string =>
+  text.trim().replace(/\s+(\S+)$/, '\u00A0$1');
+
+function useSlideInRef<T extends HTMLElement = HTMLElement>(dep?: unknown) {
+  const containerRef = useRef<T | null>(null);
+
+  useEffect(() => {
+    const root = containerRef.current;
+    if (!root) return;
+
+    const targets = Array.from(
+      root.querySelectorAll<HTMLElement>('.mg-slide-left, .mg-slide-right')
+    );
+    if (targets.length === 0) return;
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReduced || typeof IntersectionObserver === 'undefined') {
+      targets.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    targets.forEach((el) => {
+      if (!el.classList.contains('is-visible')) {
+        observer.observe(el);
+      }
+    });
+
+    return () => observer.disconnect();
+  }, [dep]);
+
+  return containerRef;
+}
 
 export const FleetPage: React.FC<FleetPageProps> = ({ initialCategory = 'all' }) => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -184,6 +232,8 @@ export const FleetPage: React.FC<FleetPageProps> = ({ initialCategory = 'all' })
         ? 'MODERN CHAUFFEUR-DRIVEN FLAGSHIPS · RANCHI'
         : '12 CHAUFFEUR-DRIVEN ROYAL & HERITAGE VEHICLES';
 
+  const slideRef = useSlideInRef<HTMLElement>(`${category}-${brand}-${sortBy}-${query}-${filteredCars.length}`);
+
   const renderGrid = (cars: CarItem[]) => (
     <div className="fleet-cards-grid">
       {cars.map((car) => (
@@ -193,7 +243,7 @@ export const FleetPage: React.FC<FleetPageProps> = ({ initialCategory = 'all' })
   );
 
   return (
-    <main className="fleet-page">
+    <main ref={slideRef} className="fleet-page">
       <style>{`
         .fleet-page {
           background-color: #ebe7de;
@@ -206,6 +256,7 @@ export const FleetPage: React.FC<FleetPageProps> = ({ initialCategory = 'all' })
         .fleet-inner {
           width: min(100% - 60px, 1340px);
           margin: 0 auto;
+          overflow-x: clip;
         }
 
         .fleet-header {
@@ -219,7 +270,9 @@ export const FleetPage: React.FC<FleetPageProps> = ({ initialCategory = 'all' })
           letter-spacing: 0.16em;
           text-transform: uppercase;
           color: #c2a05b;
-          margin: 0 0 12px;
+          margin: 0 auto 12px;
+          text-align: center;
+          text-wrap: balance;
         }
 
         .fleet-header h1 {
@@ -229,7 +282,9 @@ export const FleetPage: React.FC<FleetPageProps> = ({ initialCategory = 'all' })
           letter-spacing: 0.3rem;
           text-transform: uppercase;
           color: #133922;
-          margin: 0;
+          margin: 0 auto;
+          text-align: center;
+          text-wrap: balance;
         }
 
         .fleet-lead {
@@ -240,6 +295,8 @@ export const FleetPage: React.FC<FleetPageProps> = ({ initialCategory = 'all' })
           line-height: 1.65;
           color: #133922;
           opacity: 0.88;
+          text-align: center;
+          text-wrap: pretty;
         }
 
         .search-filter-wrapper.fleet-filter-bar {
@@ -368,10 +425,11 @@ export const FleetPage: React.FC<FleetPageProps> = ({ initialCategory = 'all' })
 
         .fleet-status-row {
           display: flex;
-          flex-wrap: wrap;
+          flex-direction: column;
           align-items: center;
-          justify-content: space-between;
-          gap: 12px;
+          justify-content: center;
+          text-align: center;
+          gap: 14px;
           margin-bottom: 42px;
           font-family: DINMediumCondensed, sans-serif;
           font-size: 0.95rem;
@@ -383,6 +441,7 @@ export const FleetPage: React.FC<FleetPageProps> = ({ initialCategory = 'all' })
         .fleet-category-pills {
           display: flex;
           flex-wrap: wrap;
+          justify-content: center;
           gap: 10px;
         }
 
@@ -412,11 +471,13 @@ export const FleetPage: React.FC<FleetPageProps> = ({ initialCategory = 'all' })
 
         .fleet-group-head {
           display: flex;
-          align-items: baseline;
-          justify-content: space-between;
-          gap: 16px;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+          gap: 6px;
           border-bottom: 2px solid #c2a05b;
-          padding-bottom: 12px;
+          padding-bottom: 14px;
           margin-bottom: 26px;
         }
 
@@ -426,7 +487,8 @@ export const FleetPage: React.FC<FleetPageProps> = ({ initialCategory = 'all' })
           letter-spacing: 0.18rem;
           text-transform: uppercase;
           color: #133922;
-          margin: 0;
+          margin: 0 auto;
+          text-wrap: balance;
         }
 
         .fleet-group-count {
@@ -456,42 +518,49 @@ export const FleetPage: React.FC<FleetPageProps> = ({ initialCategory = 'all' })
           font-family: DINCondensed, sans-serif;
           font-size: 2.5rem;
           letter-spacing: 0.15rem;
-          margin: 0 0 12px;
+          margin: 0 auto 12px;
           color: #133922;
+          text-wrap: balance;
         }
 
         .fleet-empty p {
-          margin: 0 0 28px;
+          margin: 0 auto 28px;
+          max-width: 600px;
           font-family: DINLight, sans-serif;
           color: #133922;
+          text-wrap: pretty;
         }
 
         .fleet-note-strip {
           margin: 20px 0 88px;
-          padding: 28px 32px;
+          padding: 36px 32px;
           background: #dad6cc;
-          border-left: 4px solid #c2a05b;
+          border-top: 4px solid #c2a05b;
           display: flex;
-          flex-wrap: wrap;
+          flex-direction: column;
           align-items: center;
-          justify-content: space-between;
-          gap: 20px;
+          justify-content: center;
+          text-align: center;
+          gap: 18px;
         }
 
         .fleet-note-strip h3 {
           font-family: DINBoldCondensed, sans-serif;
-          font-size: 1.5rem;
-          margin: 0 0 6px;
+          font-size: 1.55rem;
+          margin: 0 auto 8px;
           color: #133922;
           text-transform: uppercase;
+          text-wrap: balance;
         }
 
         .fleet-note-strip p {
-          margin: 0;
+          margin: 0 auto;
           font-family: DINLight, sans-serif;
-          font-size: 0.95rem;
+          font-size: 0.96rem;
+          line-height: 1.6;
           color: #133922;
           max-width: 720px;
+          text-wrap: pretty;
         }
 
         @media (max-width: 1100px) {
@@ -544,7 +613,8 @@ export const FleetPage: React.FC<FleetPageProps> = ({ initialCategory = 'all' })
 
           .fleet-group-head {
             flex-direction: column;
-            align-items: flex-start;
+            align-items: center;
+            text-align: center;
             gap: 4px;
           }
 
@@ -559,9 +629,9 @@ export const FleetPage: React.FC<FleetPageProps> = ({ initialCategory = 'all' })
           <p className="fleet-eyebrow">{pageEyebrow}</p>
           <h1>{pageTitle}</h1>
           <p className="fleet-lead">
-            Every vehicle arrives 30–45 minutes early in Ranchi with a uniformed chauffeur, fuel
-            within city limits, and paint-safe fresh floral styling. Select any marque to view full
-            package breakdown, convoy pairings, and real event gallery.
+            {preventOrphan(
+              'Every vehicle arrives 30–45 minutes early in Ranchi with a uniformed chauffeur, fuel within city limits, and paint-safe fresh floral styling. Select any marque to view full package breakdown, convoy pairings, and real event gallery.'
+            )}
           </p>
         </header>
 
@@ -703,8 +773,9 @@ export const FleetPage: React.FC<FleetPageProps> = ({ initialCategory = 'all' })
           <div className="fleet-empty">
             <h2>NO MATCHING VEHICLES</h2>
             <p>
-              Try clearing your marque filter or searching for a broader feature like &ldquo;V12&rdquo;,
-              &ldquo;Patratu&rdquo;, or &ldquo;Open-top&rdquo;.
+              {preventOrphan(
+                'Try clearing your marque filter or searching for a broader feature like \u201CV12\u201D, \u201CPatratu\u201D, or \u201COpen-top\u201D.'
+              )}
             </p>
             <button type="button" className="button stroke gold w250" onClick={handleReset}>
               RESET ALL FILTERS
@@ -714,7 +785,7 @@ export const FleetPage: React.FC<FleetPageProps> = ({ initialCategory = 'all' })
           <>
             {luxuryResults.length > 0 && (
               <section className="fleet-group-section" aria-label="Royal Luxury Collection">
-                <div className="fleet-group-head">
+                <div className="fleet-group-head mg-slide-left">
                   <h2>ROYAL LUXURY COLLECTION</h2>
                   <span className="fleet-group-count">
                     {luxuryResults.length} Flagships · 8 hrs / 80 km base
@@ -726,7 +797,7 @@ export const FleetPage: React.FC<FleetPageProps> = ({ initialCategory = 'all' })
 
             {vintageResults.length > 0 && (
               <section className="fleet-group-section" aria-label="Heritage Vintage Collection">
-                <div className="fleet-group-head">
+                <div className="fleet-group-head mg-slide-right">
                   <h2>HERITAGE VINTAGE COLLECTION</h2>
                   <span className="fleet-group-count">
                     {vintageResults.length} Classics · 6 hrs local base
@@ -739,7 +810,7 @@ export const FleetPage: React.FC<FleetPageProps> = ({ initialCategory = 'all' })
         ) : (
           <section className="fleet-group-section" aria-label="Filtered Fleet Results">
             {hasActiveFilters && (
-              <div className="fleet-group-head">
+              <div className="fleet-group-head mg-slide-left">
                 <h2>
                   {brand !== 'all'
                     ? `${brand.toUpperCase()} SELECTION`
@@ -757,13 +828,13 @@ export const FleetPage: React.FC<FleetPageProps> = ({ initialCategory = 'all' })
         )}
 
         {/* Convoy Pairing Note */}
-        <div className="fleet-note-strip">
+        <div className="fleet-note-strip mg-slide-right">
           <div>
             <h3>Planning a Multi-Car Baraat Convoy?</h3>
             <p>
-              Pair any flagship Rolls-Royce, Maybach, or Heritage Vintage car with coordinated
-              Mercedes, BMW, Audi, or SUV family escort vehicles dressed in matching paint-safe
-              florals.
+              {preventOrphan(
+                'Pair any flagship Rolls-Royce, Maybach, or Heritage Vintage car with coordinated Mercedes, BMW, Audi, or SUV family escort vehicles dressed in matching paint-safe florals.'
+              )}
             </p>
           </div>
           <Link to="/convoy" className="button stroke gold w250">
