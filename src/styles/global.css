@@ -1,0 +1,302 @@
+/* ==========================================================================
+   Wedding Car Rental Ranchi — Global Styles & Editorial Typography
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: var(--size-font);
+  background-color: var(--color-wine);
+  color: var(--color-ivory);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+  background-color: var(--color-wine);
+  color: var(--color-ivory);
+  overflow-x: clip;
+  min-height: 100dvh;
+}
+
+::selection {
+  background-color: var(--color-brand);
+  color: var(--color-wine-deep);
+}
+
+::-moz-selection {
+  background-color: var(--color-brand);
+  color: var(--color-wine-deep);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+}
+
+/* ==========================================================================
+   Editorial Type Scale
+   ========================================================================== */
+
+.heading-xxl,
+.heading-xl,
+.heading-l,
+.heading-m,
+.heading-s,
+.heading-xs {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.heading-xxl {
+  font-size: 9.5em;
+  line-height: 0.92;
+}
+
+.heading-xl {
+  font-size: 6.75em;
+  line-height: 0.94;
+}
+
+.heading-l {
+  font-size: 4.5em;
+  line-height: 0.96;
+}
+
+.heading-m {
+  font-size: 3em;
+  line-height: 0.98;
+}
+
+.heading-s {
+  font-size: 2em;
+  line-height: 1;
+}
+
+.heading-xs {
+  font-size: 1.35em;
+  line-height: 1;
+}
+
+.paragraph-xl,
+.paragraph-l,
+.paragraph-m,
+.paragraph-regular,
+.paragraph-s,
+.paragraph-xs,
+.paragraph-xxs {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.4;
+}
+
+.paragraph-xl {
+  font-size: 2em;
+  line-height: 1.25;
+}
+
+.paragraph-l {
+  font-size: 1.5em;
+  line-height: 1.32;
+}
+
+.paragraph-m {
+  font-size: 1.25em;
+  line-height: 1.36;
+}
+
+.paragraph-regular {
+  font-size: 1em;
+  line-height: 1.4;
+}
+
+.paragraph-s {
+  font-size: 0.875em;
+  line-height: 1.4;
+}
+
+.paragraph-xs {
+  font-size: 0.75em;
+  line-height: 1.4;
+}
+
+.paragraph-xxs {
+  font-size: 0.65em;
+  line-height: 1.4;
+}
+
+.eyebrow {
+  font-family: var(--font-eyebrow);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   .hover-text — Clip-path wipe + top/bottom 4px gold bars with stepped jitter
+   ========================================================================== */
+
+@keyframes gold-bar-jitter {
+  0% {
+    transform: scaleX(1) translateY(0);
+  }
+  25% {
+    transform: scaleX(0.97) translateY(-0.5px);
+  }
+  50% {
+    transform: scaleX(1) translateY(0.5px);
+  }
+  75% {
+    transform: scaleX(0.985) translateY(-0.5px);
+  }
+  100% {
+    transform: scaleX(1) translateY(0);
+  }
+}
+
+.hover-text {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55em 0.15em;
+  overflow: hidden;
+  transition: color 0.35s var(--ease-ui);
+}
+
+.hover-text::before,
+.hover-text::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background-color: var(--color-gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.42s var(--ease-ui), background-color 0.35s var(--ease-ui);
+  pointer-events: none;
+}
+
+.hover-text::before {
+  top: 0;
+}
+
+.hover-text::after {
+  bottom: 0;
+  transform-origin: right center;
+}
+
+.hover-text > span,
+.hover-text .hover-text-inner {
+  position: relative;
+  display: inline-block;
+  clip-path: inset(0 0 0 0);
+  transition: transform 0.38s var(--ease-text), clip-path 0.38s var(--ease-text);
+}
+
+.hover-text:hover,
+.hover-text:focus-visible {
+  color: var(--color-gold-light);
+}
+
+.hover-text:hover::before,
+.hover-text:hover::after,
+.hover-text:focus-visible::before,
+.hover-text:focus-visible::after {
+  transform: scaleX(1);
+  animation: gold-bar-jitter 0.28s steps(3, end) 1;
+}
+
+.hover-text:hover > span,
+.hover-text:focus-visible > span {
+  animation: text-wipe-in 0.38s var(--ease-text) forwards;
+}
+
+@keyframes text-wipe-in {
+  0% {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(25%);
+  }
+  100% {
+    clip-path: inset(0 0 0% 0);
+    transform: translateY(0%);
+  }
+}
+
+/* ==========================================================================
+   .grain — Subtle animated film-grain overlay
+   ========================================================================== */
+
+@keyframes grain-shift {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-3%, 4%);
+  }
+  40% {
+    transform: translate(4%, -2%);
+  }
+  60% {
+    transform: translate(-2%, -4%);
+  }
+  80% {
+    transform: translate(3%, 3%);
+  }
+}
+
+.grain {
+  position: fixed;
+  inset: -100%;
+  width: 300%;
+  height: 300%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+  animation: grain-shift 1.2s steps(5, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain {
+    animation: none;
+  }
+  .hover-text::before,
+  .hover-text::after,
+  .hover-text:hover > span {
+    animation: none;
+  }
+}

@@ -1,0 +1,65 @@
+/* ==========================================================================
+   Wedding Car Rental Ranchi — Design Tokens
+   Royal Wine Red & Antique Gold Editorial System
+   ========================================================================== */
+
+:root {
+  /* Wine Red & Gold Palette */
+  --color-wine: #3D0814;
+  --color-wine-deep: #22040B;
+  --color-wine-mid: #5A0F22;
+  --color-wine-soft: #751830;
+  --color-gold: #D4AF37;
+  --color-gold-light: #EBD27B;
+  --color-gold-dim: rgba(212, 175, 55, 0.32);
+  --color-ivory: #F6EFE6;
+  --color-ivory-muted: #D5C7B6;
+  --color-brand: #D4AF37;
+
+  /* Semantic Surface & Text Aliases */
+  --surface-primary: var(--color-wine);
+  --surface-deep: var(--color-wine-deep);
+  --surface-card: var(--color-wine-mid);
+  --surface-hover: var(--color-wine-soft);
+  --surface-light: var(--color-ivory);
+  --text-primary: var(--color-ivory);
+  --text-secondary: var(--color-ivory-muted);
+  --text-accent: var(--color-gold);
+  --border-hairline: 0.5px solid var(--color-gold-dim);
+
+  /* Editorial Typography */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-eyebrow: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+
+  /* Easing Tokens */
+  --ease-ui: cubic-bezier(0.625, 0.05, 0, 1);
+  --ease-energy: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-text: cubic-bezier(0.77, 0, 0.18, 1);
+
+  /* Fluid Sizing System — Desktop (>= 992px) */
+  --size-container: clamp(992px, 100dvw, 3840px);
+  --size-font: calc(var(--size-container) / (1920 / 16));
+
+  /* Layout Spacing */
+  --gutter: 2.5em;
+  --nav-height: 4.5em;
+}
+
+/* Tablet (<= 991px) */
+@media (max-width: 991px) {
+  :root {
+    --size-container: 100dvw;
+    --size-font: calc(var(--size-container) / (768 / 16));
+    --gutter: 2em;
+  }
+}
+
+/* Mobile (<= 479px) */
+@media (max-width: 479px) {
+  :root {
+    --size-container: 100dvw;
+    --size-font: calc(var(--size-container) / (390 / 16));
+    --gutter: 1.25em;
+  }
+}
