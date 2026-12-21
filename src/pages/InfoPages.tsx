@@ -913,9 +913,11 @@ export const AboutPage: React.FC = () => {
             <div className="info-cta-row">
               <Link to="/fleet" className="button stroke gold w250">
                 EXPLORE THE FLEET
+                <span className="mg-link-arrow" aria-hidden="true">→</span>
               </Link>
               <Link to="/faq" className="button stroke gold w200">
                 READ POLICIES
+                <span className="mg-link-arrow" aria-hidden="true">→</span>
               </Link>
             </div>
           </div>
@@ -1085,6 +1087,7 @@ export const ConvoyPage: React.FC = () => {
                     className="button stroke gold"
                   >
                     CHECK CONVOY AVAILABILITY
+                    <span className="mg-link-arrow" aria-hidden="true">→</span>
                   </a>
                 </div>
               </article>
@@ -1251,6 +1254,7 @@ export const EventsPage: React.FC = () => {
 
             <Link to="/fleet" className="button stroke gold w250">
               BROWSE ALL VEHICLES
+              <span className="mg-link-arrow" aria-hidden="true">→</span>
             </Link>
           </div>
 
@@ -1285,6 +1289,7 @@ export const EventsPage: React.FC = () => {
           <div className="info-cta-row" style={{ marginTop: 40 }}>
             <Link to="/faq" className="button stroke gold w250">
               VIEW ALL 6 FAQS
+              <span className="mg-link-arrow" aria-hidden="true">→</span>
             </Link>
           </div>
         </div>
@@ -1333,6 +1338,7 @@ export const VenuesPage: React.FC = () => {
           <div className="info-cta-row" style={{ marginTop: 52 }}>
             <Link to="/fleet" className="button stroke gold w250">
               VIEW MATCHING FLEET
+              <span className="mg-link-arrow" aria-hidden="true">→</span>
             </Link>
           </div>
         </div>
@@ -1521,10 +1527,10 @@ export const FaqPage: React.FC = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="button stroke gold"
-              style={{ color: '#ffffff' }}
             >
               <MessageCircle size={16} style={{ verticalAlign: 'middle', marginRight: 8 }} />
               WHATSAPP CONCIERGE
+              <span className="mg-link-arrow" aria-hidden="true">→</span>
             </a>
           </div>
         </div>

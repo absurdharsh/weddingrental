@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
-  ArrowRight,
   Calculator,
   Camera,
   Check,
@@ -307,7 +306,7 @@ export const CarDetailPage: React.FC = () => {
           display: inline-flex;
           align-items: center;
           gap: 8px;
-          padding: 16px 22px;
+          padding: 10px 4px;
         }
 
         .detail-gallery-stage {
@@ -1009,6 +1008,7 @@ export const CarDetailPage: React.FC = () => {
                 onClick={handleScrollToInquiry}
               >
                 REQUEST BOOKING
+                <span className="mg-link-arrow" aria-hidden="true">→</span>
               </button>
               <button
                 type="button"
@@ -1195,9 +1195,9 @@ export const CarDetailPage: React.FC = () => {
                   <Link
                     to="/convoy"
                     className="button stroke gold"
-                    style={{ color: '#ffffff', padding: '12px 20px' }}
                   >
                     EXPLORE CONVOY TIERS
+                    <span className="mg-link-arrow" aria-hidden="true">→</span>
                   </Link>
                 </div>
               </div>
@@ -1270,8 +1270,9 @@ export const CarDetailPage: React.FC = () => {
                 )}
               </span>
             </div>
-            <Link to="/faq" className="button stroke gold" style={{ color: '#ffffff' }}>
+            <Link to="/faq" className="button stroke gold">
               READ BOOKING FAQ
+              <span className="mg-link-arrow" aria-hidden="true">→</span>
             </Link>
           </div>
         </div>
@@ -1351,7 +1352,7 @@ export const CarDetailPage: React.FC = () => {
               <Link to={`/car/${nextCar.slug}`} className="button stroke gold w250">
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
                   <span>EXPLORE VEHICLE</span>
-                  <ArrowRight size={16} aria-hidden="true" />
+                  <span className="mg-link-arrow" aria-hidden="true">→</span>
                 </span>
               </Link>
             </div>

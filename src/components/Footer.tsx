@@ -9,6 +9,7 @@ const LOGO_MARK = `${import.meta.env.BASE_URL}logo/wcr-ranchi-heritage-atelier-m
 const FOOTER_LINKS = [
   { label: 'PRIVACY POLICY', to: '/legal/privacy' },
   { label: 'CONSENT', to: '/legal/consent' },
+  { label: 'STORIES', to: '/stories' },
   { label: 'FAQ', to: '/faq' },
   { label: 'HERITAGE', to: '/about' },
   { label: 'TERMS & POLICIES', to: '/legal/terms' },
@@ -50,7 +51,7 @@ export const Footer: React.FC = () => {
           display: inline-block;
         }
         footer.wcr-footer .wcr-ft-top .wcr-ft-logo img {
-          height: 124px;
+          height: 144px;
           width: auto;
           display: block;
           margin: 0 auto;
@@ -238,7 +239,7 @@ export const Footer: React.FC = () => {
             width: calc(100% - 40px);
           }
           footer.wcr-footer .wcr-ft-top .wcr-ft-logo img {
-            height: 96px;
+            height: 112px;
           }
           footer.wcr-footer .wcr-ft-nav ul {
             gap: 10px 20px;

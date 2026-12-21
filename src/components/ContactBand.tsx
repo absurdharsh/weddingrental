@@ -366,14 +366,9 @@ export const ContactBand: React.FC<ContactBandProps> = ({ preselectedCar, id }) 
         }
         section.page-bottom.wcr-contact-band .form-wrapper .submit .wcr-cb-submit {
           float: none;
-          color: #ffffff !important;
-          background: transparent;
-          border: 2px solid #c2a05b;
-          padding: 18px 28px 16px;
-          font-family: 'DINBoldCondensed', sans-serif;
-          font-size: 1.1rem;
-          letter-spacing: 1px;
-          text-transform: uppercase;
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
           cursor: pointer;
         }
         section.page-bottom.wcr-contact-band .wcr-cb-success {
@@ -615,6 +610,7 @@ export const ContactBand: React.FC<ContactBandProps> = ({ preselectedCar, id }) 
             <div className="submit wcr-cb-actions">
               <button type="submit" className="button stroke gold wcr-cb-submit">
                 CHECK AVAILABILITY
+                <span className="mg-link-arrow" aria-hidden="true">→</span>
               </button>
             </div>
           </form>
@@ -643,9 +639,10 @@ export const ContactBand: React.FC<ContactBandProps> = ({ preselectedCar, id }) 
                   target="_blank"
                   rel="noopener noreferrer"
                   className="button stroke gold"
-                  style={{ color: '#ffffff', display: 'inline-block' }}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
                 >
                   SEND ON WHATSAPP
+                  <span className="mg-link-arrow" aria-hidden="true">→</span>
                 </a>
               </div>
             </div>

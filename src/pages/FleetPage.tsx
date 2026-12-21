@@ -787,6 +787,7 @@ export const FleetPage: React.FC<FleetPageProps> = ({ initialCategory = 'all' })
             </p>
             <button type="button" className="button stroke gold w250" onClick={handleReset}>
               RESET ALL FILTERS
+              <span className="mg-link-arrow" aria-hidden="true">→</span>
             </button>
           </div>
         ) : shouldGroup ? (
@@ -847,6 +848,7 @@ export const FleetPage: React.FC<FleetPageProps> = ({ initialCategory = 'all' })
           </div>
           <Link to="/convoy" className="button stroke gold w250">
             VIEW CONVOY PACKAGES
+            <span className="mg-link-arrow" aria-hidden="true">→</span>
           </Link>
         </div>
       </section>

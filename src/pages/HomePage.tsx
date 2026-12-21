@@ -335,9 +335,11 @@ export const HomePage: React.FC = () => {
           pointer-events: none;
           background: linear-gradient(
             180deg,
-            rgba(12, 27, 13, 0.72) 0%,
-            rgba(12, 27, 13, 0.28) 42%,
-            rgba(12, 27, 13, 0.88) 100%
+            rgba(12, 27, 13, 0.65) 0%,
+            rgba(12, 27, 13, 0.16) 38%,
+            rgba(12, 27, 13, 0.32) 58%,
+            rgba(10, 22, 11, 0.86) 82%,
+            rgba(8, 18, 9, 0.96) 100%
           );
         }
         .mg-home-hero-caption {
@@ -352,16 +354,23 @@ export const HomePage: React.FC = () => {
           position: absolute;
           left: 0;
           right: 0;
-          top: -72px;
+          top: -96px;
           bottom: -56px;
           pointer-events: none;
           z-index: -1;
-          background: radial-gradient(
-            ellipse 68% 82% at 50% 62%,
-            rgba(12, 27, 13, 0.62) 0%,
-            rgba(12, 27, 13, 0.26) 55%,
-            rgba(12, 27, 13, 0) 100%
-          );
+          background:
+            linear-gradient(
+              180deg,
+              rgba(8, 18, 9, 0) 0%,
+              rgba(8, 18, 9, 0.56) 45%,
+              rgba(8, 18, 9, 0.88) 100%
+            ),
+            radial-gradient(
+              ellipse 72% 88% at 50% 66%,
+              rgba(8, 18, 9, 0.78) 0%,
+              rgba(8, 18, 9, 0.36) 58%,
+              rgba(8, 18, 9, 0) 100%
+            );
         }
         .mg-home-hero-caption-inner {
           position: relative;
@@ -397,12 +406,12 @@ export const HomePage: React.FC = () => {
             line-height: 1.45;
           }
           .mg-home-hero-cta .button {
-            padding: 11px 22px;
+            padding: 8px 4px;
             min-height: 44px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
           }
         }
         .mg-home-hero-eyebrow {
@@ -435,18 +444,33 @@ export const HomePage: React.FC = () => {
           text-wrap: pretty;
         }
         .mg-home-hero-dots {
-          display: flex;
+          position: relative;
+          display: inline-flex;
           justify-content: center;
+          align-items: center;
           gap: 4px;
-          margin-top: 2px;
+          margin-top: 8px;
+          padding: 0 12px;
           pointer-events: auto;
         }
+        .mg-home-hero-dots::before {
+          content: "";
+          position: absolute;
+          inset: 11px 0;
+          border-radius: 999px;
+          background: rgba(8, 18, 9, 0.52);
+          backdrop-filter: blur(4px);
+          pointer-events: none;
+          z-index: 0;
+        }
         .mg-home-hero-dot {
+          position: relative;
+          z-index: 1;
           width: 44px;
           height: 44px;
           padding: 20px 8px 21px;
           border: none;
-          background: rgba(255, 255, 255, 0.35);
+          background: rgba(255, 255, 255, 0.42);
           background-clip: content-box;
           cursor: pointer;
           transition: background-color 0.3s ease, width 0.3s ease;
@@ -963,9 +987,9 @@ export const HomePage: React.FC = () => {
                 <Link
                   to={`/car/${activeHero.slug}`}
                   className="button stroke gold w200"
-                  style={{ color: '#ffffff', borderColor: '#c2a05b' }}
                 >
                   VIEW VEHICLE
+                  <span className="mg-link-arrow" aria-hidden="true">→</span>
                 </Link>
               </div>
 
@@ -1497,6 +1521,7 @@ export const HomePage: React.FC = () => {
           <div style={{ textAlign: 'center', marginTop: '12px' }}>
             <Link to="/fleet" className="button stroke gold w250">
               VIEW ALL RENTAL CARS
+              <span className="mg-link-arrow" aria-hidden="true">→</span>
             </Link>
           </div>
         </div>
@@ -1568,6 +1593,7 @@ export const HomePage: React.FC = () => {
               </p>
               <Link to="/convoy" className="button stroke gold w200">
                 READ MORE
+                <span className="mg-link-arrow" aria-hidden="true">→</span>
               </Link>
             </article>
           </div>
@@ -1620,6 +1646,7 @@ export const HomePage: React.FC = () => {
               </p>
               <Link to="/events" className="button stroke gold w200">
                 SEE PACKAGES
+                <span className="mg-link-arrow" aria-hidden="true">→</span>
               </Link>
             </article>
 
@@ -1715,6 +1742,7 @@ export const HomePage: React.FC = () => {
           <div style={{ textAlign: 'center', marginTop: '52px' }}>
             <Link to="/venues" className="button stroke gold w250">
               EXPLORE ALL PARTNERS
+              <span className="mg-link-arrow" aria-hidden="true">→</span>
             </Link>
           </div>
         </div>
