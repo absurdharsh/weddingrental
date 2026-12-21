@@ -570,11 +570,16 @@ Please change the parent <Route path="${V}"> to <Route path="${V==="/"?"*":`${V}
             z-index: 990;
             transform-origin: top center;
             transform: scaleY(0);
-            transition: transform 0.45s cubic-bezier(0.77, 0, 0.175, 1);
+            pointer-events: none;
+            visibility: hidden;
+            transition: transform 0.45s cubic-bezier(0.77, 0, 0.175, 1), visibility 0s linear 0.45s;
             overflow-y: auto;
           }
           .wcr-mb-curtain.open {
             transform: scaleY(1);
+            pointer-events: auto;
+            visibility: visible;
+            transition: transform 0.45s cubic-bezier(0.77, 0, 0.175, 1), visibility 0s linear 0s;
           }
           .wcr-mb-curtain-inner {
             min-height: 100%;

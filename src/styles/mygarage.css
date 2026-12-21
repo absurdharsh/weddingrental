@@ -829,7 +829,8 @@ button.nav-button {
     pointer-events: none;
   }
 
-  .curtain__header.active {
+  .curtain__header.active,
+  .curtain__header.open {
     transform: scaleY(1);
     pointer-events: auto;
   }
