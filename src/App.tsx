@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { Preloader } from './components/Preloader';
 import { Navigation } from './components/Navigation';
 import { SearchOverlay } from './components/SearchOverlay';
+import { SeoHead } from './components/SeoHead';
 import { HomePage } from './pages/HomePage';
 import { FleetPage } from './pages/FleetPage';
 import { CarDetailPage } from './pages/CarDetailPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 import {
   AboutPage,
   ContactPage,
@@ -45,6 +47,7 @@ const AppShell: React.FC = () => {
 
   return (
     <>
+      <SeoHead />
       <Preloader />
       <ScrollToTop />
       <Navigation
@@ -67,7 +70,7 @@ const AppShell: React.FC = () => {
         <Route path="/faq" element={<FaqPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/legal/:slug" element={<LegalPage />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </>
   );
