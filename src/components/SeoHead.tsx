@@ -46,6 +46,11 @@ function resolveRouteSeo(pathname: string): {
       const schemas: Record<string, unknown>[] = [
         buildLocalBusinessSchema(),
         buildCarSchema(car),
+        buildServiceSchema({
+          name: meta.title,
+          description: meta.description,
+          path: meta.canonicalPath,
+        }),
       ];
       if (meta.breadcrumbs) {
         schemas.push(buildBreadcrumbSchema(meta.breadcrumbs));
@@ -63,7 +68,13 @@ function resolveRouteSeo(pathname: string): {
     if (pathname === '/faq') {
       schemas.push(buildFaqSchema());
     }
-    if (pathname === '/convoy' || pathname === '/events' || pathname === '/venues') {
+    if (
+      pathname === '/convoy' ||
+      pathname === '/events' ||
+      pathname === '/venues' ||
+      pathname === '/wedding-car-rental-jamshedpur' ||
+      pathname === '/wedding-car-rental-dhanbad'
+    ) {
       schemas.push(
         buildServiceSchema({
           name: staticMeta.title,

@@ -78,11 +78,11 @@ export const ROUTE_SEO: Record<string, RouteSeoMeta> = {
     ],
   },
   '/vintage': {
-    title: 'Vintage Wedding Car Rental in Ranchi — 1934 Open-Top Tourer | WCR Ranchi',
+    title: 'Vintage Wedding Car Rental Ranchi — 1934 Open-Top Tourer | WCR Ranchi',
     description:
-      'Book our 1934 Crimson & Silver Open-Top Tourer for royal Baraat entries and pre-wedding shoots in Ranchi. Flatbed-staged with uniformed chauffeur & floral styling. ₹65,000 / 6 hrs.',
+      'Premier Vintage Wedding Car Rental Ranchi featuring our 1934 Crimson & Silver Open-Top Tourer. Flatbed-staged for royal Baraat entries, Kanke Road & Morabadi shoots with uniformed chauffeur & floral styling. ₹65,000 / 6 hrs.',
     keywords:
-      'vintage wedding car ranchi, 1934 vintage car rental ranchi, open top baraat car ranchi, royal wedding car jharkhand',
+      'vintage wedding car rental ranchi, vintage wedding car ranchi, 1934 vintage car rental ranchi, open top baraat car ranchi, classic wedding car jharkhand, royal baraat car ranchi',
     canonicalPath: '/vintage',
     breadcrumbs: [
       { name: 'Home', path: '/' },
@@ -114,11 +114,11 @@ export const ROUTE_SEO: Record<string, RouteSeoMeta> = {
     ],
   },
   '/venues': {
-    title: 'Ranchi Wedding Venues We Serve — Radisson Blu, Chanakya BNR & Kanke Road',
+    title: 'Wedding Car Rental Kanke Road Ranchi — Radisson Blu, Chanakya BNR & Morabadi Venues',
     description:
-      'Seamless porte-cochère & baraat logistics at Radisson Blu Ranchi, Chanakya BNR, Capitol Hill, Kanke Road estates & Morabadi, plus outstation weddings across Jharkhand.',
+      'Trusted wedding car rental on Kanke Road, Radisson Blu Ranchi, Chanakya BNR, Capitol Hill & Morabadi grounds. Seamless baraat staging, floral decor & outstation Jharkhand wedding coverage.',
     keywords:
-      'radisson blu ranchi wedding car, chanakya bnr wedding car, kanke road wedding car rental, jharkhand outstation wedding car',
+      'wedding car rental kanke road ranchi, radisson blu ranchi wedding car, chanakya bnr wedding car, morabadi wedding car rental, kanke road wedding car rental, jharkhand outstation wedding car',
     canonicalPath: '/venues',
     breadcrumbs: [
       { name: 'Home', path: '/' },
@@ -173,6 +173,32 @@ export const ROUTE_SEO: Record<string, RouteSeoMeta> = {
       { name: 'Contact & Booking', path: '/contact' },
     ],
   },
+  '/wedding-car-rental-jamshedpur': {
+    title: 'Wedding Car Rental in Jamshedpur — Luxury & Vintage Chauffeur Fleet | WCR Ranchi',
+    description:
+      'Chauffeur-driven Mercedes-Benz E-Class, Audi A3 Cabriolet, 1934 Vintage Open-Top Tourer, Honda Civic & Innova Crysta dispatched to Jamshedpur (Bistupur, Sakchi, Sonari, Telco) from Ranchi. Call +91 93342 24111.',
+    keywords:
+      'wedding car rental jamshedpur, luxury wedding car jamshedpur, vintage wedding car jamshedpur, mercedes wedding car jamshedpur, baraat car hire jamshedpur, jharkhand outstation wedding car',
+    canonicalPath: '/wedding-car-rental-jamshedpur',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Venues & Coverage', path: '/venues' },
+      { name: 'Jamshedpur Wedding Car Rental', path: '/wedding-car-rental-jamshedpur' },
+    ],
+  },
+  '/wedding-car-rental-dhanbad': {
+    title: 'Wedding Car Rental in Dhanbad — Luxury & Vintage Chauffeur Fleet | WCR Ranchi',
+    description:
+      'Book chauffeur-driven Mercedes-Benz E-Class, Audi A3 Cabriolet, 1934 Vintage Open-Top Tourer & executive wedding cars for Dhanbad (Bank More, Saraidhela, Hirapur, Wedlock Greens). Call +91 93342 24111.',
+    keywords:
+      'wedding car rental dhanbad, luxury wedding car dhanbad, vintage wedding car dhanbad, mercedes wedding car dhanbad, baraat car hire dhanbad, jharkhand outstation wedding car',
+    canonicalPath: '/wedding-car-rental-dhanbad',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Venues & Coverage', path: '/venues' },
+      { name: 'Dhanbad Wedding Car Rental', path: '/wedding-car-rental-dhanbad' },
+    ],
+  },
   '/legal/terms': {
     title: 'Terms & Booking Policies — Wedding Car Rental Ranchi',
     description: 'Booking deposit, overtime billing, cancellation, and chauffeur terms for Wedding Car Rental Ranchi.',
@@ -225,12 +251,38 @@ export const ROUTE_SEO: Record<string, RouteSeoMeta> = {
   },
 };
 
+const CAR_SEO_OVERRIDES: Record<
+  string,
+  Pick<RouteSeoMeta, 'title' | 'description' | 'keywords'>
+> = {
+  'audi-a3-cabriolet-red': {
+    title:
+      'Audi Cabriolet Wedding Car Rental in Ranchi — Audi A3/A5 Convertible (₹28,000) | WCR Ranchi',
+    description:
+      'Book Audi Cabriolet Wedding Car Rental in Ranchi with our Misano Red Audi A3/A5 Convertible class open-top cabriolet. 8 hrs / 80 km chauffeur-driven package with floral styling for Baraat & Patratu Valley shoots. ₹28,000. Call +91 93342 24111.',
+    keywords:
+      'audi cabriolet wedding car rental in ranchi, audi cabriolet wedding car ranchi, audi a3/a5 convertible, audi a3 convertible ranchi, audi a5 convertible wedding car ranchi, audi a3 cabriolet wedding car ranchi, open top wedding car ranchi',
+  },
+  'mercedes-e-class-white': {
+    title: 'Mercedes Wedding Car Rental Ranchi — E-Class Chauffeur Hire (₹18,000) | WCR Ranchi',
+    description:
+      'Book Mercedes Wedding Car Rental Ranchi with our Polar White Mercedes-Benz E-Class (W212). Uniformed ceremonial chauffeur, ivory floral bonnet spray & Radisson Blu / Kanke Road staging. ₹18,000 / 8 hrs. Call +91 93342 24111.',
+    keywords:
+      'mercedes wedding car rental ranchi, mercedes wedding car ranchi, mercedes e class wedding ranchi, polar white mercedes ranchi, luxury wedding car ranchi',
+  },
+};
+
 export function getCarSeo(car: CarItem): RouteSeoMeta {
   const path = `/car/${car.slug}`;
+  const override = CAR_SEO_OVERRIDES[car.slug];
   return {
-    title: `${car.name} Wedding Car Rental in Ranchi (${car.rate}) | WCR Ranchi`,
-    description: `Rent ${car.name} with chauffeur & floral styling in Ranchi for ${car.rate}. ${car.seating}, ${car.coverage}. Book now at +91 93342 24111.`,
-    keywords: `${car.name.toLowerCase()} wedding car ranchi, ${car.name.toLowerCase()} rental ranchi, wedding car hire ranchi`,
+    title: override?.title ?? `${car.name} Wedding Car Rental in Ranchi (${car.rate}) | WCR Ranchi`,
+    description:
+      override?.description ??
+      `Rent ${car.name} with chauffeur & floral styling in Ranchi for ${car.rate}. ${car.seating}, ${car.coverage}. Book now at +91 93342 24111.`,
+    keywords:
+      override?.keywords ??
+      `${car.name.toLowerCase()} wedding car ranchi, ${car.name.toLowerCase()} rental ranchi, wedding car hire ranchi`,
     canonicalPath: path,
     image: `${SITE_SEO.url}/${car.showcaseImg.replace(/^\//, '')}`,
     breadcrumbs: [

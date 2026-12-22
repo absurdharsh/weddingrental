@@ -61,6 +61,28 @@ export const NotFoundPage: React.FC = () => (
           1934 Vintage Tourer
         </Link>
         <Link
+          to="/wedding-car-rental-jamshedpur"
+          style={{
+            padding: '0.75rem 1.25rem',
+            border: '1px solid rgba(245, 239, 230, 0.35)',
+            color: '#f5efe6',
+            textDecoration: 'none',
+          }}
+        >
+          Jamshedpur Weddings
+        </Link>
+        <Link
+          to="/wedding-car-rental-dhanbad"
+          style={{
+            padding: '0.75rem 1.25rem',
+            border: '1px solid rgba(245, 239, 230, 0.35)',
+            color: '#f5efe6',
+            textDecoration: 'none',
+          }}
+        >
+          Dhanbad Weddings
+        </Link>
+        <Link
           to="/contact"
           style={{
             padding: '0.75rem 1.25rem',

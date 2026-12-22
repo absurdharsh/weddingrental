@@ -7,6 +7,7 @@ import { SeoHead } from './components/SeoHead';
 import { HomePage } from './pages/HomePage';
 import { FleetPage } from './pages/FleetPage';
 import { CarDetailPage } from './pages/CarDetailPage';
+import { CityLandingPage } from './pages/CityLandingPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import {
   AboutPage,
@@ -69,6 +70,14 @@ const AppShell: React.FC = () => {
         <Route path="/stories" element={<StoriesPage />} />
         <Route path="/faq" element={<FaqPage />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route
+          path="/wedding-car-rental-jamshedpur"
+          element={<CityLandingPage city="jamshedpur" />}
+        />
+        <Route
+          path="/wedding-car-rental-dhanbad"
+          element={<CityLandingPage city="dhanbad" />}
+        />
         <Route path="/legal/:slug" element={<LegalPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
