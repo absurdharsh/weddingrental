@@ -93,43 +93,38 @@ export const CONTACT_INFO: ContactInfo = {
 };
 
 export const MARQUE_ITEMS: MarqueItem[] = [
-  { name: 'Rolls-Royce', brandFilter: 'Rolls-Royce', subtitle: 'Ghost & 1923 Silver\u00A0Ghost' },
-  { name: 'Mercedes-Maybach', brandFilter: 'Maybach', subtitle: 'S680 First-Class\u00A0Lounge' },
-  { name: 'Bentley', brandFilter: 'Bentley', subtitle: 'Flying Spur\u00A0W12' },
-  { name: 'Range Rover', brandFilter: 'Range Rover', subtitle: 'Autobiography\u00A0LWB' },
-  { name: 'BMW', brandFilter: 'BMW', subtitle: '7 Series\u00A0Executive' },
-  { name: 'Audi', brandFilter: 'Audi', subtitle: 'A8 L\u00A0Quattro' },
-  { name: 'Cadillac', brandFilter: 'Cadillac', subtitle: '1966 Eldorado & 1956 Series\u00A062' },
-  { name: 'Ford', brandFilter: 'Ford', subtitle: '1966 Mustang\u00A0Fastback' },
-  { name: 'Chevrolet', brandFilter: 'Chevrolet', subtitle: '1968 Camaro\u00A0SS' },
-  { name: 'Volkswagen', brandFilter: 'Volkswagen', subtitle: '1967 Ivory\u00A0Beetle' },
+  { name: 'Vintage Tourer', brandFilter: 'Open-Top Tourer', subtitle: '1934 Crimson & Silver\u00A0Roadster' },
+  { name: 'Mercedes-Benz', brandFilter: 'Mercedes-Benz', subtitle: 'E-Class Polar\u00A0White' },
+  { name: 'Audi', brandFilter: 'Audi', subtitle: 'A3 Cabriolet\u00A0Misano\u00A0Red' },
+  { name: 'Honda', brandFilter: 'Honda', subtitle: 'Civic Taffeta\u00A0White' },
+  { name: 'Toyota', brandFilter: 'Toyota', subtitle: 'Innova Crysta\u00A0White' },
 ];
 
 export const STORY_REEL_FRAMES: StoryReelFrame[] = [
   {
-    src: `${BASE}showcase/rolls-royce-ghost.jpg`,
-    title: 'Royal Baraat Arrivals',
-    subtitle: 'Chanakya BNR & Kanke Road Processions',
+    src: `${BASE}showcase/vintage-open-tourer-red.jpg`,
+    title: 'Crimson Heritage Baraat',
+    subtitle: '1934 Open-Top Tourer · Chanakya BNR',
   },
   {
-    src: `${BASE}showcase/rolls-royce-silver-ghost.jpg`,
-    title: '1923 Centenary Heritage',
-    subtitle: 'Open-Canopy Tourer · Flatbed Staged',
+    src: `${BASE}showcase/mercedes-e-class-white.jpg`,
+    title: 'Polar White Executive Poise',
+    subtitle: 'Mercedes-Benz E-Class · Radisson Blu',
   },
   {
-    src: `${BASE}showcase/mercedes-maybach-s680.jpg`,
-    title: 'First-Class Vidaai Calm',
-    subtitle: 'Extended Rear Lounge · White-Glove Escort',
-  },
-  {
-    src: `${BASE}showcase/cadillac-eldorado.jpg`,
+    src: `${BASE}showcase/audi-a3-cabriolet-red.jpg`,
     title: 'Open-Sky Evening Theatre',
-    subtitle: 'Ruby-Crimson Convertible · Capitol Hill Drive',
+    subtitle: 'Misano Red A3 Cabriolet · Patratu Valley',
   },
   {
-    src: `${BASE}showcase/bentley-flying-spur.jpg`,
-    title: 'Handcrafted British Poise',
-    subtitle: 'Illuminated Flying B · Night Receptions',
+    src: `${BASE}showcase/honda-civic-white.jpg`,
+    title: 'Crisp Ceremonial Arrivals',
+    subtitle: 'Taffeta White Civic · Capitol Hill',
+  },
+  {
+    src: `${BASE}showcase/toyota-innova-crysta-white.jpg`,
+    title: 'VIP Family & Elder Comfort',
+    subtitle: 'Super White Innova Crysta · Kanke Road',
   },
 ];
 
@@ -143,7 +138,7 @@ export const VENUES_AND_PARTNERS: VenuePartner[] = [
   {
     name: 'Chanakya BNR Hotel',
     category: 'Preferred Venue',
-    description: 'Heritage driveway choreography for Rolls-Royce, Bentley, and vintage open-canopy baraats.',
+    description: 'Heritage driveway choreography for Mercedes-Benz, Audi Cabriolet, and vintage open-top baraats.',
     slug: 'chanakya-bnr-hotel',
   },
   {
@@ -197,7 +192,7 @@ export const VENUES_AND_PARTNERS: VenuePartner[] = [
   {
     name: 'Baraat Escort Fleet',
     category: 'Service Division',
-    description: 'Matched Audi, BMW, and Maybach support sedans coordinated with band and fireworks timing.',
+    description: 'Matched Mercedes-Benz, Honda Civic, and Toyota Innova Crysta support vehicles coordinated with band timing.',
     slug: 'baraat-escort-fleet',
   },
   {
@@ -210,131 +205,121 @@ export const VENUES_AND_PARTNERS: VenuePartner[] = [
 
 export const WEDDING_STORIES: WeddingStory[] = [
   {
-    id: 'story-chanakya-ghost',
+    id: 'story-chanakya-vintage',
     year: '2025',
-    title: 'Whisper-Quiet Arrival Beneath the Portico',
+    title: 'Crimson Chrome Arrival Beneath the Portico',
     venue: 'Chanakya BNR Hotel, Ranchi',
-    carName: 'Rolls-Royce Ghost',
+    carName: '1934 Crimson & Silver Open-Top Tourer',
     excerpt:
-      'Dressed in fresh ivory phalaenopsis orchids, the English White Ghost arrived 40 minutes early for Aarav and Meera’s twilight baraat.',
-    image: `${BASE}showcase/rolls-royce-ghost.jpg`,
+      'Dressed in fresh crimson roses and ivory satin, our open-top vintage roadster arrived 40 minutes early for Raghav and Ananya’s twilight baraat.',
+    image: `${BASE}showcase/vintage-open-tourer-red.jpg`,
   },
   {
-    id: 'story-patratu-autobiography',
+    id: 'story-patratu-a3',
     year: '2025',
-    title: 'Sunset Pheras Over the Patratu Ridge',
+    title: 'Open-Sky Sunset Over the Patratu Ridge',
     venue: 'Patratu Lake Resort',
-    carName: 'Range Rover Autobiography',
+    carName: 'Audi A3 Cabriolet (Misano Red)',
     excerpt:
-      'Three Range Rover and BMW escorts ascended Patratu Valley in formation, delivering the bridal party ahead of golden hour.',
-    image: `${BASE}showcase/range-rover-autobiography.jpg`,
+      'With the acoustic soft top folded down, the Misano Red A3 Cabriolet glided along Patratu Valley for golden-hour couple portraits.',
+    image: `${BASE}showcase/audi-a3-cabriolet-red.jpg`,
   },
   {
-    id: 'story-kanke-silver-ghost',
+    id: 'story-radisson-eclass',
     year: '2024',
-    title: 'A Century of Majesty on Kanke Road',
-    venue: 'Kanke Road Estates, Ranchi',
-    carName: '1923 Rolls-Royce Silver Ghost',
-    excerpt:
-      'Flatbed-staged to the estate gate with hand-polished brass lamps, our open-canopy tourer led a 350-guest royal procession.',
-    image: `${BASE}showcase/rolls-royce-silver-ghost.jpg`,
-  },
-  {
-    id: 'story-radisson-eldorado',
-    year: '2024',
-    title: 'Open-Top Fireworks at Radisson Blu',
+    title: 'Polar White Poise at Radisson Blu',
     venue: 'Radisson Blu, Ranchi',
-    carName: '1966 Cadillac Eldorado',
+    carName: 'Mercedes-Benz E-Class',
     excerpt:
-      'Wide whitewall tires and ruby-crimson lacquer gleamed beneath cold sparks as Karanveer made his standing-ovation groom entry.',
-    image: `${BASE}showcase/cadillac-eldorado.jpg`,
+      'Finished in Polar White with fresh orchid bonnet sprays, the W212 E-Class anchored a serene midnight Vidaai from the main portico.',
+    image: `${BASE}showcase/mercedes-e-class-white.jpg`,
   },
   {
-    id: 'story-dam-beetle',
+    id: 'story-capitol-civic',
     year: '2024',
-    title: 'Ivory Morning by Kanke Dam',
-    venue: 'Kanke Dam & Morabadi',
-    carName: '1967 Volkswagen Beetle',
+    title: 'Crisp Taffeta White Reception Arrival',
+    venue: 'Hotel Capitol Hill, Ranchi',
+    carName: 'Honda Civic (White)',
     excerpt:
-      'Paired with baby’s breath ribbons and a brass Just Married plate, our pearl-ivory Beetle anchored an intimate haldi and portrait session.',
-    image: `${BASE}showcase/volkswagen-beetle.jpg`,
+      'Paired with fresh mogra garlands and a uniformed ceremonial driver, our Taffeta White Civic delivered effortless Lalpur-to-Main Road poise.',
+    image: `${BASE}showcase/honda-civic-white.jpg`,
   },
   {
-    id: 'story-capitol-maybach',
-    year: '2023',
-    title: 'First-Class Serenity for a Midnight Vidaai',
-    venue: 'Hotel Capitol Hill, Ranchi',
-    carName: 'Mercedes-Maybach S680',
+    id: 'story-kanke-innova',
+    year: '2024',
+    title: 'VIP Family & Elder Comfort on Kanke Road',
+    venue: 'Kanke Road Estates, Ranchi',
+    carName: 'Toyota Innova Crysta (White)',
     excerpt:
-      'Reclining rear comfort seats and acoustic glass turned the post-ceremony drive from Capitol Hill to Bariatu into pure calm.',
-    image: `${BASE}showcase/mercedes-maybach-s680.jpg`,
+      'Captain-chair comfort and coordinated airport-to-estate shuttles kept parents and outstation elders fresh through every wedding ritual.',
+    image: `${BASE}showcase/toyota-innova-crysta-white.jpg`,
   },
 ];
 
 export const CONVOY_TIERS: ConvoyTier[] = [
   {
-    id: 'royal-baraat-trio',
-    title: 'The Royal Baraat Trio',
-    badge: 'Flagship Formation',
-    composition: 'Rolls-Royce Ghost + 2 Mercedes-Maybach / BMW 7 Series Escorts',
-    startingRate: '₹1,45,000',
-    duration: '8 hrs / 80 km',
-    highlights: [
-      'Unified ivory orchid & gold silk floral dressing',
-      'Dedicated route pilot & planner GPS tracking',
-      '30–45 minute early venue porte-cochère staging',
-      'Standby reserve sedan stationed within Ranchi',
-    ],
-    description:
-      'Our signature multi-car formation designed for grand Ranchi baraats at Chanakya BNR, Radisson Blu, and Kanke Road estates.',
-  },
-  {
-    id: 'maharaja-centenary',
-    title: 'The Maharaja Centenary Convoy',
+    id: 'crimson-heritage-convoy',
+    title: 'The Crimson Heritage & Modern Vidaai Pair',
     badge: 'Heritage + Modern AC',
-    composition: '1923 Rolls-Royce Silver Ghost + Modern Rolls-Royce Ghost + Escort Sedan',
-    startingRate: '₹1,75,000',
+    composition: '1934 Crimson & Silver Open-Top Tourer + Mercedes-Benz E-Class (AC Vidaai)',
+    startingRate: '₹1,12,000',
     duration: '6 hrs Vintage / 8 hrs Modern',
     highlights: [
       'Flatbed carrier staging directly to venue gate',
       'Turbaned concours chauffeur + mechanical attendant',
-      'Air-conditioned modern flagship ready for midnight vidaai',
-      'Paint-safe cotton-tied marigold & jasmine drapes',
+      'Air-conditioned Polar White E-Class ready for midnight vidaai',
+      'Paint-safe cotton-tied rose & jasmine drapes',
     ],
     description:
-      'Combines century-old open-canopy theatre for the baraat entry with effortless modern V12 serenity for the late-night departure.',
+      'Combines open-top 1930s roadster theatre for the baraat entry with effortless modern Mercedes-Benz serenity for the late-night departure.',
   },
   {
-    id: 'patratu-estate-convoy',
-    title: 'The Patratu Valley Estate Convoy',
-    badge: 'Destination Ready',
-    composition: 'Range Rover Autobiography + 2 BMW 7 Series Escorts',
-    startingRate: '₹1,10,000',
+    id: 'white-executive-convoy',
+    title: 'The White Executive Convoy',
+    badge: 'Flagship Formation',
+    composition: 'White Mercedes-Benz E-Class + White Honda Civic + White Toyota Innova Crysta',
+    startingRate: '₹36,000',
     duration: '8 hrs / 80 km',
     highlights: [
-      'Hill-route specialist chauffeurs familiar with Patratu hairpins',
-      'Auto-kneeling SUV entry tailored for heavy bridal attire',
-      'Synchronized highway pacing & refreshment provisioning',
-      'Custom pastel or traditional floral bonnet accents',
+      'Unified ivory orchid & jasmine floral dressing',
+      'Dedicated route pilot & planner GPS tracking',
+      '30–45 minute early venue porte-cochère staging',
+      '7-seater captain-chair comfort for elders & bridal party',
     ],
     description:
-      'Built for sprawling farmhouse weddings in Ormanjhi and sunset destination pheras along the Patratu Valley ridge.',
+      'Our signature all-white formation designed for grand Ranchi baraats at Chanakya BNR, Radisson Blu, and Kanke Road estates.',
   },
   {
-    id: 'sovereign-family-convoy',
-    title: 'The Sovereign Family Convoy',
-    badge: 'VIP Guest Suite',
-    composition: 'Mercedes-Maybach S680 + 2 Audi A8 L Family Sedans',
-    startingRate: '₹1,08,000',
+    id: 'red-carpet-convertible-duo',
+    title: 'The Red-Carpet Convertible Duo',
+    badge: 'Open-Top Cinema',
+    composition: 'Audi A3 Cabriolet (Misano Red) + Mercedes-Benz E-Class Family Escort',
+    startingRate: '₹62,000',
     duration: '8 hrs / 80 km',
     highlights: [
+      '18-second power soft top for open-air groom entries',
+      'Brushed-silver A-pillar trim & LED signature lighting',
+      'Synchronized highway pacing for Patratu Valley shoots',
       'Uniformed ceremonial chauffeurs with umbrella escort',
-      'Extended rear legroom for parents, elders & bridal party',
+    ],
+    description:
+      'Pairs open-top Misano Red convertible drama with Polar White executive family transport across Ranchi venues.',
+  },
+  {
+    id: 'royal-family-escort-trio',
+    title: 'The Royal Family Escort Trio',
+    badge: 'VIP Guest Suite',
+    composition: '3x Super White Toyota Innova Crysta 2.4 Z Synchronized Fleet',
+    startingRate: '₹39,000',
+    duration: '8 hrs / 80 km',
+    highlights: [
+      'Birsa Munda Airport tarmac-to-hotel VIP pickups',
+      'Plush 2nd-row captain chairs for elders & heavy lehengas',
       'Seamless hotel-to-venue shuttle choreography',
       'Zero-logo discreet ceremonial registration plates',
     ],
     description:
-      'Ensures the bride, groom, and immediate elders move in matched architectural poise across every ritual of the wedding day.',
+      'Ensures the bridal family and outstation guests move in matched architectural poise across every ritual of the wedding day.',
   },
 ];
 
@@ -343,11 +328,11 @@ export const EVENT_PACKAGES: EventPackage[] = [
     id: 'baraat-grand-entry',
     title: 'Grand Baraat Entry',
     idealFor: 'Groom Procession & Fireworks Arrivals',
-    recommendedCar: '1923 Rolls-Royce Silver Ghost or 1966 Cadillac Eldorado',
-    duration: '6 Hours',
-    startingRate: '₹62,000',
+    recommendedCar: '1934 Crimson & Silver Open-Top Tourer or Audi A3 Cabriolet',
+    duration: '6 – 8 Hours',
+    startingRate: '₹28,000',
     summary:
-      'Command the entire avenue with open-canopy sightlines, brass lamps, or modern flagship gravitas timed precisely with band and cold-spark cues.',
+      'Command the entire avenue with open-top sightlines, chrome grille presence, or convertible theatre timed precisely with band and cold-spark cues.',
     includes: [
       'Fresh marigold, rose, or orchid bonnet styling',
       'Ceremonial red-carpet step mat & umbrella escort',
@@ -359,14 +344,14 @@ export const EVENT_PACKAGES: EventPackage[] = [
     id: 'bridal-vidaai',
     title: 'Whisper-Quiet Vidaai',
     idealFor: 'Late-Night Bridal Departure',
-    recommendedCar: 'Rolls-Royce Ghost or Mercedes-Maybach S680',
+    recommendedCar: 'Mercedes-Benz E-Class or Honda Civic (White)',
     duration: '8 Hours',
-    startingRate: '₹55,000',
+    startingRate: '₹12,000',
     summary:
       'After hours of celebration, transition into acoustic calm, chilled rosewater hospitality, and reclining leather comfort for the journey home.',
     includes: [
       '20-minute complimentary grace period for ceremony delays',
-      'Extended rear legroom suited for heavy bridal lehengas',
+      'Wide-opening rear doors suited for heavy bridal lehengas',
       'Ambient warm cabin lighting & artesian refreshments',
       'Door-to-door uniformed white-glove chauffeur',
     ],
@@ -375,11 +360,11 @@ export const EVENT_PACKAGES: EventPackage[] = [
     id: 'pre-wedding-cinema',
     title: 'Pre-Wedding & Haldi Shoots',
     idealFor: 'Kanke Dam, Patratu Valley & Studio Reels',
-    recommendedCar: '1967 Volkswagen Beetle or 1966 Ford Mustang Fastback',
-    duration: '6 Hours',
+    recommendedCar: 'Audi A3 Cabriolet (Misano Red) or 1934 Open-Top Tourer',
+    duration: '6 – 8 Hours',
     startingRate: '₹28,000',
     summary:
-      'Curated vintage silhouettes prepared with show-wax gloss and optional unadorned finishes for cinematographers and golden-hour portraits.',
+      'Curated silhouettes prepared with show-wax gloss and optional unadorned finishes for cinematographers and golden-hour portraits.',
     includes: [
       'Custom brass "Just Married" or vintage prop plate',
       'Flexible staging stops across Kanke Dam & Morabadi',
@@ -391,9 +376,9 @@ export const EVENT_PACKAGES: EventPackage[] = [
     id: 'vip-airport-corporate',
     title: 'VIP Airport & Executive Protocol',
     idealFor: 'Dignitaries, Family Elders & Corporate Galas',
-    recommendedCar: 'Audi A8 L, BMW 7 Series or Range Rover Autobiography',
+    recommendedCar: 'Toyota Innova Crysta (White) or Mercedes-Benz E-Class',
     duration: '4 – 8 Hours',
-    startingRate: '₹32,000',
+    startingRate: '₹14,500',
     summary:
       'Discreet Birsa Munda Airport tarmac-to-hotel transfers and multi-day executive standby for destination wedding guests and corporate hosts.',
     includes: [
@@ -428,7 +413,7 @@ export const ABOUT_MILESTONES: AboutMilestone[] = [
     year: '2021',
     title: 'Modern Flagship Fleet & Outstation Desk',
     detail:
-      'Added the Rolls-Royce Ghost, Mercedes-Maybach S680, Bentley Flying Spur, and dedicated dispatch corridors to Jamshedpur, Dhanbad, and Bokaro.',
+      'Added the Mercedes-Benz E-Class, Audi A3 Cabriolet, Honda Civic, Toyota Innova Crysta, and dedicated dispatch corridors to Jamshedpur, Dhanbad, and Bokaro.',
   },
   {
     year: '2026',

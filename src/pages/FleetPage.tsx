@@ -14,16 +14,11 @@ type CategoryFilter = 'all' | 'luxury' | 'vintage';
 type SortOption = 'featured' | 'rate-asc' | 'rate-desc' | 'year-desc';
 
 const KNOWN_BRANDS = [
-  'Rolls-Royce',
-  'Mercedes-Maybach',
-  'Bentley',
-  'Range Rover',
-  'BMW',
+  'Open-Top Tourer',
+  'Mercedes-Benz',
   'Audi',
-  'Cadillac',
-  'Ford',
-  'Chevrolet',
-  'Volkswagen',
+  'Honda',
+  'Toyota',
 ] as const;
 
 export function getCarBrand(name: string): string {
@@ -842,7 +837,7 @@ export const FleetPage: React.FC<FleetPageProps> = ({ initialCategory = 'all' })
             <h3>Planning a Multi-Car Baraat Convoy?</h3>
             <p>
               {preventOrphan(
-                'Pair any flagship Rolls-Royce, Maybach, or Heritage Vintage car with coordinated Mercedes, BMW, Audi, or SUV family escort vehicles dressed in matching paint-safe florals.'
+                'Pair our Heritage Vintage Tourer, Audi A3 Cabriolet, or Mercedes-Benz E-Class with coordinated Honda Civic and Toyota Innova Crysta family escort vehicles dressed in matching paint-safe florals.'
               )}
             </p>
           </div>

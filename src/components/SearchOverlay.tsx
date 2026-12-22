@@ -10,23 +10,23 @@ export interface SearchOverlayProps {
 }
 
 const COLLECTION_LINKS = [
-  { label: 'All Wedding Cars (12)', to: '/fleet', keywords: 'fleet all cars luxury vintage collection' },
-  { label: 'Royal Luxury Fleet', to: '/fleet', keywords: 'luxury modern chauffeur sedan suv limousine' },
+  { label: 'All Wedding Cars (5)', to: '/fleet', keywords: 'fleet all cars luxury vintage collection' },
+  { label: 'Royal Luxury Fleet', to: '/fleet', keywords: 'luxury modern chauffeur sedan mpv convertible' },
   { label: 'Heritage Vintage Fleet', to: '/vintage', keywords: 'vintage classic heritage retro baraat' },
-  { label: 'Rolls-Royce', to: '/fleet?brand=Rolls-Royce', keywords: 'rolls royce ghost silver' },
-  { label: 'Mercedes-Maybach', to: '/fleet?brand=Mercedes-Maybach', keywords: 'mercedes maybach s680' },
-  { label: 'Bentley', to: '/fleet?brand=Bentley', keywords: 'bentley flying spur' },
-  { label: 'Range Rover', to: '/fleet?brand=Range Rover', keywords: 'range rover autobiography suv' },
-  { label: 'Cadillac', to: '/fleet?brand=Cadillac', keywords: 'cadillac eldorado series 62' },
+  { label: 'Vintage Tourer', to: '/fleet?brand=Open-Top%20Tourer', keywords: 'vintage open top tourer crimson red roadster' },
+  { label: 'Mercedes-Benz', to: '/fleet?brand=Mercedes-Benz', keywords: 'mercedes benz e-class white sedan' },
+  { label: 'Audi Cabriolet', to: '/fleet?brand=Audi', keywords: 'audi a3 cabriolet red convertible' },
+  { label: 'Honda Civic', to: '/fleet?brand=Honda', keywords: 'honda civic white sedan' },
+  { label: 'Toyota Innova Crysta', to: '/fleet?brand=Toyota', keywords: 'toyota innova crysta white mpv' },
   { label: 'Convoy & Decor', to: '/convoy', keywords: 'convoy decor flowers ribbon baraat escort' },
 ];
 
 const QUICK_SUGGESTIONS = [
-  'Rolls-Royce',
-  'Vintage',
-  'Maybach',
+  'Vintage Tourer',
+  'Mercedes-Benz',
+  'Audi A3',
+  'Innova Crysta',
   'Radisson Blu',
-  'Deposit',
   'Chanakya BNR',
 ];
 

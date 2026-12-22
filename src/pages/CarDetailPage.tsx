@@ -122,7 +122,9 @@ export const CarDetailPage: React.FC = () => {
     };
     pushUnique(car.showcaseImg);
     car.galleryImages.forEach(pushUnique);
-    car.realEvents.forEach((ev) => pushUnique(ev.src));
+    car.realEvents.forEach((ev) => {
+      if (ev.kind !== 'clip') pushUnique(ev.src);
+    });
     return list;
   }, [car.showcaseImg, car.galleryImages, car.realEvents]);
 
@@ -1288,7 +1290,39 @@ export const CarDetailPage: React.FC = () => {
 
           <div className="events-grid-mg">
             {car.realEvents.map((ev, idx) =>
-              ev.src ? (
+              ev.src && ev.kind === 'clip' ? (
+                <div
+                  key={ev.id}
+                  className={`event-photo-tile ${idx % 2 === 0 ? 'mg-slide-left' : 'mg-slide-right'}`}
+                >
+                  <div className="event-photo-frame">
+                    <video
+                      src={ev.src}
+                      controls
+                      playsInline
+                      muted
+                      loop
+                      preload="metadata"
+                      aria-label={`${ev.title} — ${ev.venue}`}
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover',
+                        display: 'block',
+                      }}
+                    />
+                    <span className="event-badge-overlay" style={{ pointerEvents: 'none' }}>
+                      <Film size={13} aria-hidden="true" />
+                      <span>EVENT CLIP</span>
+                    </span>
+                  </div>
+                  <div className="event-body">
+                    <p className="event-venue">{ev.venue}</p>
+                    <h3 className="event-title">{ev.title}</h3>
+                    <p className="event-caption">{preventOrphan(ev.caption)}</p>
+                  </div>
+                </div>
+              ) : ev.src ? (
                 <button
                   key={ev.id}
                   type="button"
@@ -1300,7 +1334,7 @@ export const CarDetailPage: React.FC = () => {
                     <img src={ev.src} alt={`${ev.title} — ${ev.venue}`} />
                     <span className="event-badge-overlay">
                       <Camera size={13} aria-hidden="true" />
-                      <span>{ev.kind === 'clip' ? 'EVENT CLIP' : 'REAL PHOTO'}</span>
+                      <span>REAL PHOTO</span>
                     </span>
                   </div>
                   <div className="event-body">

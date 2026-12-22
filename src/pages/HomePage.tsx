@@ -17,28 +17,34 @@ interface HeroSlide {
 
 const HERO_SLIDES: HeroSlide[] = [
   {
-    src: `${import.meta.env.BASE_URL}showcase/rolls-royce-ghost.jpg`,
-    title: 'Rolls-Royce Ghost',
-    subtitle: 'Sovereign Flagship · Chauffeur-Driven in Ranchi',
-    slug: 'rolls-royce-ghost',
+    src: `${import.meta.env.BASE_URL}showcase/vintage-open-tourer-red.jpg`,
+    title: '1934 Crimson & Silver Open-Top Tourer',
+    subtitle: 'Crimson Heritage Roadster · Chanakya BNR & Kanke Road',
+    slug: 'vintage-open-tourer-red',
   },
   {
-    src: `${import.meta.env.BASE_URL}showcase/mercedes-maybach-s680.jpg`,
-    title: 'Mercedes-Maybach S680',
-    subtitle: 'First-Class Bridal Lounge · Morabadi & Capitol Hill',
-    slug: 'mercedes-maybach-s680',
+    src: `${import.meta.env.BASE_URL}showcase/mercedes-e-class-white.jpg`,
+    title: 'Mercedes-Benz E-Class',
+    subtitle: 'Polar White W212 · Chauffeur-Driven in Ranchi',
+    slug: 'mercedes-e-class-white',
   },
   {
-    src: `${import.meta.env.BASE_URL}showcase/rolls-royce-silver-ghost.jpg`,
-    title: '1923 Rolls-Royce Silver Ghost',
-    subtitle: 'Centenary Open-Canopy Baraat Heritage',
-    slug: 'rolls-royce-silver-ghost',
+    src: `${import.meta.env.BASE_URL}showcase/audi-a3-cabriolet-red.jpg`,
+    title: 'Audi A3 Cabriolet (Misano Red)',
+    subtitle: 'Open-Top Convertible · Patratu Valley & Morabadi',
+    slug: 'audi-a3-cabriolet-red',
   },
   {
-    src: `${import.meta.env.BASE_URL}showcase/bentley-flying-spur.jpg`,
-    title: 'Bentley Flying Spur',
-    subtitle: 'British Grand Tourer · Kanke Road & Chanakya BNR',
-    slug: 'bentley-flying-spur',
+    src: `${import.meta.env.BASE_URL}showcase/honda-civic-white.jpg`,
+    title: 'Honda Civic (White)',
+    subtitle: 'Taffeta White Sunroof Sedan · Lalpur & Capitol Hill',
+    slug: 'honda-civic-white',
+  },
+  {
+    src: `${import.meta.env.BASE_URL}showcase/toyota-innova-crysta-white.jpg`,
+    title: 'Toyota Innova Crysta (White)',
+    subtitle: '7-Seater Captain Chair MPV · VIP Family Escort',
+    slug: 'toyota-innova-crysta-white',
   },
 ];
 
@@ -1133,7 +1139,7 @@ export const HomePage: React.FC = () => {
                   style={{
                     position: 'absolute',
                     inset: 0,
-                    backgroundImage: `url(${import.meta.env.BASE_URL}showcase/rolls-royce-ghost.jpg)`,
+                    backgroundImage: `url(${import.meta.env.BASE_URL}showcase/vintage-open-tourer-red.jpg)`,
                     backgroundPosition: '50%',
                     backgroundRepeat: 'no-repeat',
                     backgroundSize: 'cover',
@@ -1538,8 +1544,8 @@ export const HomePage: React.FC = () => {
             <div className="image-wrapper mg-home-split-media mg-slide-left">
               <div className="image mg-home-split-media-box">
                 <img
-                  src={`${import.meta.env.BASE_URL}showcase/mercedes-maybach-s680.jpg`}
-                  alt="Mercedes-Maybach S680 bridal convoy and floral styling in Ranchi"
+                  src={`${import.meta.env.BASE_URL}showcase/mercedes-e-class-white.jpg`}
+                  alt="Polar White Mercedes-Benz E-Class bridal convoy and floral styling in Ranchi"
                   loading="lazy"
                 />
               </div>
@@ -1570,9 +1576,9 @@ export const HomePage: React.FC = () => {
                 }}
               >
                 Orchestrate an unmistakable baraat procession with coordinated multi-car escort
-                convoys — pairing your flagship Rolls-Royce, Maybach, or Bentley with 3–4 matching
-                Fortuner, Innova Hycross, or Mercedes family vehicles timed under one{' '}
-                {'route\u00A0lead.'}
+                convoys — pairing our 1934 Crimson &amp; Silver Open-Top Tourer or Audi A3 Cabriolet
+                with matching White Mercedes-Benz E-Class, Honda Civic, and Toyota Innova Crysta
+                family vehicles timed under one {'route\u00A0lead.'}
               </p>
               <p
                 style={{
@@ -1653,8 +1659,8 @@ export const HomePage: React.FC = () => {
             <div className="image-wrapper mg-home-split-media mg-slide-right">
               <div className="image mg-home-split-media-box">
                 <img
-                  src={`${import.meta.env.BASE_URL}showcase/rolls-royce-silver-ghost.jpg`}
-                  alt="1923 Rolls-Royce Silver Ghost vintage baraat procession in Ranchi"
+                  src={`${import.meta.env.BASE_URL}showcase/vintage-open-tourer-red.jpg`}
+                  alt="1934 Crimson & Silver Open-Top Tourer vintage baraat procession in Ranchi"
                   loading="lazy"
                 />
               </div>

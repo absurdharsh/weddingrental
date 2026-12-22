@@ -60,7 +60,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'booking-deposit',
     question: 'How far in advance should I book, and what is the deposit policy?',
     answer:
-      'For peak Jharkhand lagan seasons (November–February and April–May), we recommend reserving flagship models like the Rolls-Royce Ghost or 1923 Silver Ghost 60–90 days in advance. A 30% booking deposit locks your vehicle and muhurat slot; the remaining 70% is payable 48 hours before dispatch (or on-site prior to departure for approved bookings). We accept UPI, NEFT/RTGS bank transfer, and cash.',
+      'For peak Jharkhand lagan seasons (November–February and April–May), we recommend reserving flagship models like the 1934 Crimson & Silver Open-Top Tourer or Audi A3 Cabriolet 60–90 days in advance. A 30% booking deposit locks your vehicle and muhurat slot; the remaining 70% is payable 48 hours before dispatch (or on-site prior to departure for approved bookings). We accept UPI, NEFT/RTGS bank transfer, and cash.',
   },
   {
     id: 'overtime-delays',
@@ -90,6 +90,6 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'vintage-practicalities',
     question: 'Are vintage cars practical for full-day travel and highways?',
     answer:
-      'Heritage classics like the 1923 Rolls-Royce Silver Ghost, 1956 Cadillac Series 62, and 1966 Eldorado are curated for ceremonial baraat entries, short venue transfers (up to 30–40 km locally), and pre-wedding photoshoots. Century-old open-canopy models travel at ceremonial speeds (20–35 km/h), do not have modern air-conditioning, and are staged to your venue gate via flatbed carrier. For longer routes or late-night vidaais, we recommend pairing a vintage arrival car with a modern AC flagship such as the Maybach S680 or Rolls-Royce Ghost.',
+      'Heritage classics like the 1934 Crimson & Silver Open-Top Tourer are curated for ceremonial baraat entries, short venue transfers (up to 30–40 km locally), and pre-wedding photoshoots. Open-canopy vintage models travel at ceremonial speeds (20–35 km/h), do not have modern air-conditioning, and are staged to your venue gate via flatbed carrier. For longer routes or late-night vidaais, we recommend pairing a vintage arrival car with a modern AC flagship such as the Mercedes-Benz E-Class or Audi A3 Cabriolet.',
   },
 ];

@@ -844,13 +844,13 @@ const ABOUT_MILESTONES = [
     year: '2018',
     title: 'Heritage Vintage Restoration Wing',
     detail:
-      'Introduced flatbed-staged classics including the 1923 Rolls-Royce Silver Ghost, 1956 Cadillac Series 62, and 1966 Eldorado convertible.',
+      'Introduced flatbed-staged classics led by the 1934 Crimson & Silver Open-Top Tourer for grand open-air Ranchi baraat entries.',
   },
   {
     year: '2026',
     title: '1,400+ Royal Baraats & Vidaais',
     detail:
-      'Operating Jharkhand’s most trusted fleet of 12 flagship luxury and vintage cars with dedicated standby backup protection on peak lagan dates.',
+      'Operating Jharkhand’s curated fleet of 5 signature luxury and vintage wedding cars with dedicated standby backup protection on peak lagan dates.',
   },
 ];
 
@@ -882,7 +882,7 @@ export const AboutPage: React.FC = () => {
               <p className="info-stat-label">Early Muhurat Arrival</p>
             </div>
             <div className="info-stat-card">
-              <p className="info-stat-num">12</p>
+              <p className="info-stat-num">5</p>
               <p className="info-stat-label">Luxury &amp; Vintage Icons</p>
             </div>
           </div>
@@ -893,8 +893,8 @@ export const AboutPage: React.FC = () => {
         <div className="info-container info-split">
           <div className="info-image-frame mg-slide-left">
             <img
-              src={`${import.meta.env.BASE_URL}showcase/rolls-royce-ghost.jpg`}
-              alt="Rolls-Royce Ghost flagship staged in Ranchi"
+              src={`${import.meta.env.BASE_URL}showcase/mercedes-e-class-white.jpg`}
+              alt="Polar White Mercedes-Benz E-Class flagship staged in Ranchi"
             />
           </div>
           <div className="info-split-copy mg-slide-right">
@@ -938,7 +938,7 @@ export const AboutPage: React.FC = () => {
               <h3>Modern Luxury Livery</h3>
               <p className="info-copy info-prose" style={{ margin: 0 }}>
                 {preventOrphan(
-                  'Chauffeurs assigned to the Rolls-Royce Ghost, Maybach S680, Bentley, Range Rover, BMW 7 Series, and Audi A8 L arrive in tailored dark suits, crisp white shirts, and white gloves for door & umbrella protocol.'
+                  'Chauffeurs assigned to the Mercedes-Benz E-Class, Audi A3 Cabriolet, Honda Civic, and Toyota Innova Crysta arrive in tailored dark suits, crisp white shirts, and white gloves for door & umbrella protocol.'
                 )}
               </p>
             </article>
@@ -948,7 +948,7 @@ export const AboutPage: React.FC = () => {
               <h3>Vintage Concours Attire</h3>
               <p className="info-copy info-prose" style={{ margin: 0 }}>
                 {preventOrphan(
-                  'Heritage models including the 1923 Rolls-Royce Silver Ghost are piloted by concours chauffeurs in classic ceremonial attire or traditional turbaned livery on request, paired with a mechanical attendant.'
+                  'Heritage models including the 1934 Crimson & Silver Open-Top Tourer are piloted by concours chauffeurs in classic ceremonial attire or traditional turbaned livery on request, paired with a mechanical attendant.'
                 )}
               </p>
             </article>
@@ -997,10 +997,10 @@ export const AboutPage: React.FC = () => {
 
 const CONVOY_TIERS = [
   {
-    name: 'THE ROYAL BARAAT TRIO',
-    tier: 'FLAGSHIP + 2 LUXURY ESCORTS',
-    rate: 145000,
-    composition: 'Rolls-Royce Ghost lead + 2 Mercedes-Maybach / BMW 7 Series escorts',
+    name: 'THE WHITE EXECUTIVE CONVOY',
+    tier: 'FLAGSHIP + 2 FAMILY ESCORTS',
+    rate: 36000,
+    composition: 'White Mercedes-Benz E-Class lead + White Honda Civic & Toyota Innova Crysta escorts',
     highlights: [
       'Matching ivory phalaenopsis orchid & silk ribbon styling',
       'Dedicated route pilot & 30–45 min early venue staging',
@@ -1008,34 +1008,34 @@ const CONVOY_TIERS = [
     ],
   },
   {
-    name: 'GROOM + FAMILY CONVOY',
-    tier: '4-TO-5 VEHICLE PROCESSION',
-    rate: 108000,
-    composition: 'Mercedes-Maybach S680 bridal lead + 2 Audi A8 L family sedans + optional SUVs',
+    name: 'ROYAL FAMILY ESCORT TRIO',
+    tier: 'VIP GUEST & ELDER SUITE',
+    rate: 39000,
+    composition: '3x Super White Toyota Innova Crysta 2.4 Z synchronized family & airport fleet',
     highlights: [
-      'Coordinated colour-matched garlands across every vehicle',
-      'Chauffeurs connected via live dispatch radio & GPS share',
+      'Coordinated colour-matched jasmine garlands across every vehicle',
+      'Plush 2nd-row captain chairs for parents, elders & heavy bridal attire',
       'Flexible extra-hour standby buffer for late-night vidaais',
     ],
   },
   {
-    name: 'MAHARAJA CENTENARY COMBO',
+    name: 'CRIMSON HERITAGE & AC VIDAAI',
     tier: 'HERITAGE BARAAT + AC VIDAAI',
-    rate: 175000,
-    composition: '1923 Rolls-Royce Silver Ghost + Rolls-Royce Ghost (AC) + 1 escort sedan',
+    rate: 112000,
+    composition: '1934 Crimson & Silver Open-Top Tourer + White Mercedes-Benz E-Class (AC)',
     highlights: [
-      'Open-canopy vintage drama for the evening baraat procession',
-      'Whisper-quiet air-conditioned flagship waiting for late-night vidaai',
+      'Open-top 1930s roadster drama for the evening baraat procession',
+      'Whisper-quiet air-conditioned E-Class waiting for late-night vidaai',
       'Flatbed staging & dedicated mechanical attendant included locally',
     ],
   },
   {
-    name: 'CLASSIC MUSCLE & FAMILY',
-    tier: 'SANGEET & RECEPTION LINEUP',
-    rate: 82000,
-    composition: '1966 Ford Mustang Fastback + 1968 Chevrolet Camaro SS (or Range Rover escort)',
+    name: 'RED-CARPET CONVERTIBLE DUO',
+    tier: 'OPEN-TOP CINEMA & FAMILY',
+    rate: 62000,
+    composition: 'Audi A3 Cabriolet (Misano Red) + White Mercedes-Benz E-Class family escort',
     highlights: [
-      'Unmistakable dual V8 soundtrack for groom-and-brothers entry',
+      '18-second power soft top for open-air groom & couple portraits',
       'Show-wax ceramic detailing ahead of evening venue spotlights',
       'Optional minimal unadorned finish for cinematic wedding films',
     ],
@@ -1160,31 +1160,31 @@ export const ConvoyPage: React.FC = () => {
 const EVENT_PACKAGES = [
   {
     title: 'BARAAT ARRIVAL',
-    subtitle: '4–6 HRS · OPEN-CANOPY & FLAGSHIPS',
+    subtitle: '6–8 HRS · OPEN-TOP & CONVERTIBLE',
     description:
-      'Staged 30–45 minutes before the band starts. Ideal for the 1923 Rolls-Royce Silver Ghost, 1966 Cadillac Eldorado, or Rolls-Royce Ghost with route-pilot pacing.',
-    recommended: 'Silver Ghost · Eldorado · Ghost',
+      'Staged 30–45 minutes before the band starts. Ideal for the 1934 Crimson & Silver Open-Top Tourer or Misano Red Audi A3 Cabriolet with route-pilot pacing.',
+    recommended: '1934 Open-Top Tourer · Audi A3 Cabriolet',
   },
   {
     title: 'VIDAAI & DEPARTURE',
-    subtitle: '6–8 HRS · ACOUSTIC COMFORT',
+    subtitle: '8 HRS · ACOUSTIC COMFORT',
     description:
-      'Extended rear legroom and whisper-quiet air conditioning for emotional late-night departures, tailored to heavy bridal lehengas and calm highway drives.',
-    recommended: 'Maybach S680 · Bentley · A8 L',
+      'Plush leather seating and whisper-quiet air conditioning for emotional late-night departures, tailored to heavy bridal lehengas and calm highway drives.',
+    recommended: 'Mercedes-Benz E-Class · Honda Civic',
   },
   {
     title: 'GRAND RECEPTION',
     subtitle: '8 HRS / 80 KM · PORTICO PROTOCOL',
     description:
       'Chandelier-ready metallic finishes, white-glove umbrella escort, and coordinated family arrival timing at Chanakya BNR, Radisson Blu, and Capitol Hill.',
-    recommended: 'BMW 7 Series · Maybach · Ghost',
+    recommended: 'Mercedes-Benz E-Class · Toyota Innova Crysta',
   },
   {
     title: 'PRE-WEDDING SHOOTS',
     subtitle: 'HALF-DAY & GOLDEN HOUR',
     description:
-      'Curated vintage and luxury silhouettes staged at Kanke Dam, Patratu Valley hairpins, and heritage estates with custom "Just Married" brass plates.',
-    recommended: '1967 Beetle · Mustang · Range Rover',
+      'Curated vintage and convertible silhouettes staged at Kanke Dam, Patratu Valley hairpins, and heritage estates with custom "Just Married" brass plates.',
+    recommended: 'Audi A3 Cabriolet · 1934 Open-Top Tourer',
   },
 ];
 
@@ -1260,8 +1260,8 @@ export const EventsPage: React.FC = () => {
 
           <div className="info-image-frame mg-slide-right">
             <img
-              src={`${import.meta.env.BASE_URL}showcase/range-rover-autobiography.jpg`}
-              alt="Range Rover Autobiography staged for destination Jharkhand wedding"
+              src={`${import.meta.env.BASE_URL}showcase/toyota-innova-crysta-white.jpg`}
+              alt="White Toyota Innova Crysta staged for destination Jharkhand wedding"
             />
           </div>
         </div>

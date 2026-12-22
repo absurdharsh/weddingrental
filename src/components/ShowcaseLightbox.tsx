@@ -21,7 +21,7 @@ export const ShowcaseLightbox: React.FC<ShowcaseLightboxProps> = ({
   const [progress, setProgress] = useState(0);
 
   const safeImages =
-    images.length > 0 ? images : [`${import.meta.env.BASE_URL}showcase/rolls-royce-ghost.jpg`];
+    images.length > 0 ? images : [`${import.meta.env.BASE_URL}showcase/vintage-open-tourer-red.jpg`];
 
   useEffect(() => {
     if (isOpen) {
