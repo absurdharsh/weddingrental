@@ -6,6 +6,17 @@ export default defineConfig(({ mode }) => {
   return {
     base: env.VERCEL ? '/' : '/weddingrental/',
     plugins: [react()],
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks: {
+            'vendor-react': ['react', 'react-dom', 'react-router-dom'],
+            'vendor-motion': ['gsap', '@gsap/react', 'lenis'],
+            'vendor-three': ['three'],
+          },
+        },
+      },
+    },
     server: {
       port: 5173,
       host: true,

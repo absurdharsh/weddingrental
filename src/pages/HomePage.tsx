@@ -973,6 +973,8 @@ export const HomePage: React.FC = () => {
               alt={`${slide.title} — ${slide.subtitle}`}
               className={idx === heroIndex && !reducedMotion ? 'animate-kb' : ''}
               loading={idx === 0 ? 'eager' : 'lazy'}
+              fetchPriority={idx === 0 ? 'high' : 'low'}
+              decoding="async"
             />
           </div>
         ))}

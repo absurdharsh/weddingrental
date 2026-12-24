@@ -38,6 +38,7 @@ export const CarCard: React.FC<CarCardProps> = ({ car, className = '' }) => {
             src={car.showcaseImg}
             alt={`${car.name} — chauffeur-driven wedding car in Ranchi`}
             loading="lazy"
+            decoding="async"
             style={{
               position: 'absolute',
               inset: 0,
