@@ -92,4 +92,16 @@ export const FAQ_ITEMS: FaqItem[] = [
     answer:
       'Heritage classics like the 1934 Crimson & Silver Open-Top Tourer are curated for ceremonial baraat entries, short venue transfers (up to 30–40 km locally), and pre-wedding photoshoots. Open-canopy vintage models travel at ceremonial speeds (20–35 km/h), do not have modern air-conditioning, and are staged to your venue gate via flatbed carrier. For longer routes or late-night vidaais, we recommend pairing a vintage arrival car with a modern AC flagship such as the Mercedes-Benz E-Class or Audi A3 Cabriolet.',
   },
+  {
+    id: 'dulha-shadi-car-booking',
+    question: 'Do you offer Dulha car booking, Baraat gaadi, and wedding car decoration in Ranchi?',
+    answer:
+      'Yes — every Shadi car booking and Dulha car / Baraat gaadi reservation in Ranchi includes a uniformed chauffeur, 30–45 minute pre-muhurat staging, and fresh floral bonnet and door-handle car decoration tailored to your wedding palette. We serve Kanke Road, Morabadi, Radisson Blu, Chanakya BNR, and outstation weddings across Jamshedpur, Dhanbad, Bokaro, and Deoghar.',
+  },
+  {
+    id: 'on-request-marquees',
+    question: 'Can you arrange BMW, Toyota Fortuner, or Rolls-Royce wedding cars on request?',
+    answer:
+      'Our core owned fleet in Ranchi features the Mercedes-Benz E-Class, Audi A3 Cabriolet, 1934 Open-Top Vintage Tourer, Honda Civic, and Toyota Innova Crysta. On advance notice (3–4 weeks prior to your lagan date), our concierge can also coordinate vetted partner BMW sedans, Toyota Fortuner SUVs, or ultra-luxury Rolls-Royce Dulha cars for Ranchi and Jharkhand ceremonies.',
+  },
 ];

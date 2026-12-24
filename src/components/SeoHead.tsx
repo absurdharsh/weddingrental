@@ -73,7 +73,9 @@ function resolveRouteSeo(pathname: string): {
       pathname === '/events' ||
       pathname === '/venues' ||
       pathname === '/wedding-car-rental-jamshedpur' ||
-      pathname === '/wedding-car-rental-dhanbad'
+      pathname === '/wedding-car-rental-dhanbad' ||
+      pathname === '/wedding-car-rental-bokaro' ||
+      pathname === '/wedding-car-rental-deoghar'
     ) {
       schemas.push(
         buildServiceSchema({

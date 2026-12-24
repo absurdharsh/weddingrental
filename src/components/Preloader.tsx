@@ -7,35 +7,46 @@ export interface PreloaderProps {
 const LOGO_STACKED = `${import.meta.env.BASE_URL}logo/wcr-ranchi-heritage-atelier-stacked-burgundy.svg`;
 
 export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
-  const [phase, setPhase] = useState<'visible' | 'leaving' | 'done'>('visible');
+  const alreadyShown =
+    typeof window !== 'undefined' && window.sessionStorage.getItem('wcr_preloaded') === '1';
+  const [phase, setPhase] = useState<'visible' | 'leaving' | 'done'>(
+    alreadyShown ? 'done' : 'visible',
+  );
 
   useEffect(() => {
+    if (alreadyShown) {
+      onComplete?.();
+      return;
+    }
+
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (prefersReducedMotion) {
       const t = window.setTimeout(() => {
+        window.sessionStorage.setItem('wcr_preloaded', '1');
         setPhase('done');
         onComplete?.();
-      }, 150);
+      }, 100);
       return () => window.clearTimeout(t);
     }
 
     const leaveTimer = window.setTimeout(() => {
       setPhase('leaving');
-    }, 550);
+    }, 280);
 
     const doneTimer = window.setTimeout(() => {
+      window.sessionStorage.setItem('wcr_preloaded', '1');
       setPhase('done');
       onComplete?.();
-    }, 1200);
+    }, 620);
 
     return () => {
       window.clearTimeout(leaveTimer);
       window.clearTimeout(doneTimer);
     };
-  }, [onComplete]);
+  }, [alreadyShown, onComplete]);
 
   if (phase === 'done') return null;
 

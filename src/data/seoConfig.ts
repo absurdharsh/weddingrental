@@ -57,11 +57,11 @@ export function canonicalUrl(path: string): string {
 
 export const ROUTE_SEO: Record<string, RouteSeoMeta> = {
   '/': {
-    title: 'Wedding Car Rental Ranchi — Luxury & Vintage Chauffeur Fleet (From ₹12,000)',
+    title: 'Wedding Car Rental Ranchi — Luxury, Vintage & Dulha Car Fleet (From ₹12,000)',
     description:
-      'Chauffeur-driven luxury & 1934 vintage wedding cars in Ranchi since 2002. Mercedes-Benz E-Class, Audi A3 Cabriolet, Honda Civic & Innova Crysta for Baraat & Vidaai. Call +91 93342 24111.',
+      'Chauffeur-driven luxury, 1934 vintage & Dulha wedding cars in Ranchi since 2002. Shadi car booking & Baraat gaadi with floral decoration: Mercedes E-Class, Audi A3 Cabriolet, Honda Civic & Innova Crysta. Call +91 93342 24111.',
     keywords:
-      'wedding car rental ranchi, luxury wedding car ranchi, vintage car rental ranchi, baraat car hire ranchi, mercedes wedding car ranchi, audi cabriolet wedding ranchi',
+      'wedding car rental ranchi, luxury wedding car ranchi, vintage car rental ranchi, dulha car booking near me, shadi car booking, baraat gaadi, car decoration for wedding, mercedes wedding car ranchi, audi cabriolet wedding ranchi',
     canonicalPath: '/',
     breadcrumbs: [{ name: 'Home', path: '/' }],
   },
@@ -178,7 +178,7 @@ export const ROUTE_SEO: Record<string, RouteSeoMeta> = {
     description:
       'Chauffeur-driven Mercedes-Benz E-Class, Audi A3 Cabriolet, 1934 Vintage Open-Top Tourer, Honda Civic & Innova Crysta dispatched to Jamshedpur (Bistupur, Sakchi, Sonari, Telco) from Ranchi. Call +91 93342 24111.',
     keywords:
-      'wedding car rental jamshedpur, luxury wedding car jamshedpur, vintage wedding car jamshedpur, mercedes wedding car jamshedpur, baraat car hire jamshedpur, jharkhand outstation wedding car',
+      'wedding car rental jamshedpur, luxury car rental in jamshedpur, car rental jamshedpur, luxury wedding car jamshedpur, vintage wedding car jamshedpur, mercedes wedding car jamshedpur, baraat car hire jamshedpur, jharkhand outstation wedding car',
     canonicalPath: '/wedding-car-rental-jamshedpur',
     breadcrumbs: [
       { name: 'Home', path: '/' },
@@ -191,12 +191,38 @@ export const ROUTE_SEO: Record<string, RouteSeoMeta> = {
     description:
       'Book chauffeur-driven Mercedes-Benz E-Class, Audi A3 Cabriolet, 1934 Vintage Open-Top Tourer & executive wedding cars for Dhanbad (Bank More, Saraidhela, Hirapur, Wedlock Greens). Call +91 93342 24111.',
     keywords:
-      'wedding car rental dhanbad, luxury wedding car dhanbad, vintage wedding car dhanbad, mercedes wedding car dhanbad, baraat car hire dhanbad, jharkhand outstation wedding car',
+      'wedding car rental dhanbad, car rental dhanbad, dhanbad car rental, car rental in dhanbad, luxury wedding car dhanbad, vintage wedding car dhanbad, baraat car hire dhanbad',
     canonicalPath: '/wedding-car-rental-dhanbad',
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'Venues & Coverage', path: '/venues' },
       { name: 'Dhanbad Wedding Car Rental', path: '/wedding-car-rental-dhanbad' },
+    ],
+  },
+  '/wedding-car-rental-bokaro': {
+    title: 'Wedding Car Rental in Bokaro — Luxury, Dulha & Vintage Fleet | WCR Ranchi',
+    description:
+      'Chauffeur-driven luxury & vintage wedding cars for Bokaro Steel City & Chas (Sector 4, City Centre, Hans Regency). Mercedes E-Class, Audi Cabriolet & Innova Crysta with floral decor. Call +91 93342 24111.',
+    keywords:
+      'wedding car rental bokaro, bokaro car rental, car booking bokaro, car rental in bokaro, luxury wedding car bokaro, baraat car hire bokaro',
+    canonicalPath: '/wedding-car-rental-bokaro',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Venues & Coverage', path: '/venues' },
+      { name: 'Bokaro Wedding Car Rental', path: '/wedding-car-rental-bokaro' },
+    ],
+  },
+  '/wedding-car-rental-deoghar': {
+    title: 'Wedding Car Rental in Deoghar — Luxury & Vintage Chauffeur Fleet | WCR Ranchi',
+    description:
+      'Reserve chauffeur-driven Mercedes-Benz E-Class, Audi A3 Cabriolet, 1934 Vintage Open-Top Tourer & executive cars for Deoghar & Jasidih weddings. Call +91 93342 24111.',
+    keywords:
+      'wedding car rental deoghar, deoghar car rental, car booking deoghar, car rental in deoghar jharkhand, luxury wedding car deoghar',
+    canonicalPath: '/wedding-car-rental-deoghar',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Venues & Coverage', path: '/venues' },
+      { name: 'Deoghar Wedding Car Rental', path: '/wedding-car-rental-deoghar' },
     ],
   },
   '/legal/terms': {
@@ -381,6 +407,16 @@ export function buildServiceSchema(params: {
 }
 
 export function buildCarSchema(car: CarItem) {
+  const reviewCount = car.reviews.length;
+  const avgRating =
+    reviewCount > 0
+      ? Number(
+          (
+            car.reviews.reduce((sum, item) => sum + item.rating, 0) / reviewCount
+          ).toFixed(1),
+        )
+      : 5;
+
   return {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -403,6 +439,31 @@ export function buildCarSchema(car: CarItem) {
         name: 'Ranchi',
       },
     },
+    ...(reviewCount > 0
+      ? {
+          aggregateRating: {
+            '@type': 'AggregateRating',
+            ratingValue: avgRating,
+            reviewCount,
+            bestRating: 5,
+            worstRating: 1,
+          },
+          review: car.reviews.map((item) => ({
+            '@type': 'Review',
+            reviewBody: item.quote,
+            author: {
+              '@type': 'Person',
+              name: item.author.split('·')[0].trim(),
+            },
+            reviewRating: {
+              '@type': 'Rating',
+              ratingValue: item.rating,
+              bestRating: 5,
+              worstRating: 1,
+            },
+          })),
+        }
+      : {}),
   };
 }
 

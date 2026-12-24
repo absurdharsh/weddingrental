@@ -8,7 +8,7 @@ import { CarCard } from '../components/CarCard';
 import { ContactBand } from '../components/ContactBand';
 import { Footer } from '../components/Footer';
 
-export type OutstationCityKey = 'jamshedpur' | 'dhanbad';
+export type OutstationCityKey = 'jamshedpur' | 'dhanbad' | 'bokaro' | 'deoghar';
 
 export interface CityLandingPageProps {
   city: OutstationCityKey;
@@ -78,6 +78,56 @@ const CITY_CONFIGS: Record<OutstationCityKey, CityConfig> = {
     ],
     siblingPath: '/wedding-car-rental-jamshedpur',
     siblingLabel: 'Explore Jamshedpur Wedding Cars',
+  },
+  bokaro: {
+    name: 'Bokaro',
+    eyebrow: 'OUTSTATION JHARKHAND DISPATCH · RANCHI TO BOKARO STEEL CITY',
+    title: 'WEDDING CAR RENTAL IN BOKARO',
+    lead: 'Chauffeur-driven luxury and 1934 heritage vintage wedding cars dispatched from Ranchi to Bokaro Steel City & Chas. Reserve Mercedes-Benz E-Class, Audi A3 Cabriolet, Honda Civic, or Innova Crysta with floral decor.',
+    distanceNote: 'Approx. 115 km via NH-23 / NH-320 (2.5–3 hrs highway transit)',
+    venuesHeading: 'BOKARO VENUES & SECTORS WE SERVE',
+    venuesSub: 'SECTOR 4 · CITY CENTRE · CHAS · CO-OPERATIVE COLONY · BOKARO CLUB',
+    venues: [
+      'Hans Regency, City Centre',
+      'Hotel Classic & Bokaro Club',
+      'Sterling City Centre & Sector 4 Estates',
+      'Chas & Telidih Banquet Halls',
+      'Co-operative Colony & Sector 1–12 Grounds',
+      'Chira Chas Wedding Lawns',
+    ],
+    logisticsPoints: [
+      'Upfront Bokaro outstation tariff with transparent highway per-km, NHAI toll, and chauffeur allowance.',
+      'Arrives 30–45 minutes before your muhurat; 1934 Open-Top Vintage Tourer travels strictly via flatbed carrier.',
+      'Includes fresh floral bonnet decoration and paint-safe satin ribbon styling for Dulha & Vidaai.',
+      'Standby luxury backup assurance from our Kanke Road, Ranchi fleet hub.',
+    ],
+    siblingPath: '/wedding-car-rental-deoghar',
+    siblingLabel: 'Explore Deoghar Wedding Cars',
+  },
+  deoghar: {
+    name: 'Deoghar',
+    eyebrow: 'OUTSTATION JHARKHAND DISPATCH · RANCHI TO DEOGHAR',
+    title: 'WEDDING CAR RENTAL IN DEOGHAR',
+    lead: 'Book chauffeur-driven luxury sedans, convertibles, and 1934 vintage wedding cars for Deoghar & Jasidih weddings, Baraat processions, and resort receptions across Santhal Pargana.',
+    distanceNote: 'Approx. 255 km via NH-33 / NH-114A (5.5–6 hrs highway transit)',
+    venuesHeading: 'DEOGHAR VENUES & CORRIDORS WE SERVE',
+    venuesSub: 'CASTER TOWN · JASIDIH · BABA BAIDYANATH ROAD · KUNDAN',
+    venues: [
+      'Maihar Garden Resort, Deoghar',
+      'Hotel Yashoda International & Amrapali Clarks Inn',
+      'Jasidih & Caster Town Banquet Estates',
+      'Baba Baidyanath Temple Corridor Venues',
+      'Circular Road & Williams Town Lawns',
+      'Madhupur & Dumka Highway Resorts',
+    ],
+    logisticsPoints: [
+      'Clear multi-day / overnight Deoghar wedding package quoted upfront with highway km and tolls.',
+      'Dedicated flatbed transport for the 1934 Crimson & Silver Open-Top Tourer to your Deoghar venue.',
+      'Uniformed ceremonial chauffeurs experienced in long-route Jharkhand wedding dispatches.',
+      'Fresh floral bonnet decor & VIP family escort Innova Crysta / Honda Civic convoy options.',
+    ],
+    siblingPath: '/wedding-car-rental-bokaro',
+    siblingLabel: 'Explore Bokaro Wedding Cars',
   },
 };
 

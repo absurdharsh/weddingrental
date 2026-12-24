@@ -1,4 +1,31 @@
 {
+  "redirects": [
+    {
+      "source": "/luxury-car-rental-jamshedpur",
+      "destination": "/wedding-car-rental-jamshedpur",
+      "permanent": true
+    },
+    {
+      "source": "/luxury-car-rental-dhanbad",
+      "destination": "/wedding-car-rental-dhanbad",
+      "permanent": true
+    },
+    {
+      "source": "/luxury-car-rental-bokaro",
+      "destination": "/wedding-car-rental-bokaro",
+      "permanent": true
+    },
+    {
+      "source": "/luxury-car-rental-deoghar",
+      "destination": "/wedding-car-rental-deoghar",
+      "permanent": true
+    },
+    {
+      "source": "/luxury-car-rental-:city",
+      "destination": "/venues",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     { "source": "/(.*)", "destination": "/index.html" }
   ]

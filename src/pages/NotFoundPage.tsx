@@ -83,6 +83,28 @@ export const NotFoundPage: React.FC = () => (
           Dhanbad Weddings
         </Link>
         <Link
+          to="/wedding-car-rental-bokaro"
+          style={{
+            padding: '0.75rem 1.25rem',
+            border: '1px solid rgba(245, 239, 230, 0.35)',
+            color: '#f5efe6',
+            textDecoration: 'none',
+          }}
+        >
+          Bokaro Weddings
+        </Link>
+        <Link
+          to="/wedding-car-rental-deoghar"
+          style={{
+            padding: '0.75rem 1.25rem',
+            border: '1px solid rgba(245, 239, 230, 0.35)',
+            color: '#f5efe6',
+            textDecoration: 'none',
+          }}
+        >
+          Deoghar Weddings
+        </Link>
+        <Link
           to="/contact"
           style={{
             padding: '0.75rem 1.25rem',
