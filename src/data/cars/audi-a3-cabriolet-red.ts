@@ -73,7 +73,7 @@ export const audiA3CabrioletRed: CarItem = {
       title: 'Open-Top Baraat Staging',
       venue: 'Chanakya BNR, Ranchi',
       kind: 'photo',
-      src: `${import.meta.env.BASE_URL}showcase/audi-a3-cabriolet-red.jpg`,
+      src: `${import.meta.env.BASE_URL}showcase/audi-a3-cabriolet-red.webp`,
       caption: 'Misano Red Audi A3 Cabriolet staged top-down with brushed-silver A-pillar trim gleaming in afternoon light.',
     },
     {
@@ -81,7 +81,7 @@ export const audiA3CabrioletRed: CarItem = {
       title: 'Patratu Valley Sunset Drive',
       venue: 'Patratu Valley, Ranchi',
       kind: 'photo',
-      src: `${import.meta.env.BASE_URL}showcase/audi-a3-cabriolet-red-2.jpg`,
+      src: `${import.meta.env.BASE_URL}showcase/audi-a3-cabriolet-red-2.webp`,
       caption: 'Rear three-quarter angle along the hill ascent with wind deflector deployed.',
     },
     {
@@ -93,11 +93,11 @@ export const audiA3CabrioletRed: CarItem = {
       caption: 'Short convertible arrival reel showcasing crimson bodywork and open-top silhouette.',
     },
   ],
-  carPng: `${import.meta.env.BASE_URL}cars/audi-a3-cabriolet-red.jpg`,
-  showcaseImg: `${import.meta.env.BASE_URL}showcase/audi-a3-cabriolet-red.jpg`,
+  carPng: `${import.meta.env.BASE_URL}cars/audi-a3-cabriolet-red.webp`,
+  showcaseImg: `${import.meta.env.BASE_URL}showcase/audi-a3-cabriolet-red.webp`,
   galleryImages: [
-    `${import.meta.env.BASE_URL}showcase/audi-a3-cabriolet-red.jpg`,
-    `${import.meta.env.BASE_URL}showcase/audi-a3-cabriolet-red-2.jpg`,
-    `${import.meta.env.BASE_URL}showcase/audi-a3-cabriolet-red-3.jpg`,
+    `${import.meta.env.BASE_URL}showcase/audi-a3-cabriolet-red.webp`,
+    `${import.meta.env.BASE_URL}showcase/audi-a3-cabriolet-red-2.webp`,
+    `${import.meta.env.BASE_URL}showcase/audi-a3-cabriolet-red-3.webp`,
   ],
 };

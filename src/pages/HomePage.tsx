@@ -17,31 +17,31 @@ interface HeroSlide {
 
 const HERO_SLIDES: HeroSlide[] = [
   {
-    src: `${import.meta.env.BASE_URL}showcase/vintage-open-tourer-red.jpg`,
+    src: `${import.meta.env.BASE_URL}showcase/vintage-open-tourer-red.webp`,
     title: '1934 Crimson & Silver Open-Top Tourer',
     subtitle: 'Crimson Heritage Roadster · Chanakya BNR & Kanke Road',
     slug: 'vintage-open-tourer-red',
   },
   {
-    src: `${import.meta.env.BASE_URL}showcase/mercedes-e-class-white.jpg`,
+    src: `${import.meta.env.BASE_URL}showcase/mercedes-e-class-white.webp`,
     title: 'Mercedes-Benz E-Class',
     subtitle: 'Polar White W212 · Chauffeur-Driven in Ranchi',
     slug: 'mercedes-e-class-white',
   },
   {
-    src: `${import.meta.env.BASE_URL}showcase/audi-a3-cabriolet-red.jpg`,
+    src: `${import.meta.env.BASE_URL}showcase/audi-a3-cabriolet-red.webp`,
     title: 'Audi A3 Cabriolet (Misano Red)',
     subtitle: 'Open-Top Convertible · Patratu Valley & Morabadi',
     slug: 'audi-a3-cabriolet-red',
   },
   {
-    src: `${import.meta.env.BASE_URL}showcase/honda-civic-white.jpg`,
+    src: `${import.meta.env.BASE_URL}showcase/honda-civic-white.webp`,
     title: 'Honda Civic (White)',
     subtitle: 'Taffeta White Sunroof Sedan · Lalpur & Capitol Hill',
     slug: 'honda-civic-white',
   },
   {
-    src: `${import.meta.env.BASE_URL}showcase/toyota-innova-crysta-white.jpg`,
+    src: `${import.meta.env.BASE_URL}showcase/toyota-innova-crysta-white.webp`,
     title: 'Toyota Innova Crysta (White)',
     subtitle: '7-Seater Captain Chair MPV · VIP Family Escort',
     slug: 'toyota-innova-crysta-white',
@@ -1141,7 +1141,7 @@ export const HomePage: React.FC = () => {
                   style={{
                     position: 'absolute',
                     inset: 0,
-                    backgroundImage: `url(${import.meta.env.BASE_URL}showcase/vintage-open-tourer-red.jpg)`,
+                    backgroundImage: `url(${import.meta.env.BASE_URL}showcase/vintage-open-tourer-red.webp)`,
                     backgroundPosition: '50%',
                     backgroundRepeat: 'no-repeat',
                     backgroundSize: 'cover',
@@ -1546,7 +1546,7 @@ export const HomePage: React.FC = () => {
             <div className="image-wrapper mg-home-split-media mg-slide-left">
               <div className="image mg-home-split-media-box">
                 <img
-                  src={`${import.meta.env.BASE_URL}showcase/mercedes-e-class-white.jpg`}
+                  src={`${import.meta.env.BASE_URL}showcase/mercedes-e-class-white.webp`}
                   alt="Polar White Mercedes-Benz E-Class bridal convoy and floral styling in Ranchi"
                   loading="lazy"
                 />
@@ -1661,7 +1661,7 @@ export const HomePage: React.FC = () => {
             <div className="image-wrapper mg-home-split-media mg-slide-right">
               <div className="image mg-home-split-media-box">
                 <img
-                  src={`${import.meta.env.BASE_URL}showcase/vintage-open-tourer-red.jpg`}
+                  src={`${import.meta.env.BASE_URL}showcase/vintage-open-tourer-red.webp`}
                   alt="1934 Crimson & Silver Open-Top Tourer vintage baraat procession in Ranchi"
                   loading="lazy"
                 />

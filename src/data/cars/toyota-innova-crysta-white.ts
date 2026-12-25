@@ -75,7 +75,7 @@ export const toyotaInnovaCrystaWhite: CarItem = {
       title: 'VIP Family Convoy Staging',
       venue: 'Chanakya BNR, Ranchi',
       kind: 'photo',
-      src: `${import.meta.env.BASE_URL}showcase/toyota-innova-crysta-white.jpg`,
+      src: `${import.meta.env.BASE_URL}showcase/toyota-innova-crysta-white.webp`,
       caption: 'Super White Innova Crysta 2.4 Z staged in front-quarter profile for bridal family arrival.',
     },
     {
@@ -83,7 +83,7 @@ export const toyotaInnovaCrystaWhite: CarItem = {
       title: 'Side-Profile Ceremonial Lineup',
       venue: 'Radisson Blu, Ranchi',
       kind: 'photo',
-      src: `${import.meta.env.BASE_URL}showcase/toyota-innova-crysta-white-2.jpg`,
+      src: `${import.meta.env.BASE_URL}showcase/toyota-innova-crysta-white-2.webp`,
       caption: 'Silver roof rails, chrome beltline, and wide rear access ready for grand wedding attire.',
     },
     {
@@ -95,11 +95,11 @@ export const toyotaInnovaCrystaWhite: CarItem = {
       caption: 'Smooth sunset rolling footage showcasing white luxury escort presence en route to the venue.',
     },
   ],
-  carPng: `${import.meta.env.BASE_URL}cars/toyota-innova-crysta-white.jpg`,
-  showcaseImg: `${import.meta.env.BASE_URL}showcase/toyota-innova-crysta-white.jpg`,
+  carPng: `${import.meta.env.BASE_URL}cars/toyota-innova-crysta-white.webp`,
+  showcaseImg: `${import.meta.env.BASE_URL}showcase/toyota-innova-crysta-white.webp`,
   galleryImages: [
-    `${import.meta.env.BASE_URL}showcase/toyota-innova-crysta-white.jpg`,
-    `${import.meta.env.BASE_URL}showcase/toyota-innova-crysta-white-2.jpg`,
-    `${import.meta.env.BASE_URL}showcase/toyota-innova-crysta-white-3.jpg`,
+    `${import.meta.env.BASE_URL}showcase/toyota-innova-crysta-white.webp`,
+    `${import.meta.env.BASE_URL}showcase/toyota-innova-crysta-white-2.webp`,
+    `${import.meta.env.BASE_URL}showcase/toyota-innova-crysta-white-3.webp`,
   ],
 };

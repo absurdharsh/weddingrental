@@ -75,7 +75,7 @@ export const mercedesEClassWhite: CarItem = {
       title: 'Grand Portico Arrival',
       venue: 'Radisson Blu, Ranchi',
       kind: 'photo',
-      src: `${import.meta.env.BASE_URL}showcase/mercedes-e-class-white.jpg`,
+      src: `${import.meta.env.BASE_URL}showcase/mercedes-e-class-white.webp`,
       caption: 'Polar White W212 E-Class staged for a sunlit bridal portico arrival.',
     },
     {
@@ -83,7 +83,7 @@ export const mercedesEClassWhite: CarItem = {
       title: 'Afternoon Baraat Lineup',
       venue: 'Kanke Road, Ranchi',
       kind: 'photo',
-      src: `${import.meta.env.BASE_URL}showcase/mercedes-e-class-white-3.jpg`,
+      src: `${import.meta.env.BASE_URL}showcase/mercedes-e-class-white-3.webp`,
       caption: 'Sunroof & two-slat sport grille detailing ready for floral garland dressing.',
     },
     {
@@ -95,11 +95,11 @@ export const mercedesEClassWhite: CarItem = {
       caption: 'Smooth chauffeur-driven cruise reel from the Mercedes-Benz cockpit.',
     },
   ],
-  carPng: `${import.meta.env.BASE_URL}cars/mercedes-e-class-white.jpg`,
-  showcaseImg: `${import.meta.env.BASE_URL}showcase/mercedes-e-class-white.jpg`,
+  carPng: `${import.meta.env.BASE_URL}cars/mercedes-e-class-white.webp`,
+  showcaseImg: `${import.meta.env.BASE_URL}showcase/mercedes-e-class-white.webp`,
   galleryImages: [
-    `${import.meta.env.BASE_URL}showcase/mercedes-e-class-white.jpg`,
-    `${import.meta.env.BASE_URL}showcase/mercedes-e-class-white-2.jpg`,
-    `${import.meta.env.BASE_URL}showcase/mercedes-e-class-white-3.jpg`,
+    `${import.meta.env.BASE_URL}showcase/mercedes-e-class-white.webp`,
+    `${import.meta.env.BASE_URL}showcase/mercedes-e-class-white-2.webp`,
+    `${import.meta.env.BASE_URL}showcase/mercedes-e-class-white-3.webp`,
   ],
 };

@@ -102,27 +102,27 @@ export const MARQUE_ITEMS: MarqueItem[] = [
 
 export const STORY_REEL_FRAMES: StoryReelFrame[] = [
   {
-    src: `${BASE}showcase/vintage-open-tourer-red.jpg`,
+    src: `${BASE}showcase/vintage-open-tourer-red.webp`,
     title: 'Crimson Heritage Baraat',
     subtitle: '1934 Open-Top Tourer · Chanakya BNR',
   },
   {
-    src: `${BASE}showcase/mercedes-e-class-white.jpg`,
+    src: `${BASE}showcase/mercedes-e-class-white.webp`,
     title: 'Polar White Executive Poise',
     subtitle: 'Mercedes-Benz E-Class · Radisson Blu',
   },
   {
-    src: `${BASE}showcase/audi-a3-cabriolet-red.jpg`,
+    src: `${BASE}showcase/audi-a3-cabriolet-red.webp`,
     title: 'Open-Sky Evening Theatre',
     subtitle: 'Misano Red A3 Cabriolet · Patratu Valley',
   },
   {
-    src: `${BASE}showcase/honda-civic-white.jpg`,
+    src: `${BASE}showcase/honda-civic-white.webp`,
     title: 'Crisp Ceremonial Arrivals',
     subtitle: 'Taffeta White Civic · Capitol Hill',
   },
   {
-    src: `${BASE}showcase/toyota-innova-crysta-white.jpg`,
+    src: `${BASE}showcase/toyota-innova-crysta-white.webp`,
     title: 'VIP Family & Elder Comfort',
     subtitle: 'Super White Innova Crysta · Kanke Road',
   },
@@ -212,7 +212,7 @@ export const WEDDING_STORIES: WeddingStory[] = [
     carName: '1934 Crimson & Silver Open-Top Tourer',
     excerpt:
       'Dressed in fresh crimson roses and ivory satin, our open-top vintage roadster arrived 40 minutes early for Raghav and Ananya’s twilight baraat.',
-    image: `${BASE}showcase/vintage-open-tourer-red.jpg`,
+    image: `${BASE}showcase/vintage-open-tourer-red.webp`,
   },
   {
     id: 'story-patratu-a3',
@@ -222,7 +222,7 @@ export const WEDDING_STORIES: WeddingStory[] = [
     carName: 'Audi A3 Cabriolet (Misano Red)',
     excerpt:
       'With the acoustic soft top folded down, the Misano Red A3 Cabriolet glided along Patratu Valley for golden-hour couple portraits.',
-    image: `${BASE}showcase/audi-a3-cabriolet-red.jpg`,
+    image: `${BASE}showcase/audi-a3-cabriolet-red.webp`,
   },
   {
     id: 'story-radisson-eclass',
@@ -232,7 +232,7 @@ export const WEDDING_STORIES: WeddingStory[] = [
     carName: 'Mercedes-Benz E-Class',
     excerpt:
       'Finished in Polar White with fresh orchid bonnet sprays, the W212 E-Class anchored a serene midnight Vidaai from the main portico.',
-    image: `${BASE}showcase/mercedes-e-class-white.jpg`,
+    image: `${BASE}showcase/mercedes-e-class-white.webp`,
   },
   {
     id: 'story-capitol-civic',
@@ -242,7 +242,7 @@ export const WEDDING_STORIES: WeddingStory[] = [
     carName: 'Honda Civic (White)',
     excerpt:
       'Paired with fresh mogra garlands and a uniformed ceremonial driver, our Taffeta White Civic delivered effortless Lalpur-to-Main Road poise.',
-    image: `${BASE}showcase/honda-civic-white.jpg`,
+    image: `${BASE}showcase/honda-civic-white.webp`,
   },
   {
     id: 'story-kanke-innova',
@@ -252,7 +252,7 @@ export const WEDDING_STORIES: WeddingStory[] = [
     carName: 'Toyota Innova Crysta (White)',
     excerpt:
       'Captain-chair comfort and coordinated airport-to-estate shuttles kept parents and outstation elders fresh through every wedding ritual.',
-    image: `${BASE}showcase/toyota-innova-crysta-white.jpg`,
+    image: `${BASE}showcase/toyota-innova-crysta-white.webp`,
   },
 ];
 

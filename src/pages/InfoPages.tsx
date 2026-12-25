@@ -893,7 +893,7 @@ export const AboutPage: React.FC = () => {
         <div className="info-container info-split">
           <div className="info-image-frame mg-slide-left">
             <img
-              src={`${import.meta.env.BASE_URL}showcase/mercedes-e-class-white.jpg`}
+              src={`${import.meta.env.BASE_URL}showcase/mercedes-e-class-white.webp`}
               alt="Polar White Mercedes-Benz E-Class flagship staged in Ranchi"
             />
           </div>
@@ -1260,7 +1260,7 @@ export const EventsPage: React.FC = () => {
 
           <div className="info-image-frame mg-slide-right">
             <img
-              src={`${import.meta.env.BASE_URL}showcase/toyota-innova-crysta-white.jpg`}
+              src={`${import.meta.env.BASE_URL}showcase/toyota-innova-crysta-white.webp`}
               alt="White Toyota Innova Crysta staged for destination Jharkhand wedding"
             />
           </div>

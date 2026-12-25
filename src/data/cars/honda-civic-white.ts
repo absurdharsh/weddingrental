@@ -75,7 +75,7 @@ export const hondaCivicWhite: CarItem = {
       title: 'Sunset Reception Staging',
       venue: 'Capitol Hill, Ranchi',
       kind: 'photo',
-      src: `${import.meta.env.BASE_URL}showcase/honda-civic-white.jpg`,
+      src: `${import.meta.env.BASE_URL}showcase/honda-civic-white.webp`,
       caption: 'Taffeta White 8th-gen Civic FD staged clean for an evening reception arrival.',
     },
     {
@@ -83,7 +83,7 @@ export const hondaCivicWhite: CarItem = {
       title: 'Baraat Front Profile',
       venue: 'Lalpur, Ranchi',
       kind: 'photo',
-      src: `${import.meta.env.BASE_URL}showcase/honda-civic-white-2.jpg`,
+      src: `${import.meta.env.BASE_URL}showcase/honda-civic-white-2.webp`,
       caption: 'Crisp front-quarter profile ready for floral bonnet ribbons.',
     },
     {
@@ -95,12 +95,12 @@ export const hondaCivicWhite: CarItem = {
       caption: 'White sedan cruising smoothly through city avenues for wedding arrival.',
     },
   ],
-  carPng: `${import.meta.env.BASE_URL}cars/honda-civic-white.jpg`,
-  showcaseImg: `${import.meta.env.BASE_URL}showcase/honda-civic-white.jpg`,
+  carPng: `${import.meta.env.BASE_URL}cars/honda-civic-white.webp`,
+  showcaseImg: `${import.meta.env.BASE_URL}showcase/honda-civic-white.webp`,
   galleryImages: [
-    `${import.meta.env.BASE_URL}showcase/honda-civic-white.jpg`,
-    `${import.meta.env.BASE_URL}showcase/honda-civic-white-2.jpg`,
-    `${import.meta.env.BASE_URL}showcase/honda-civic-white-3.jpg`,
-    `${import.meta.env.BASE_URL}showcase/honda-civic-white-4.jpg`,
+    `${import.meta.env.BASE_URL}showcase/honda-civic-white.webp`,
+    `${import.meta.env.BASE_URL}showcase/honda-civic-white-2.webp`,
+    `${import.meta.env.BASE_URL}showcase/honda-civic-white-3.webp`,
+    `${import.meta.env.BASE_URL}showcase/honda-civic-white-4.webp`,
   ],
 };

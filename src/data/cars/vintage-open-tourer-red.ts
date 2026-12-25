@@ -75,7 +75,7 @@ export const vintageOpenTourerRed: CarItem = {
       title: 'Crimson Roadster Baraat Staging',
       venue: 'Chanakya BNR, Ranchi',
       kind: 'photo',
-      src: `${import.meta.env.BASE_URL}showcase/vintage-open-tourer-red.jpg`,
+      src: `${import.meta.env.BASE_URL}showcase/vintage-open-tourer-red.webp`,
       caption: 'Bright crimson body and silver chrome grille staged 40 minutes early beneath the portico.',
     },
     {
@@ -83,7 +83,7 @@ export const vintageOpenTourerRed: CarItem = {
       title: 'Chrome Grille & Whitewall Detail',
       venue: 'Kanke Road, Ranchi',
       kind: 'photo',
-      src: `${import.meta.env.BASE_URL}showcase/vintage-open-tourer-red-2.jpg`,
+      src: `${import.meta.env.BASE_URL}showcase/vintage-open-tourer-red-2.webp`,
       caption: 'Polished twin headlamps and vintage radiator crest ready for pre-baraat couple portraits.',
     },
     {
@@ -95,11 +95,11 @@ export const vintageOpenTourerRed: CarItem = {
       caption: 'Rolling open-top red convertible arrival clip for wedding highlight reels.',
     },
   ],
-  carPng: `${import.meta.env.BASE_URL}cars/vintage-open-tourer-red.jpg`,
-  showcaseImg: `${import.meta.env.BASE_URL}showcase/vintage-open-tourer-red.jpg`,
+  carPng: `${import.meta.env.BASE_URL}cars/vintage-open-tourer-red.webp`,
+  showcaseImg: `${import.meta.env.BASE_URL}showcase/vintage-open-tourer-red.webp`,
   galleryImages: [
-    `${import.meta.env.BASE_URL}showcase/vintage-open-tourer-red.jpg`,
-    `${import.meta.env.BASE_URL}showcase/vintage-open-tourer-red-2.jpg`,
-    `${import.meta.env.BASE_URL}showcase/vintage-open-tourer-red-3.jpg`,
+    `${import.meta.env.BASE_URL}showcase/vintage-open-tourer-red.webp`,
+    `${import.meta.env.BASE_URL}showcase/vintage-open-tourer-red-2.webp`,
+    `${import.meta.env.BASE_URL}showcase/vintage-open-tourer-red-3.webp`,
   ],
 };
