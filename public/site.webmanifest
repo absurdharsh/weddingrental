@@ -1,0 +1,20 @@
+{
+  "name": "Wedding Car Rental Ranchi",
+  "short_name": "WCR Ranchi",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#152a16",
+  "theme_color": "#152a16",
+  "icons": [
+    {
+      "src": "/logo/wcr-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/logo/wcr-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

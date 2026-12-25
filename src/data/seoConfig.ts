@@ -43,6 +43,7 @@ export const SITE_SEO = {
     longitude: '85.3248',
   },
   defaultImage: 'https://www.weddingcarrentalranchi.com/showcase/vintage-open-tourer-red.jpg',
+  logo: 'https://www.weddingcarrentalranchi.com/logo/wcr-icon-512.png',
 } as const;
 
 function CONTACT_INFO_FALLBACK_WHATSAPP(): string {
@@ -319,6 +320,17 @@ export function getCarSeo(car: CarItem): RouteSeoMeta {
   };
 }
 
+export function buildWebSiteSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE_SEO.url}/#website`,
+    name: SITE_SEO.name,
+    alternateName: SITE_SEO.shortName,
+    url: `${SITE_SEO.url}/`,
+  };
+}
+
 export function buildLocalBusinessSchema() {
   return {
     '@context': 'https://schema.org',
@@ -326,6 +338,7 @@ export function buildLocalBusinessSchema() {
     '@id': `${SITE_SEO.url}/#business`,
     name: SITE_SEO.name,
     url: `${SITE_SEO.url}/`,
+    logo: SITE_SEO.logo,
     telephone: SITE_SEO.telephone,
     email: SITE_SEO.email,
     foundingDate: SITE_SEO.foundingYear,

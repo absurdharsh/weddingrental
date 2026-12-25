@@ -7,6 +7,7 @@ import {
   buildFaqSchema,
   buildLocalBusinessSchema,
   buildServiceSchema,
+  buildWebSiteSchema,
   canonicalUrl,
   getCarSeo,
   ROUTE_SEO,
@@ -61,7 +62,10 @@ function resolveRouteSeo(pathname: string): {
 
   const staticMeta = ROUTE_SEO[pathname];
   if (staticMeta) {
-    const schemas: Record<string, unknown>[] = [buildLocalBusinessSchema()];
+    const schemas: Record<string, unknown>[] = [
+      buildWebSiteSchema(),
+      buildLocalBusinessSchema(),
+    ];
     if (staticMeta.breadcrumbs) {
       schemas.push(buildBreadcrumbSchema(staticMeta.breadcrumbs));
     }
